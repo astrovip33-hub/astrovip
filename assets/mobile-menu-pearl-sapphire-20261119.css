@@ -121,3 +121,25 @@ html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu
 html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a.av-menu-booking{background:#e8cf96!important;color:#10234d!important;-webkit-text-fill-color:#10234d!important;}
 }
 }
+
+
+/* Royal Sapphire Signature Edition */
+@layer astrovip-menu-fit {
+@media(max-width:820px){
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open{background:linear-gradient(155deg,#102b53,#06152f 70%)!important;border-color:#bca16b!important;box-shadow:0 18px 48px #0008!important;padding:12px!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open .av-pro-menu-head{border-bottom:1px solid #bca16b66!important;margin-bottom:4px!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open .av-pro-menu-head strong{color:#f0d7a1!important;-webkit-text-fill-color:#f0d7a1!important;letter-spacing:.035em!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a,html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details>summary{background:linear-gradient(110deg,#173b70,#10284d)!important;border:1px solid #bca16b66!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-radius:10px!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a::after,html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details>summary::after,html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details[open]>summary::after{border:0!important;color:#e8cf96!important;-webkit-text-fill-color:#e8cf96!important;background:transparent!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links){background:#fff!important;padding:5px 9px!important;gap:0!important;border-radius:9px!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links) a{background:#fff!important;border:0!important;border-bottom:1px solid #e8e1d3!important;border-radius:0!important;color:#06152f!important;-webkit-text-fill-color:#06152f!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links) a:last-child{border-bottom:0!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a.av-menu-booking{background:linear-gradient(110deg,#f1dfa9,#c4a05b)!important;color:#06152f!important;-webkit-text-fill-color:#06152f!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a.av-menu-booking *{color:#06152f!important;-webkit-text-fill-color:#06152f!important;}
+}
+@media(max-width:820px) and (prefers-reduced-motion:no-preference){
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open :is(a,summary){transition:background-color .2s ease,border-color .2s ease!important;}
+html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links){animation:av-signature-reveal .22s ease-out;}
+}
+}
+@keyframes av-signature-reveal{from{opacity:.5;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
