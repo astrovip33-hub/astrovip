@@ -30,9 +30,6 @@ jobs:
       - name: Install dependencies
         run: npm install --ignore-scripts
 
-      - name: Build Swiss bundle
-        run: npm run build:swiss
-
       - name: Deploy isolated Cloudflare preview
         shell: bash
         run: |
