@@ -103,3 +103,286 @@ html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu
 html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links) a:focus-visible{outline:2px solid #fff!important;outline-offset:2px!important;}
 html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links) a:active{background:#d6e7ff!important;}
 }
+
+
+/* =========================================================
+   AstroVip Mobile Menu — Professional unified preview
+   2026-12-08 · preview branch only
+   ========================================================= */
+@media(max-width:820px){
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open{
+    position:fixed!important;
+    inset:72px 10px 12px!important;
+    z-index:9999!important;
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:8px!important;
+    width:auto!important;
+    max-width:none!important;
+    max-height:calc(100dvh - 84px)!important;
+    margin:0!important;
+    padding:14px!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    background:
+      radial-gradient(120% 90% at 50% 0%,rgba(74,129,196,.16),transparent 42%),
+      linear-gradient(180deg,#07172e 0%,#091d39 48%,#061326 100%)!important;
+    border:1px solid rgba(226,190,103,.72)!important;
+    border-radius:20px!important;
+    box-shadow:
+      0 24px 70px rgba(0,0,0,.52),
+      inset 0 1px 0 rgba(255,255,255,.05)!important;
+    color:#f8f5ed!important;
+    -webkit-text-fill-color:initial!important;
+    scrollbar-width:thin!important;
+    scrollbar-color:#caa85d #0a1830!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open .av-pro-menu-head{
+    position:sticky!important;
+    top:-14px!important;
+    z-index:3!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:12px!important;
+    min-height:58px!important;
+    margin:-14px -14px 6px!important;
+    padding:15px 16px 13px!important;
+    background:rgba(7,23,46,.96)!important;
+    backdrop-filter:blur(16px)!important;
+    border:0!important;
+    border-bottom:1px solid rgba(226,190,103,.38)!important;
+    border-radius:20px 20px 0 0!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open .av-pro-menu-head strong{
+    margin:0!important;
+    color:#f3d994!important;
+    -webkit-text-fill-color:#f3d994!important;
+    font:700 21px/1.1 Georgia,"Times New Roman",serif!important;
+    letter-spacing:.01em!important;
+    text-shadow:none!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open .av-pro-menu-close{
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 40px!important;
+    width:40px!important;
+    height:40px!important;
+    min-width:40px!important;
+    min-height:40px!important;
+    margin:0!important;
+    padding:0!important;
+    border:1px solid rgba(226,190,103,.46)!important;
+    border-radius:12px!important;
+    background:#0d2748!important;
+    color:#fff7df!important;
+    -webkit-text-fill-color:#fff7df!important;
+    font:400 25px/1 system-ui,sans-serif!important;
+    box-shadow:none!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a,
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details>summary{
+    position:relative!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:12px!important;
+    width:100%!important;
+    min-height:52px!important;
+    margin:0!important;
+    padding:13px 15px!important;
+    border:1px solid rgba(220,228,240,.12)!important;
+    border-radius:13px!important;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025))!important;
+    color:#f7f8fb!important;
+    -webkit-text-fill-color:#f7f8fb!important;
+    font:700 15px/1.3 Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+    letter-spacing:.005em!important;
+    text-shadow:none!important;
+    box-shadow:none!important;
+    text-decoration:none!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a:hover,
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details>summary:hover{
+    background:rgba(255,255,255,.075)!important;
+    border-color:rgba(226,190,103,.42)!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a:active,
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details>summary:active{
+    transform:translateY(1px)!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a[href="/oferte/"]{
+    background:linear-gradient(180deg,#f6e5ad 0%,#d7b55f 100%)!important;
+    border-color:#f5dc8c!important;
+    color:#13233d!important;
+    -webkit-text-fill-color:#13233d!important;
+    font-weight:850!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>a[href="/oferte/"]::after{
+    content:"Premium"!important;
+    position:static!important;
+    display:inline-flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    height:24px!important;
+    padding:0 8px!important;
+    border:1px solid rgba(19,35,61,.18)!important;
+    border-radius:999px!important;
+    background:rgba(255,255,255,.44)!important;
+    color:#13233d!important;
+    -webkit-text-fill-color:#13233d!important;
+    font:800 10px/1 Inter,system-ui,sans-serif!important;
+    letter-spacing:.06em!important;
+    text-transform:uppercase!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details{
+    width:100%!important;
+    margin:0!important;
+    padding:0!important;
+    background:transparent!important;
+    border:0!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details>summary{
+    list-style:none!important;
+    cursor:pointer!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details>summary::-webkit-details-marker{
+    display:none!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details>summary::after{
+    content:"＋"!important;
+    position:static!important;
+    display:grid!important;
+    place-items:center!important;
+    flex:0 0 28px!important;
+    width:28px!important;
+    height:28px!important;
+    transform:none!important;
+    border:1px solid rgba(226,190,103,.34)!important;
+    border-radius:9px!important;
+    background:#0e294e!important;
+    color:#f3d994!important;
+    -webkit-text-fill-color:#f3d994!important;
+    font:500 17px/1 system-ui,sans-serif!important;
+    text-shadow:none!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details[open]>summary{
+    border-color:rgba(226,190,103,.52)!important;
+    background:rgba(255,255,255,.07)!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open>details[open]>summary::after{
+    content:"−"!important;
+    background:#c9a85d!important;
+    color:#0a1a31!important;
+    -webkit-text-fill-color:#0a1a31!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links){
+    display:grid!important;
+    grid-template-columns:1fr!important;
+    gap:6px!important;
+    margin:6px 0 2px!important;
+    padding:8px!important;
+    border:1px solid rgba(226,190,103,.22)!important;
+    border-radius:12px!important;
+    background:rgba(2,12,27,.52)!important;
+    box-shadow:none!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links) a{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-between!important;
+    gap:10px!important;
+    min-height:46px!important;
+    padding:11px 12px!important;
+    border:0!important;
+    border-radius:9px!important;
+    background:rgba(255,255,255,.045)!important;
+    color:#e7edf5!important;
+    -webkit-text-fill-color:#e7edf5!important;
+    font:650 14px/1.35 Inter,system-ui,-apple-system,"Segoe UI",sans-serif!important;
+    text-shadow:none!important;
+    box-shadow:none!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open details[open] :is(.av-menu-group-links,.av-menu-more-links) a::after{
+    content:"›"!important;
+    position:static!important;
+    display:inline!important;
+    width:auto!important;
+    height:auto!important;
+    border:0!important;
+    background:transparent!important;
+    color:#d5b66e!important;
+    -webkit-text-fill-color:#d5b66e!important;
+    font:600 19px/1 Georgia,serif!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open :is(a,summary):focus-visible{
+    outline:2px solid #f1d27f!important;
+    outline-offset:2px!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header .av-pro-backdrop:not([hidden]){
+    position:fixed!important;
+    inset:0!important;
+    z-index:9998!important;
+    display:block!important;
+    background:rgba(2,7,15,.68)!important;
+    backdrop-filter:blur(4px)!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header #hamb{
+    border:1px solid rgba(235,209,144,.68)!important;
+    border-radius:12px!important;
+    background:linear-gradient(180deg,#0d2a50,#081a34)!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.22)!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header #hamb .hamb-lines{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:4px!important;
+    width:24px!important;
+    height:20px!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header #hamb .hamb-line{
+    display:block!important;
+    width:24px!important;
+    height:2px!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:999px!important;
+    background:#f6f1e7!important;
+    box-shadow:none!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header #hamb[aria-expanded="true"]{
+    background:#f0d17e!important;
+    border-color:#f7e3ab!important;
+  }
+
+  html body.av-ux-refresh:not(.guide-page) header#av-site-header #hamb[aria-expanded="true"] .hamb-line{
+    background:#0a1a31!important;
+  }
+}
