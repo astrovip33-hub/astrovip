@@ -1,5 +1,6 @@
 import app from './worker-home-ultra.js';
 import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
+import { OBSERVATORY_HTML, OBSERVATORY_STYLE } from './homepage-observatory.js';
 
 const LLMS_DISCOVERY_LINK = '<link rel="describedby" href="/llms.txt" type="text/plain">';
 
@@ -100,6 +101,10 @@ export default {
 
     if (isHome) {
       rewriter
+        .on('head', { element(element) { element.append(OBSERVATORY_STYLE, {html:true}); } })
+        .on('#astrovip-hero', { element(element) { element.prepend(OBSERVATORY_HTML, {html:true}); } })
+        .on('#astrovip-hero picture source[media="(max-width: 820px)"]', { element(element) { element.remove(); } })
+        .on('link[rel="preload"][as="image"][href*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
         .on('.avm-hero-copy', {
           element(element) {
             if (homeAuthorityMobileMounted) return;
