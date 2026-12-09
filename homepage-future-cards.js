@@ -12,6 +12,8 @@ const cards = `${scope} :is(
   .trust-commerce-card,
   .trust-icon-only,
   .av-expert-shell,
+  .avgr-shell,
+  #forum-astrovip-home .av-work-community-preview > article,
   #av-hero-timing-card,
   #av-home-payment-cta .av-home-paybar-inner,
   #astrovip-footer .avf-column,
@@ -57,12 +59,20 @@ ${scope} .av-expert-shell .av-expert-badge {
   color: #e4f2ff !important;
   box-shadow: none !important;
 }
-${scope} .av-expert-shell .av-medical-home > a {
-  color: #b7e5ff !important;
-  min-height: 44px !important;
-  display: inline-flex !important;
-  align-items: center !important;
+${scope} .av-expert-shell .av-expert-proof a { color: #b7e5ff !important; }
+${scope} .av-expert-shell .av-expert-actions .cta {
+  background: linear-gradient(115deg, #fff1bd, #e8c477 58%, #d2f0ff) !important;
+  color: #10233d !important;
+  border: 1px solid #ffe6aa !important;
+  text-shadow: none !important;
 }
+${scope} .av-expert-shell .av-expert-actions .btn2 {
+  background: #102a49 !important;
+  color: #ecf5ff !important;
+  border: 1px solid #93c8ff70 !important;
+  text-shadow: none !important;
+}
+${scope} .avgr-shell .avgr-intro h2 em { color: #b7e5ff !important; font-style: normal !important; }
 ${scope} #av-hero-timing-card { border-radius: 16px !important; }
 
 /* Compact footer panels and links retain their existing content and behavior. */
@@ -86,6 +96,22 @@ ${scope} #astrovip-footer :is(.avf-links a, .avf-more summary, .avf-free) {
   white-space: normal !important;
 }
 ${scope} #astrovip-footer .avf-links a span { color: #9cdbff !important; }
+${scope} #astrovip-footer .avf-links a {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 10px 12px !important;
+  font: 650 13px/1.4 Inter, system-ui, sans-serif !important;
+  text-align: left !important;
+  overflow-wrap: anywhere !important;
+}
+${scope} #astrovip-footer .avf-links a span {
+  position: static !important;
+  flex-shrink: 0 !important;
+  transform: none !important;
+}
+${scope} #astrovip-footer .avf-more summary { padding: 12px !important; font: 700 13px/1.4 Inter, system-ui, sans-serif !important; }
 ${scope} #astrovip-footer .avf-book {
   border: 1px solid #ffe6aa !important;
   border-radius: 12px !important;
