@@ -22,7 +22,7 @@ const cards = `${scope} :is(
   #astrovip-footer .avf-assurance-card
 )`;
 
-export const FUTURE_CARDS_STYLE = `<style id="av-future-cards-20261209" data-design="aurora-facet-v2">
+export const FUTURE_CARDS_STYLE = `<style id="av-future-cards-20261209" data-design="aurora-facet-v2.1">
 ${cards} {
   box-sizing: border-box !important;
   position: relative !important;
@@ -145,6 +145,8 @@ ${scope} #astrovip-footer :is(.avf-shell,.avf-main)::before,
 ${scope} #astrovip-footer :is(.avf-shell,.avf-main)::after { content: none !important; display: none !important; }
 ${scope} #astrovip-footer :is(.avf-column,.avf-social,.avf-forum) { padding: 22px !important; overflow: hidden !important; }
 ${scope} #astrovip-footer .avf-column > * { position: relative; z-index: 1; }
+${scope} #astrovip-footer .avf-column--booking { display: flex !important; flex-direction: column !important; }
+${scope} #astrovip-footer .avf-column--booking .avf-actions { margin-top: auto !important; }
 ${scope} #astrovip-footer .avf-column--booking::after {
   inset: -36px -42px auto auto !important; width: 205px !important; height: 205px !important;
   border: 0 !important; border-radius: 0 !important; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20220%20220%22%20fill%3D%22none%22%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22110%22%20r%3D%2252%22%20stroke%3D%22%239fefff%22%20stroke-opacity%3D%22.35%22%2F%3E%3Ccircle%20cx%3D%22110%22%20cy%3D%22110%22%20r%3D%2234%22%20stroke%3D%22%23c9afff%22%20stroke-opacity%3D%22.35%22%2F%3E%3Cellipse%20cx%3D%22110%22%20cy%3D%22110%22%20rx%3D%2296%22%20ry%3D%2232%22%20transform%3D%22rotate(-35%20110%20110)%22%20stroke%3D%22%23a8f4ff%22%20stroke-opacity%3D%22.65%22%2F%3E%3Cellipse%20cx%3D%22110%22%20cy%3D%22110%22%20rx%3D%2288%22%20ry%3D%2242%22%20transform%3D%22rotate(42%20110%20110)%22%20stroke%3D%22%23ba9aff%22%20stroke-opacity%3D%22.45%22%2F%3E%3Ccircle%20cx%3D%22176%22%20cy%3D%2262%22%20r%3D%224%22%20fill%3D%22%23d0fcff%22%2F%3E%3Ccircle%20cx%3D%2264%22%20cy%3D%22144%22%20r%3D%223%22%20fill%3D%22%23f3d9a3%22%2F%3E%3Cpath%20d%3D%22M110%2072v76M72%20110h76%22%20stroke%3D%22%23a8f4ff%22%20stroke-opacity%3D%22.13%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat !important;
@@ -258,6 +260,12 @@ ${scope} #astrovip-footer .avf-assurance-card img { max-width: 100% !important; 
 }
 ${scope} :is(#av-ultra-crystal .crystal,.av-ref-service-cards>a,.avc-card,.av-expert-shell a,#astrovip-footer a,#astrovip-footer summary):focus-visible {
   outline: 2px solid #b7e5ff !important; outline-offset: 3px !important;
+}
+@media (min-width: 821px) {
+  ${scope} #astrovip-footer .avf-column--booking::after {
+    inset: 45% auto auto 50% !important; width: 290px !important; height: 290px !important;
+    transform: translate(-50%,-50%) !important; opacity: .7 !important;
+  }
 }
 @media (max-width: 820px) {
   ${scope} #astrovip-footer.avf-footer .avf-main { grid-template-columns: minmax(0,1fr) !important; gap: 16px !important; }
