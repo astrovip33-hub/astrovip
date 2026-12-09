@@ -200,8 +200,9 @@ if 'class="av-horoscop-mobile-entry"' in final:
     raise SystemExit("Duplicate mobile horoscope block still present")
 if '.av-horoscop-teaser{display:none!important}' in final:
     raise SystemExit("Remaining horoscope teaser is still hidden on mobile")
-if 'data-av-upsell="premium-500"' not in final:
-    raise SystemExit("Premium upsell was not added to offer cards")
+eligible_offers = [card for card in pattern.findall(final) if PRICE_RE.search(card)]
+if any('data-av-upsell="premium-500"' not in card for card in eligible_offers):
+    raise SystemExit("Premium upsell was not added to eligible offer cards")
 # Inspect each compact card independently; a cross-card regex can falsely
 # match an upsell in a later .av-offer after the compact slider closes.
 compact_cards = re.findall(r'<article\b[^>]*class="[^"]*\bsv-card\b[^"]*"[^>]*>[\s\S]*?</article>', final, re.I)
