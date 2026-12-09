@@ -22,7 +22,7 @@ const cards = `${scope} :is(
   #astrovip-footer .avf-assurance-card
 )`;
 
-export const FUTURE_CARDS_STYLE = `<style id="av-future-cards-20261209" data-design="aurora-facet-v2.1">
+export const FUTURE_CARDS_STYLE = `<style id="av-future-cards-20261209" data-design="aurora-facet-v2.2">
 ${cards} {
   box-sizing: border-box !important;
   position: relative !important;
@@ -68,7 +68,7 @@ ${scope} #av-ultra-crystal .crystal::before {
   background: linear-gradient(132deg, transparent 42%, #d2faff0d 42.5%, transparent 64%, #bc9aff0a 64.5%, transparent 79%) !important;
 }
 ${scope} #av-ultra-crystal .crystal::after {
-  content: "?" !important; inset: 13px 13px auto auto !important;
+  content: "\\2197" !important; inset: 13px 13px auto auto !important;
   display: grid !important; place-items: center !important; width: 23px !important; height: 23px !important;
   border: 1px solid #b0eaff42 !important; border-radius: 7px !important; background: #d5f4ff09 !important;
   color: #b7eeff !important; font: 500 15px/1 system-ui,sans-serif !important; z-index: 0 !important;
