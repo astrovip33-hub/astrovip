@@ -13,7 +13,7 @@ const cards = `${scope} :is(
   .trust-icon-only,
   .av-expert-shell,
   .avgr-shell,
-  #forum-astrovip-home .av-work-community-preview > article,
+  #forum-astrovip-home .av-work-community-preview > :where(article),
   #av-hero-timing-card,
   #av-home-payment-cta .av-home-paybar-inner,
   #astrovip-footer .avf-column,
@@ -41,13 +41,13 @@ ${cards} {
   transition: box-shadow .22s ease, transform .22s ease !important;
 }
 ${cards}::before {
-  content: "" !important; position: absolute !important; top: 0 !important; left: 9% !important;
+  content: "" !important; display: block !important; visibility: visible !important; position: absolute !important; top: 0 !important; left: 9% !important;
   right: auto !important; bottom: auto !important; width: 68% !important; height: 1px !important;
   border: 0 !important; background: linear-gradient(90deg, transparent, #bcf5ffbb, #bba8ff66, transparent) !important;
   transform: none !important; pointer-events: none !important; z-index: -1 !important;
 }
 ${cards}::after {
-  content: "" !important; position: absolute !important; inset: auto 12px 12px auto !important;
+  content: "" !important; display: block !important; visibility: visible !important; position: absolute !important; inset: auto 12px 12px auto !important;
   width: 24px !important; height: 24px !important; border: 0 !important;
   border-right: 1px solid #a2dcff91 !important; border-bottom: 1px solid #c9abff91 !important;
   border-radius: 0 0 8px 0 !important; background: none !important;
@@ -68,7 +68,7 @@ ${scope} #av-ultra-crystal .crystal::before {
   background: linear-gradient(132deg, transparent 42%, #d2faff0d 42.5%, transparent 64%, #bc9aff0a 64.5%, transparent 79%) !important;
 }
 ${scope} #av-ultra-crystal .crystal::after {
-  content: "↗" !important; inset: 13px 13px auto auto !important;
+  content: "?" !important; inset: 13px 13px auto auto !important;
   display: grid !important; place-items: center !important; width: 23px !important; height: 23px !important;
   border: 1px solid #b0eaff42 !important; border-radius: 7px !important; background: #d5f4ff09 !important;
   color: #b7eeff !important; font: 500 15px/1 system-ui,sans-serif !important; z-index: 0 !important;
@@ -207,13 +207,13 @@ ${scope} #astrovip-footer .avf-links a {
     linear-gradient(140deg,#122b48,#0a1934) padding-box,
     linear-gradient(130deg,color-mix(in srgb,var(--av-tile-accent) 55%,transparent),#6b8eb433 50%,#a48bf05c) border-box !important;
   color: #edf7ff !important; -webkit-text-fill-color: #edf7ff !important;
-  font: 650 12px/1.32 Inter,system-ui,sans-serif !important; letter-spacing: -.01em !important;
+  font: 650 13px/1.32 Inter,system-ui,sans-serif !important; letter-spacing: -.01em !important;
   text-align: left !important; text-decoration: none !important; white-space: normal !important; overflow-wrap: anywhere !important;
   box-shadow: inset 0 1px 0 #d4f4ff0d,0 5px 16px #00000014 !important; transform: none !important;
   transition: transform .22s ease,box-shadow .22s ease !important;
 }
 ${scope} #astrovip-footer .avf-links a::before {
-  content: "" !important; position: absolute !important; inset: 11px auto auto 12px !important;
+  content: "" !important; display: block !important; visibility: visible !important; z-index: 0 !important; position: absolute !important; inset: 11px auto auto 12px !important;
   width: 25px !important; height: 25px !important; margin: 0 !important; border: 0 !important;
   background: var(--av-tile-accent) !important; -webkit-mask: var(--av-nav-art) center/contain no-repeat !important;
   mask: var(--av-nav-art) center/contain no-repeat !important; opacity: 1 !important;
