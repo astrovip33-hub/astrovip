@@ -3,6 +3,8 @@ name: AI crawler health
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   schedule:
     - cron: "17 */6 * * *"
   workflow_dispatch:
@@ -15,6 +17,38 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Inspect Cloudflare AI bot policy
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ]; then
+            echo "Cloudflare token unavailable; skipping policy diagnostics."
+            exit 0
+          fi
+          ZONES=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones?name=astrovip.ro&status=active")
+          ZONE_ID=$(python3 -c 'import json,sys; d=json.load(sys.stdin); r=d.get("result") or []; print(r[0].get("id","") if r else "")' <<<"$ZONES")
+          if [ -z "$ZONE_ID" ]; then
+            echo "Cloudflare zone could not be resolved with current token; continuing health test."
+            exit 0
+          fi
+          CFG=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/zones/$ZONE_ID/bot_management" || true)
+          if [ -z "$CFG" ]; then
+            echo "Bot Management config is not readable with current token."
+            exit 0
+          fi
+          python3 - <<'PY' <<<"$CFG"
+          import json,sys
+          d=json.load(sys.stdin)
+          r=d.get("result") or {}
+          keys=("ai_bots_protection","ai_training","ai_user","ai_search","aisearch","content_bots_protection","crawler_protection","fight_mode","sbfm_verified_bots","sbfm_definitely_automated")
+          print("Cloudflare Bot Management policy:")
+          for k in keys:
+              if k in r:
+                  print(f"  {k}={r[k]}")
+          PY
+
       - name: Verify AI discovery endpoints
         shell: bash
         run: |
