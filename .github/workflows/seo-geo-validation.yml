@@ -31,6 +31,7 @@ jobs:
           python3 scripts/audit_geo.py
           python3 scripts/audit_seo_graph.py
           python3 scripts/audit_site_assets.py
+          python3 scripts/audit_frontend_complexity.py
       - name: Install browser validation runtime
         run: |
           npm install --no-save --ignore-scripts --package-lock=false playwright@1.62.1
