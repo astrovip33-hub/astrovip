@@ -140,6 +140,17 @@ export default {
         });
     }
 
-    return rewriter.transform(response);
+    const transformed = rewriter.transform(response);
+    if (requestUrl.hostname === 'astrovip-preview-ux-compact.astrovip33.workers.dev') {
+      const headers = new Headers(transformed.headers);
+      headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      headers.set('Cache-Control', 'no-store');
+      return new Response(transformed.body, {
+        status: transformed.status,
+        statusText: transformed.statusText,
+        headers
+      });
+    }
+    return transformed;
   }
 };
