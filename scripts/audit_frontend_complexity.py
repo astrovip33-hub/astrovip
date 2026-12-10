@@ -10,8 +10,8 @@ import re
 import sys
 
 BASELINES = {
-    "index.html": {"styles": 104, "important": 2998, "css": 35, "scripts": 28},
-    "oferte/index.html": {"styles": 83, "important": 2854, "css": 33, "scripts": 31},
+    "index.html": {"styles": 103, "important": 2998, "css": 35, "scripts": 28},
+    "oferte/index.html": {"styles": 82, "important": 2854, "css": 33, "scripts": 31},
     "puncte-mijlocii/index.html": {"styles": 54, "important": 1889, "css": 30, "scripts": 17},
 }
 
@@ -46,7 +46,7 @@ for name, ceiling in BASELINES.items():
         print("  technical-debt target: " + "; ".join(debt))
 
 if errors:
-    print("\nFRONTEND COMPLEXITY RATC HET FAILED:")
+    print("\nFRONTEND COMPLEXITY RATCHET FAILED:")
     for error in errors:
         print(" - " + error)
     sys.exit(43)
