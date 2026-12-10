@@ -128,6 +128,25 @@ html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[da
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb:focus-visible::before{outline:2px solid #f6d88f;outline-offset:2px}
 @media(forced-colors:active){html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]{background:Canvas!important}html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]>.avobs-portal-vector{display:none!important}html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb::before{border-color:ButtonText!important;background:ButtonFace!important}}
 
+/* Future alloy wordmark and three precision menu strokes. */
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] a.brand.av-brand-premium .av-header-wordmark{
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-style:oblique 12deg!important;font-weight:840!important;letter-spacing:-.072em!important;
+ color:#f4d184!important;background:linear-gradient(180deg,#fff3ca 4%,#f8d990 39%,#cc984f 51%,#eac489 69%,#ffe8ae 94%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
+ text-transform:none!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 #75552a) drop-shadow(0 0 7px #dca55840)!important;
+}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines .hamb-line{
+ height:3px!important;border-radius:1px!important;
+ background:linear-gradient(90deg,#ffdfa5 0%,#ffe6b7 59%,#bdc9d8 84%,#8fe7ff 100%)!important;
+ box-shadow:0 0 6px #8cd8ff65!important;
+}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb[aria-expanded="false"] .hamb-lines .hamb-line:nth-child(2){width:23px!important;max-width:23px!important;left:3px!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb[aria-expanded="false"] .hamb-lines .hamb-line:nth-child(3){width:17px!important;max-width:17px!important;left:6px!important}
+@media(forced-colors:active){
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] a.brand.av-brand-premium .av-header-wordmark{color:LinkText!important;-webkit-text-fill-color:LinkText!important;background:none!important;filter:none!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines .hamb-line{background:ButtonText!important;box-shadow:none!important}
+}
+
 }
 .avobs-portal-vector{display:none}
 </style>`;
