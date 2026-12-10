@@ -26,6 +26,9 @@
       "sameAs": [
         "https://www.google.com/maps?cid=15612666586801751925",
         "https://www.instagram.com/astrovip333/",
+        "https://x.com/astrovip33",
+        "https://www.threads.net/@astrovip333",
+        "https://www.pinterest.com/astrovip33/",
         "https://www.tiktok.com/@astrovip338",
         "https://www.facebook.com/profile.php?id=61563353587395&locale=ro_RO",
         "https://www.youtube.com/@catalinsmaranda"
@@ -103,7 +106,8 @@
         "Numerologie",
         "Horoscop zilnic",
         "Ore planetare",
-        "Decani astrologici"
+        "Decani astrologici",
+        "Puncte mijlocii"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -190,7 +194,6 @@
       },
       "sameAs": [
         "https://ro.linkedin.com/in/catalin-smaranda-825b5929b",
-        "https://www.instagram.com/astrovip333/",
         "https://www.youtube.com/@catalinsmaranda"
       ],
       "knowsAbout": [
