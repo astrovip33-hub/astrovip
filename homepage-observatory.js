@@ -55,7 +55,6 @@ export const OBSERVATORY_HTML = `<div id="av-observatory-mobile" data-design="ob
     ${ring2300}
     <div class="avobs-portrait"><img src="${picture}" width="1536" height="609" alt="Cătălin Smaranda, AstroVip" fetchpriority="high" decoding="async"></div>
   </div>
-  <p class="avobs-byline">Cătălin Smaranda</p>
   <h2 class="avobs-title">Timing-ul <span>contează.</span></h2>
   <p class="avobs-subtitle">Analiza mea. Deciziile tale.</p>
   <a class="avobs-cta" href="#av-observatory-services">Alege analiza ta</a>
@@ -76,7 +75,6 @@ html body:not(.guide-page) main#top #astrovip-hero #av-observatory-mobile{displa
 #av-observatory-mobile>.avobs-world-2300{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 #av-observatory-mobile .avobs-ring-2300{pointer-events:none}
 @media(forced-colors:active){#av-observatory-mobile>.avobs-world-2300,#av-observatory-mobile .avobs-ring-2300{display:none}}
-#av-observatory-mobile .avobs-kicker,#av-observatory-mobile .avobs-byline{position:relative;z-index:1;margin:0;color:#efd39c;font-size:11px;font-weight:750;line-height:1.55;letter-spacing:.23em;text-transform:uppercase}
 #av-observatory-mobile .avobs-signature{display:flex;justify-content:center;align-items:center;margin:0 auto}
 #av-observatory-mobile .avobs-signature svg{display:block;width:min(245px,77vw);height:auto;overflow:visible}
 #av-observatory-mobile .avobs-signature-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
