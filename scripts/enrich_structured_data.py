@@ -127,6 +127,12 @@ def enrich(node, image_url: str) -> bool:
     node_type = node.get("@type")
     types = set(node_type) if isinstance(node_type, list) else {node_type}
 
+    # Ratings are volatile external facts. Keep dated review evidence in visible
+    # page copy, not a hard-coded AggregateRating on our own Organization schema.
+    if types & {"Organization", "LocalBusiness", "ProfessionalService"} and "aggregateRating" in node:
+        node.pop("aggregateRating", None)
+        changed = True
+
     if types & ARTICLE_TYPES:
         if not node.get("image"):
             node["image"] = image_url
