@@ -95,6 +95,8 @@ html body:not(.guide-page) main#top #astrovip-hero #av-observatory-mobile{displa
 #av-observatory-mobile .avobs-cta::before{content:"";grid-column:1}
 #av-observatory-mobile .avobs-cta .avobs-cta-label{grid-column:2}
 #av-observatory-mobile .avobs-cta .avobs-cta-arrow{grid-column:3;display:grid;place-items:center;width:24px;height:24px;border:1px solid #9a6e3d66;border-radius:50%;font-size:15px}
+html body:not(.guide-page) main#top #astrovip-hero #av-observatory-mobile a.avobs-cta{background:linear-gradient(155deg,#fff1ce,#edce94 66%,#d4ac6f)!important;color:#15213a!important;border-color:#ffe4af!important}
+html body:not(.guide-page) main#top #astrovip-hero #av-observatory-mobile a.avobs-cta :is(.avobs-cta-label,.avobs-cta-arrow){color:#15213a!important;-webkit-text-fill-color:#15213a!important;text-shadow:none!important}
 #av-observatory-mobile .avobs-cta:focus-visible{outline:2px solid #f9f0d9;outline-offset:3px}
 #av-observatory-services{max-width:520px;margin:36px auto 0;padding-top:22px;border-top:1px solid #a0885b65;text-align:left;scroll-margin-top:94px}
 #av-observatory-services h3{margin:0;color:#f6ead3;font:400 27px/1.26 Georgia,serif;text-transform:none}
