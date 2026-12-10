@@ -1,6 +1,6 @@
 import app from './worker-home-ultra.js';
 import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
-import { MOBILE_MENU_LUX_STYLE, MENU_LUX_REVISION } from './mobile-menu-lux-cards.js';
+import { MENU_LUX_REVISION } from './mobile-menu-lux-cards.js';
 import { OBSERVATORY_HTML, OBSERVATORY_PORTAL_ART, OBSERVATORY_STYLE } from './homepage-observatory.js';
 import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 
@@ -109,7 +109,7 @@ export default {
     if (isHome) {
       rewriter
         .on('nav#menu', { element(element) { element.setAttribute('data-av-menu-cards', MENU_LUX_REVISION); } })
-        .on('head', { element(element) { element.append(OBSERVATORY_STYLE + MOBILE_MENU_LUX_STYLE + FLOATING_MOTTO_STYLE, {html:true}); } })
+        .on('head', { element(element) { element.append(OBSERVATORY_STYLE + FLOATING_MOTTO_STYLE, {html:true}); } })
         .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend(OBSERVATORY_PORTAL_ART, {html:true}); } })
         .on('#astrovip-hero', { element(element) { element.prepend(OBSERVATORY_WITH_MOTTO, {html:true}); } })
         .on('#astrovip-hero picture source[media="(max-width: 820px)"]', { element(element) { element.remove(); } })
