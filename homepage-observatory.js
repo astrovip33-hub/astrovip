@@ -84,7 +84,7 @@ html body:not(.guide-page) main#top #astrovip-hero #av-observatory-mobile{displa
 #av-observatory-mobile .avobs-sky>svg{position:absolute;inset:0;width:100%;height:100%}
 #av-observatory-mobile .avobs-portrait{position:absolute;inset:0;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 38% 49% at 51% 53%,black 76%,transparent 100%);mask-image:radial-gradient(ellipse 38% 49% at 51% 53%,black 76%,transparent 100%)}
 #av-observatory-mobile .avobs-portrait img{display:block;position:absolute;left:-99.5%;top:7%;width:203%;max-width:none;height:auto}
-#av-observatory-mobile .avobs-title{position:relative;margin:8px 0 0;color:#fbf2df;font:400 clamp(44px,14vw,66px)/.93 Georgia,serif;letter-spacing:-.025em;text-transform:none;text-shadow:none}
+#av-observatory-mobile .avobs-title{position:relative;margin:34px 0 0;color:#fbf2df;font:400 clamp(44px,14vw,66px)/.93 Georgia,serif;letter-spacing:-.025em;text-transform:none;text-shadow:none}
 #av-observatory-mobile .avobs-title span{display:block;color:#edca89;font-size:1.12em;margin-top:3px}
 #av-observatory-mobile .avobs-subtitle{margin:18px 0 0;color:#d9e8fb;font-size:15px;line-height:1.55}
 #av-observatory-mobile .avobs-cta{display:inline-flex;align-items:center;justify-content:center;min-height:49px;min-width:min(240px,100%);margin-top:22px;padding:8px 20px;border:1px solid #deb779;border-radius:12px;box-shadow:inset 0 0 0 3px #f4d396,inset 0 0 0 4px #a37a49;background:linear-gradient(150deg,#fff0ca,#e7c482 56%,#b98042);color:#14223a;font-size:15px;font-weight:800;text-decoration:none}
