@@ -57,7 +57,7 @@ export const OBSERVATORY_HTML = `<div id="av-observatory-mobile" data-design="ob
   </div>
   <h2 class="avobs-title">Timing-ul <span>contează.</span></h2>
   <p class="avobs-subtitle">Analiza mea. <strong>Deciziile tale.</strong></p>
-  <a class="avobs-cta" href="#av-observatory-services">Alege analiza ta</a>
+  <a class="avobs-cta" href="#av-observatory-services"><span class="avobs-cta-label">Alege analiza ta</span><span class="avobs-cta-arrow" aria-hidden="true">↓</span></a>
   <div id="av-observatory-services">
     <h3>Consultații AstroVip</h3>
     <p>Astrologie și numerologie, în funcție de ce cauți.</p>
@@ -91,7 +91,11 @@ html body:not(.guide-page) main#top #astrovip-hero #av-observatory-mobile{displa
  #av-observatory-mobile .avobs-title{font-size:clamp(35px,10.6vw,43px)}
  #av-observatory-mobile .avobs-subtitle{margin-top:7px}
 }
-#av-observatory-mobile .avobs-cta{display:inline-flex;align-items:center;justify-content:center;min-height:49px;min-width:min(240px,100%);margin-top:22px;padding:8px 20px;border:1px solid #deb779;border-radius:12px;box-shadow:inset 0 0 0 3px #f4d396,inset 0 0 0 4px #a37a49;background:linear-gradient(150deg,#fff0ca,#e7c482 56%,#b98042);color:#14223a;font-size:15px;font-weight:800;text-decoration:none}
+#av-observatory-mobile .avobs-cta{box-sizing:border-box;display:grid;grid-template-columns:24px minmax(0,1fr) 24px;align-items:center;width:min(256px,100%);min-height:48px;margin:12px auto 0;padding:7px 12px;border:1px solid #ffe4af;border-radius:10px;box-shadow:inset 0 1px 0 #fff8df,0 6px 15px #02071955;background:linear-gradient(155deg,#fff1ce,#edce94 66%,#d4ac6f);color:#15213a;font-size:15px;line-height:1.2;font-weight:800;text-align:center;text-decoration:none}
+#av-observatory-mobile .avobs-cta::before{content:"";grid-column:1}
+#av-observatory-mobile .avobs-cta .avobs-cta-label{grid-column:2}
+#av-observatory-mobile .avobs-cta .avobs-cta-arrow{grid-column:3;display:grid;place-items:center;width:24px;height:24px;border:1px solid #9a6e3d66;border-radius:50%;font-size:15px}
+#av-observatory-mobile .avobs-cta:focus-visible{outline:2px solid #f9f0d9;outline-offset:3px}
 #av-observatory-services{max-width:520px;margin:36px auto 0;padding-top:22px;border-top:1px solid #a0885b65;text-align:left;scroll-margin-top:94px}
 #av-observatory-services h3{margin:0;color:#f6ead3;font:400 27px/1.26 Georgia,serif;text-transform:none}
 #av-observatory-services p{margin:8px 0 17px;color:#d3e2f5;font-size:14px;line-height:1.5}
