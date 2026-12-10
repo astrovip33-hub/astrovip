@@ -19,6 +19,18 @@ const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astr
 export default {
   async fetch(request, env, ctx) {
     const requestUrl = new URL(request.url);
+    const isPreviewHost = requestUrl.hostname === 'astrovip-preview-ux-compact.astrovip33.workers.dev';
+    const protectPreview = (response) => {
+      if (!isPreviewHost) return response;
+      const headers = new Headers(response.headers);
+      headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      headers.set('Cache-Control', 'no-store');
+      return new Response(request.method === 'HEAD' ? null : response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers
+      });
+    };
     if (requestUrl.pathname === '/programare' || requestUrl.pathname === '/programare/') {
       const target = new URL('/booking/', request.url);
       target.search = requestUrl.search;
@@ -70,7 +82,7 @@ export default {
       !response.ok ||
       !contentType.includes('text/html')
     ) {
-      return response;
+      return protectPreview(response);
     }
 
     const url = requestUrl;
@@ -142,16 +154,6 @@ export default {
     }
 
     const transformed = rewriter.transform(response);
-    if (requestUrl.hostname === 'astrovip-preview-ux-compact.astrovip33.workers.dev') {
-      const headers = new Headers(transformed.headers);
-      headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
-      headers.set('Cache-Control', 'no-store');
-      return new Response(transformed.body, {
-        status: transformed.status,
-        statusText: transformed.statusText,
-        headers
-      });
-    }
-    return transformed;
+    return protectPreview(transformed);
   }
 };
