@@ -87,15 +87,21 @@ jobs:
             "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)"
           )
 
-          for ua in "${UAS[@]}"; do
-            echo "Testing user-agent: $ua"
-            for url in "${URLS[@]}"; do
-              code="$(curl -L -sS --retry 2 --max-time 20 -A "$ua" -o /dev/null -w "%{http_code}" "$url")"
-              if [[ "$code" != "200" ]]; then
-                echo "::error::HTTP $code for $url with user-agent $ua"
-                exit 1
-              fi
-            done
+          # Availability is tested from the CI runner with a neutral user agent.
+          # Do not require 200 from a spoofed crawler User-Agent: Cloudflare verifies
+          # real bots by source identity (IP/rDNS/Web Bot Auth), not UA text alone.
+          for url in "${URLS[@]}"; do
+            code="$(curl -L -sS --retry 2 --max-time 20 -A "AstroVip-Health/1.0" -o /dev/null -w "%{http_code}" "$url")"
+            if [[ "$code" != "200" ]]; then
+              echo "::error::HTTP $code for $url with neutral health user-agent"
+              exit 1
+            fi
           done
 
-          echo "AI crawler health checks passed."
+          echo "Synthetic crawler probes (diagnostic only; CI IP is not crawler-verified):"
+          for ua in "${UAS[@]}"; do
+            code="$(curl -L -sS --retry 1 --max-time 20 -A "$ua" -o /dev/null -w "%{http_code}" "$BASE/" || true)"
+            echo "  synthetic_ua=$ua status=$code"
+          done
+
+          echo "AI discovery policy and public endpoint health checks passed."
