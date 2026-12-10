@@ -131,9 +131,9 @@ html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[da
 /* Future alloy wordmark and three precision menu strokes. */
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] a.brand.av-brand-premium .av-header-wordmark{
  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-style:normal!important;font-weight:840!important;letter-spacing:-.072em!important;
- color:#f4d184!important;background:linear-gradient(180deg,#fff3ca 4%,#f8d990 39%,#cc984f 51%,#eac489 69%,#ffe8ae 94%)!important;
+ color:#f9e4b7!important;background:linear-gradient(180deg,#fffaf0 4%,#ffedcd 39%,#e7c68e 51%,#f4dbac 69%,#fff0d2 94%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
- text-transform:none!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 #75552a) drop-shadow(0 0 7px #dca55840)!important;
+ text-transform:none!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 #957240) drop-shadow(0 0 6px #f6dbab30)!important;
 }
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines .hamb-line{
  height:3px!important;border-radius:1px!important;
