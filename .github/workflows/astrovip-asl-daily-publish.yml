@@ -1,4 +1,4 @@
-﻿name: AstroVip â€” publicare progresivÄ (maxim 20 pe zi)
+name: AstroVip — publicare progresivă (maxim 20 pe zi)
 
 on:
   schedule:
@@ -56,4 +56,3 @@ jobs:
           git push origin HEAD:main
           echo "Release state committed. Cloudflare production deployment triggered by push to main." >> "$GITHUB_STEP_SUMMARY"
           echo "A release is not a confirmed Google indexation. Check live deployment and GSC URL Inspection." >> "$GITHUB_STEP_SUMMARY"
-
