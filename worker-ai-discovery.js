@@ -20,6 +20,18 @@ const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astr
 export default {
   async fetch(request, env, ctx) {
     const requestUrl = new URL(request.url);
+    if (requestUrl.pathname === '/programare' || requestUrl.pathname === '/programare/') {
+      const target = new URL('/booking/', request.url);
+      target.search = requestUrl.search;
+      return new Response(null, {
+        status: 308,
+        headers: {
+          Location: target.toString(),
+          'Cache-Control': 'public, max-age=86400',
+          'X-Robots-Tag': 'noindex, follow'
+        }
+      });
+    }
     if (requestUrl.hostname === 'astrovip-preview-ux-compact.astrovip33.workers.dev' && requestUrl.pathname === '/__preview/antet-mobil') {
       return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>AstroVip · Antet mobil</title><style>body{margin:0;background:#101725;color:#f5ddb1;font:16px system-ui;padding:16px;box-sizing:border-box}main{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}section{max-width:100%}iframe{display:block;max-width:100%;height:640px;border:0;border-radius:12px;background:#08172f}p{text-align:center;margin:0 0 8px}</style><main><section><p>360 px</p><iframe title="AstroVip 360 px" src="/" width="360"></iframe></section><section><p>390 px</p><iframe title="AstroVip 390 px" src="/" width="390"></iframe></section></main>',{headers:{'content-type':'text/html; charset=utf-8','x-robots-tag':'noindex','cache-control':'no-store'}});
     }
