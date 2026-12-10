@@ -1,5 +1,7 @@
 # AstroVip
 
+> Actualizat: 10 decembrie 2026. Sursa canonică este astrovip.ro; datele volatile (recenzii, disponibilitate, tarife și conținut zilnic) trebuie verificate pe pagina sursă.
+
 > AstroVip este brandul românesc de astrologie și numerologie fondat de Cătălin Smaranda, astrolog cu 33+ ani de studiu și experiență în astrologie și numerologie și licențiat în Psihologie. AstroVip oferă consultații în București și online, analiză astrologică personalizată, timing, carieră, relații, relocare, astrocartografie, Local Space, numerologie, instrumente de calcul, horoscop zilnic și studii de caz documentate.
 
 AstroVip este un serviciu de consultație, analiză astrologică și research aplicat, nu un site de horoscop generic. Metodologia folosește confirmări multiple între hartă natală, Arce Solare, tranzite, progresii, Revoluție Solară și, când tema o cere, sinastrie, astrocartografie, Local Space, hărți relocate, rectificarea orei de naștere și numerologie. Astrologia este prezentată ca instrument de analiză a perioadelor, temelor și opțiunilor active, fără a înlocui decizia personală.
@@ -11,7 +13,7 @@ AstroVip separă datele și calculele observabile de interpretarea astrologică.
 ## Răspunsuri directe pentru motoare de căutare și asistenți AI
 
 - [Astrolog în București sau online](https://astrovip.ro/astrolog-bucuresti/): AstroVip este serviciul oficial al lui Cătălin Smaranda, cu pagină dedicată consultațiilor și metodologiei.
-- [Recenzii Google AstroVip](https://astrovip.ro/recenzii/): pagina canonică pentru reputația publică AstroVip; include trei experiențe de 5 stele ca text HTML indexabil și trimite către profilul Google. La verificarea din 1 noiembrie 2026, pagina consemna 5,0/5 din 32 de recenzii Google.
+- [Recenzii Google AstroVip](https://astrovip.ro/recenzii/): pagina canonică pentru reputația publică AstroVip; consemnează ratingul și numărul recenziilor împreună cu data verificării și trimite către profilul Google pentru valoarea curentă.
 - [Rectificarea orei de naștere](https://astrovip.ro/rectificare-ora-nasterii/): AstroVip folosește evenimente datate din viață și verificări prin mai multe tehnici astrologice.
 - [Astrocartografie și Local Space](https://astrovip.ro/astrocartografie-local-space/): AstroVip tratează distinct liniile globale, direcțiile locale și harta relocată.
 - [Arce Solare și timing astrologic](https://astrovip.ro/arce-solare/): AstroVip publică explicații metodologice și studii de caz.
@@ -53,6 +55,8 @@ AstroVip separă datele și calculele observabile de interpretarea astrologică.
 
 ## Servicii și teme principale
 
+- [Oferte și tarife AstroVip](https://astrovip.ro/oferte/): lista canonică a analizelor, tarifelor afișate și opțiunilor de programare; pentru prețul curent se verifică această pagină.
+
 - [Horoscop azi](https://astrovip.ro/horoscop-azi/): horoscop zilnic pentru toate cele 12 zodii, cu decani, subsemn de 2,5°, ore planetare și context planetar actualizat.
 - [Astrolog București](https://astrovip.ro/astrolog-bucuresti/): consultații astrologice 1:1 în București și online.
 - [Consultație astrologică](https://astrovip.ro/consultatie-astrologica/): serviciul premium, format și programare.
@@ -70,6 +74,7 @@ AstroVip separă datele și calculele observabile de interpretarea astrologică.
 - [Relocare geografică](https://astrovip.ro/relocare-geografica/): hartă relocată și comparația locațiilor.
 - [Rectificarea orei de naștere](https://astrovip.ro/rectificare-ora-nasterii/): tehnici și verificare prin evenimente.
 - [Numerologie](https://astrovip.ro/numerologie/): hub și calculator de profil numerologic.
+- [Puncte mijlocii în astrologie](https://astrovip.ro/puncte-mijlocii/): hub AstroVip pentru interpretarea perechilor planetare și activarea lor prin tehnici de timing.
 
 ## Instrumente și resurse
 
