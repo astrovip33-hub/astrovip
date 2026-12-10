@@ -40,14 +40,8 @@ organization = next((node for node in graph if isinstance(node, dict) and node.g
 if organization is None:
     raise SystemExit("Canonical AstroVip organization node not found")
 
-# Ground truth on the site / Google Business Profile: 5.0 from 32 reviews.
-organization["aggregateRating"] = {
-    "@type": "AggregateRating",
-    "ratingValue": 5.0,
-    "reviewCount": 32,
-    "bestRating": 5,
-    "worstRating": 1,
-}
+# External review metrics are volatile; keep them in dated visible copy, not first-party Organization schema.
+organization.pop("aggregateRating", None)
 
 website = next((node for node in graph if isinstance(node, dict) and node.get("@id") == WEBSITE_ID), None)
 if website is None:
@@ -85,7 +79,7 @@ entity_doc["@context"] = "https://schema.org"
 canonical_json = json.dumps(entity_doc, ensure_ascii=False, separators=(",", ":"))
 canonical_script = f'<script id="{CANONICAL_ID}" type="application/ld+json">{canonical_json}</script>'
 html = html[:match.start()] + canonical_script + html[match.end():]
-changes.append("canonical-entity-rating-32")
+changes.append("canonical-entity-normalized")
 
 # Remove the second copy of Person/LocalBusiness/Organization.
 duplicate_graph_re = re.compile(
@@ -232,8 +226,5 @@ for node_id in (ORG_ID, PERSON_ID, WEBSITE_ID, WEBPAGE_ID):
         raise SystemExit(f"Expected exactly one canonical node for {node_id}")
 
 final_org = nodes_with_id(ORG_ID)[0]
-rating = final_org.get("aggregateRating", {})
-if rating.get("ratingValue") != 5.0 or rating.get("reviewCount") != 32:
-    raise SystemExit("AstroVip aggregateRating is not 5.0 / 32 reviews")
-if '"reviewCount":33' in final or '"reviewCount":"33"' in final:
-    raise SystemExit("Stale reviewCount=33 remains in homepage schema")
+if final_org.get("aggregateRating"):
+    raise SystemExit("Volatile AggregateRating must not be hard-coded in homepage organization schema")

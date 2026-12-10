@@ -135,6 +135,13 @@ def main():
                             errors.append(f'{route}: invalid date {value}')
                 if node.get('datePublished', '') > node.get('dateModified', '9999'):
                     errors.append(f'{route}: publication follows revision')
+    entity = json.loads(read('/astrovip-entity.json'))
+    for node in nodes(entity):
+        node_type = node.get('@type')
+        types = set(node_type) if isinstance(node_type, list) else {node_type}
+        if types & {'Organization', 'LocalBusiness', 'ProfessionalService'} and node.get('aggregateRating'):
+            errors.append('astrovip-entity.json: volatile aggregateRating must not be hard-coded on first-party organization schema')
+
     llms = read('/llms.txt')
     if not llms.startswith('# AstroVip\n'):
         errors.append('llms.txt: missing project H1')

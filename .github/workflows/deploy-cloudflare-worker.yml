@@ -296,6 +296,43 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.www-redirect.jsonc
 
+      - name: Verify production security headers and canonical redirect
+        shell: bash
+        run: |
+          set -euo pipefail
+          HDR=$(mktemp)
+          URL="https://astrovip.ro/?security=${GITHUB_SHA}"
+          OK=0
+          for ATTEMPT in $(seq 1 12); do
+            : > "$HDR"
+            curl -sS -D "$HDR" -o /dev/null --retry 2 --retry-delay 2 "$URL" || true
+            if grep -Eiq '^strict-transport-security:[[:space:]]*max-age=31536000' "$HDR" \
+              && grep -Eiq '^x-content-type-options:[[:space:]]*nosniff' "$HDR" \
+              && grep -Eiq '^referrer-policy:[[:space:]]*strict-origin-when-cross-origin' "$HDR" \
+              && grep -Eiq '^content-security-policy-report-only:' "$HDR"; then
+              OK=1
+              break
+            fi
+            sleep 5
+          done
+          if [ "$OK" != "1" ]; then
+            echo "::error::Required production security headers are missing after propagation."
+            cat "$HDR"
+            exit 71
+          fi
+
+          STATUS=$(curl -sS -o /dev/null -w '%{http_code}' --max-redirs 0 "https://astrovip.ro/programare/" || true)
+          if [ "$STATUS" != "308" ]; then
+            echo "::error::/programare/ returned HTTP $STATUS instead of 308."
+            exit 72
+          fi
+          LOCATION=$(curl -sS -D - -o /dev/null --max-redirs 0 "https://astrovip.ro/programare/" | awk 'BEGIN{IGNORECASE=1} /^location:/ {sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); print; exit}')
+          case "$LOCATION" in
+            https://astrovip.ro/booking/*) ;;
+            *) echo "::error::Unexpected /programare/ Location: $LOCATION"; exit 73 ;;
+          esac
+          echo "Production security headers and canonical booking redirect verified."
+
       - name: Verify Swiss Koch browser chain in production
         shell: bash
         run: |

@@ -26,11 +26,14 @@ class Page(HTMLParser):
         self.titles = []
         self.canonicals = []
         self.descriptions = []
+        self.h1_count = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "head":
             self.in_head = True
+        if tag == "h1":
+            self.h1_count += 1
         if tag == "a" and attrs.get("href"):
             if "nofollow" not in attrs.get("rel", "").lower().split():
                 self.links.add(attrs["href"])
@@ -104,6 +107,8 @@ def main():
                 errors.append(f"Noindex in sitemap: {source}")
             if not page.title.strip() or not page.description.strip():
                 errors.append(f"Missing title or description: {source}")
+            if page.h1_count != 1:
+                errors.append(f"Expected exactly one H1: {source} (found {page.h1_count})")
             for field in ("titles", "descriptions", "canonicals"):
                 if len(getattr(page, field)) != 1:
                     errors.append(f"Expected one {field}: {source}")
