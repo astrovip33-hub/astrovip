@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { chromium, request } from 'playwright';
 import { MENU_LUX_REVISION } from '../mobile-menu-lux-cards.js';
 
-const base = 'https://astrovip-preview-ux-compact.astrovip33.workers.dev/';
+const base = 'https://astrovip.ro/';
+console.log('AV_MENU_BASE:'+base);
 const api = await request.newContext();
 let ready = false;
 for (let attempt = 0; attempt < 75; attempt++) {
