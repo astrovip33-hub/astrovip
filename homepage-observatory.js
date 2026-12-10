@@ -120,7 +120,7 @@ html.av-ultra-home-production body:not(.guide-page):has(#av-observatory-mobile) 
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]{isolation:isolate;min-height:clamp(72px,21.08vw,94px)!important;background:linear-gradient(112deg,#183d66,#101d39 48%,#151b36)!important}
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]>.avobs-portal-vector{display:block!important;position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]>.wrap.nav.av-header-row{min-height:clamp(72px,21.08vw,94px)!important;box-sizing:border-box!important;padding:0 15px!important;background:transparent!important;align-items:center!important}
-html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] a.brand.av-brand-premium .av-header-wordmark{font-size:clamp(35px,10.38vw,43px)!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] a.brand.av-brand-premium .av-header-wordmark{font-size:clamp(31px,9.3vw,39px)!important}
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb{position:relative!important;display:grid!important;place-items:center!important;justify-content:center!important;justify-items:center!important;width:44px!important;height:44px!important;min-width:44px!important;padding:0!important;isolation:isolate}
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb::before{content:""!important;display:block!important;position:absolute!important;inset:2px 0!important;z-index:-1;pointer-events:none;border:1px solid #6f9bc1!important;border-radius:9px!important;background:#101e34!important;box-shadow:none!important}
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines{width:29px!important;min-width:29px!important;flex-basis:29px!important;outline:none!important;box-shadow:none!important;transform:none!important}
@@ -130,10 +130,10 @@ html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[da
 
 /* Future alloy wordmark and three precision menu strokes. */
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] a.brand.av-brand-premium .av-header-wordmark{
- font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-style:oblique 12deg!important;font-weight:840!important;letter-spacing:-.072em!important;
- color:#f4d184!important;background:linear-gradient(180deg,#fff3ca 4%,#f8d990 39%,#cc984f 51%,#eac489 69%,#ffe8ae 94%)!important;
+ font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-style:normal!important;font-weight:840!important;letter-spacing:-.072em!important;
+ color:#f9e4b7!important;background:linear-gradient(180deg,#fffaf0 4%,#ffedcd 39%,#e7c68e 51%,#f4dbac 69%,#fff0d2 94%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
- text-transform:none!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 #75552a) drop-shadow(0 0 7px #dca55840)!important;
+ text-transform:none!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 #957240) drop-shadow(0 0 6px #f6dbab30)!important;
 }
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines .hamb-line{
  height:3px!important;border-radius:1px!important;
