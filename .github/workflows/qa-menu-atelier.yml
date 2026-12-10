@@ -1,0 +1,23 @@
+name: Capture mobile menu preview
+
+on:
+  push:
+    branches: ["qa/mobile-menu-atelier-20261210"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mobile-menu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.0
+          npx playwright install --with-deps chromium
+      - name: Verify native menu and capture public preview
+        run: node scripts/qa-menu-atelier.mjs
