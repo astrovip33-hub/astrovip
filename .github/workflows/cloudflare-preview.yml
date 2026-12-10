@@ -71,13 +71,13 @@ jobs:
         run: |
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
-          echo "Preview URL: https://astrovip-preview-ux-compact.${CLOUDFLARE_ACCOUNT_ID}.workers.dev"
+          echo "Preview URL: https://astrovip-preview-ux-compact.astrovip33.workers.dev"
 
       - name: Verify isolated preview headers and redirects
         shell: bash
         run: |
           set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.${CLOUDFLARE_ACCOUNT_ID}.workers.dev"
+          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
           HDR=$(mktemp)
           curl -sS -D "$HDR" -o /dev/null --retry 5 --retry-delay 2 "$BASE/"
           grep -Eiq '^x-robots-tag:.*noindex' "$HDR"
