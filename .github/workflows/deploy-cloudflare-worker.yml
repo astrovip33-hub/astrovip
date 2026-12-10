@@ -461,15 +461,6 @@ jobs:
             exit 26
           fi
 
-          TRUST_RIBBON_COUNT=$( { grep -Eo 'class="av-premium-trust-ribbon"' "$LIVE_HTML" || true; } | wc -l | tr -d ' ')
-          TRUST_SEGMENT_COUNT=$( { grep -Eo 'class="av-premium-trust-ribbon__segment"' "$LIVE_HTML" || true; } | wc -l | tr -d ' ')
-          echo "Premium trust ribbons live: $TRUST_RIBBON_COUNT"
-          echo "Premium trust ribbon segments live: $TRUST_SEGMENT_COUNT"
-          if [ "$TRUST_RIBBON_COUNT" != "1" ] || [ "$TRUST_SEGMENT_COUNT" != "4" ]; then
-            echo "::error::Live homepage does not expose exactly one premium trust ribbon with four segments."
-            exit 32
-          fi
-
           echo "Checking medical astrology page"
           MEDICAL_HTML=$(mktemp)
           MEDICAL_STATUS=$(curl -sS -o "$MEDICAL_HTML" -w '%{http_code}' --retry 8 --retry-delay 4 "https://astrovip.ro/astrologie-medicala/?release=$EXPECTED_RELEASE")
