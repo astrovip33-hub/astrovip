@@ -10,7 +10,7 @@ import re
 import sys
 
 BASELINES = {
-    "index.html": {"styles": 103, "important": 2998, "css": 35, "scripts": 28},
+    "index.html": {"styles": 102, "important": 2938, "css": 33, "scripts": 28},
     "oferte/index.html": {"styles": 82, "important": 2854, "css": 33, "scripts": 31},
     "puncte-mijlocii/index.html": {"styles": 54, "important": 1889, "css": 30, "scripts": 17},
 }
