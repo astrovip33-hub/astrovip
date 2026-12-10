@@ -13,6 +13,7 @@ ORG_URL = "https://astrovip.ro/"
 ORG_SOCIAL_LINKS = [
     "https://www.google.com/maps?cid=15612666586801751925",
     "https://www.instagram.com/astrovip333/",
+    "https://x.com/astrovip33",
     "https://www.threads.net/@astrovip333",
     "https://www.pinterest.com/astrovip33/",
     "https://www.tiktok.com/@astrovip338",
