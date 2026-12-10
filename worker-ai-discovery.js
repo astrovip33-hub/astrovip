@@ -13,7 +13,6 @@ const CANONICAL_NAP_STYLE = `<style id="av-canonical-nap-style">.av-canonical-na
 const HOME_AUTHORITY_STYLE = `<style id="av-home-local-authority-style">.av-home-local-authority{box-sizing:border-box;width:min(1120px,calc(100% - 28px));margin:10px auto 16px;padding:9px 14px;border:1px solid rgba(231,198,106,.28);border-radius:12px;background:linear-gradient(180deg,rgba(8,17,13,.92),rgba(3,8,6,.96));color:#d8dfda;text-align:center;font:700 12px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}.av-home-local-authority strong{color:#f1d983}.av-home-local-authority a{color:#9cf4b7!important;font-weight:850;text-decoration:none}.av-home-local-authority a:hover{text-decoration:underline;text-underline-offset:3px}.av-home-local-authority--mobile{display:none}@media(max-width:820px){.av-home-local-authority--desktop{display:none!important}.av-home-local-authority--mobile{display:block!important;width:calc(100% - 24px);margin:9px 12px 13px;padding:9px 11px;font-size:11px;line-height:1.5;border-radius:11px}}</style>`;
 const HOME_AUTHORITY_MOBILE = `<div class="av-home-local-authority av-home-local-authority--mobile"><strong>Cătălin Smaranda · Astrolog București</strong> · Bulevardul Unirii 33 · Consultații 1:1 premium · 5,0/5 din 32 recenzii · <a href="/despre-astrovip/">Despre AstroVip</a></div>`;
 const HOME_AUTHORITY_DESKTOP = `<div class="av-home-local-authority av-home-local-authority--desktop"><strong>Cătălin Smaranda · Astrolog București</strong> · Bulevardul Unirii 33 · Consultații 1:1 premium · 5,0/5 din 32 recenzii · <a href="/despre-astrovip/">Despre AstroVip</a></div>`;
-const HOME_ABOUT_HARD_KILL = `<style id="av-about-hard-kill-20261101">.av-about-home{display:none!important;visibility:hidden!important;opacity:0!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;overflow:hidden!important}</style><script id="av-about-hard-kill-script-20261101">(()=>{const k=()=>document.querySelectorAll('.av-about-home').forEach(n=>n.remove());if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',k,{once:true});else k();new MutationObserver(k).observe(document.documentElement,{childList:true,subtree:true})})();</script>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
 
@@ -92,7 +91,7 @@ export default {
       })
       .on('head', {
         element(element) {
-          element.append(LLMS_DISCOVERY_LINK + CANONICAL_NAP_STYLE + (isHome ? "<style id=\"av-royal-elite-2027\">#astrovip-footer.avf-footer{position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 35%,#174b8d,#07162f 55%,#020611 90%)!important;border-top:2px solid #e8c986!important;border-radius:38px 38px 0 0!important;box-shadow:0 -8px 26px #2c8cff33!important}#astrovip-footer .avf-shell{background:transparent!important}#astrovip-footer .avf-assurance{gap:12px!important}#astrovip-footer .avf-assurance-card{position:relative!important;overflow:hidden!important;border:1px solid #c9ab6a!important;border-radius:38px 12px 38px 12px!important;padding:12px!important;box-sizing:border-box!important;background:linear-gradient(145deg,#87c9ff55,#193e73 25%,#07142d 65%,#244c83)!important;box-shadow:0 12px 18px #0009,0 0 16px #2c8cff55,inset 0 2px 3px #fff6!important}#astrovip-footer .avf-assurance-card:nth-child(2){border-radius:12px 38px 12px 38px!important}#astrovip-footer .avf-assurance-image{background:transparent!important;border:0!important;box-shadow:none!important}#astrovip-footer .avf-assurance-card:hover{box-shadow:0 0 25px #58baff88!important}#astrovip-footer .av-canonical-nap{padding:22px 10px!important;border-top:1px solid #d6bd80!important;border-bottom:1px solid #7398cc!important;border-radius:50% / 18%!important;background:linear-gradient(180deg,#386aa644,#08162f99)!important;box-shadow:0 -7px 20px #358bff22!important;color:#e1ebff!important}#astrovip-footer .av-canonical-nap strong{color:#ffe4ac!important;font-family:Georgia,serif!important;font-size:17px!important}#astrovip-footer .av-canonical-nap a{color:#ffe3a2!important}</style>" + FUTURE_CARDS_STYLE + HOME_AUTHORITY_STYLE + HOME_ABOUT_HARD_KILL : ''), { html: true });
+          element.append(LLMS_DISCOVERY_LINK + CANONICAL_NAP_STYLE + (isHome ? "<style id=\"av-royal-elite-2027\">#astrovip-footer.avf-footer{position:relative!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 35%,#174b8d,#07162f 55%,#020611 90%)!important;border-top:2px solid #e8c986!important;border-radius:38px 38px 0 0!important;box-shadow:0 -8px 26px #2c8cff33!important}#astrovip-footer .avf-shell{background:transparent!important}#astrovip-footer .avf-assurance{gap:12px!important}#astrovip-footer .avf-assurance-card{position:relative!important;overflow:hidden!important;border:1px solid #c9ab6a!important;border-radius:38px 12px 38px 12px!important;padding:12px!important;box-sizing:border-box!important;background:linear-gradient(145deg,#87c9ff55,#193e73 25%,#07142d 65%,#244c83)!important;box-shadow:0 12px 18px #0009,0 0 16px #2c8cff55,inset 0 2px 3px #fff6!important}#astrovip-footer .avf-assurance-card:nth-child(2){border-radius:12px 38px 12px 38px!important}#astrovip-footer .avf-assurance-image{background:transparent!important;border:0!important;box-shadow:none!important}#astrovip-footer .avf-assurance-card:hover{box-shadow:0 0 25px #58baff88!important}#astrovip-footer .av-canonical-nap{padding:22px 10px!important;border-top:1px solid #d6bd80!important;border-bottom:1px solid #7398cc!important;border-radius:50% / 18%!important;background:linear-gradient(180deg,#386aa644,#08162f99)!important;box-shadow:0 -7px 20px #358bff22!important;color:#e1ebff!important}#astrovip-footer .av-canonical-nap strong{color:#ffe4ac!important;font-family:Georgia,serif!important;font-size:17px!important}#astrovip-footer .av-canonical-nap a{color:#ffe3a2!important}</style>" + FUTURE_CARDS_STYLE + HOME_AUTHORITY_STYLE : ''), { html: true });
         }
       })
       .on('script[src^="/assets/site-editor-runtime.js"]', {
@@ -138,16 +137,6 @@ export default {
             if (homeAuthorityDesktopMounted) return;
             homeAuthorityDesktopMounted = true;
             element.after(HOME_AUTHORITY_DESKTOP, { html: true });
-          }
-        })
-        .on('#av-cert-l7x', {
-          element(element) {
-            element.remove();
-          }
-        })
-        .on('#av-pfa-footer-card', {
-          element(element) {
-            element.remove();
           }
         });
     }
