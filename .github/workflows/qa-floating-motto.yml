@@ -1,0 +1,23 @@
+name: Capture floating motto
+
+on:
+  push:
+    branches: ["qa/floating-motto-20261210"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  floating-motto:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install browser test tools
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.0
+          npx playwright install --with-deps chromium
+      - name: Verify the floating motto and capture the public page
+        run: node scripts/qa-floating-motto.mjs
