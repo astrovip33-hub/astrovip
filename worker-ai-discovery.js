@@ -1,6 +1,6 @@
 import app from './worker-home-ultra.js';
 import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
-import { OBSERVATORY_HTML, OBSERVATORY_STYLE } from './homepage-observatory.js';
+import { OBSERVATORY_HTML, OBSERVATORY_PORTAL_ART, OBSERVATORY_STYLE } from './homepage-observatory.js';
 
 const LLMS_DISCOVERY_LINK = '<link rel="describedby" href="/llms.txt" type="text/plain">';
 
@@ -16,6 +16,9 @@ const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astr
 export default {
   async fetch(request, env, ctx) {
     const requestUrl = new URL(request.url);
+    if (requestUrl.hostname === 'astrovip-preview-ux-compact.astrovip33.workers.dev' && requestUrl.pathname === '/__preview/antet-mobil') {
+      return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>AstroVip · Antet mobil</title><style>body{margin:0;background:#101725;color:#f5ddb1;font:16px system-ui;padding:16px;box-sizing:border-box}main{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}section{max-width:100%}iframe{display:block;max-width:100%;height:640px;border:0;border-radius:12px;background:#08172f}p{text-align:center;margin:0 0 8px}</style><main><section><p>360 px</p><iframe title="AstroVip 360 px" src="/" width="360"></iframe></section><section><p>390 px</p><iframe title="AstroVip 390 px" src="/" width="390"></iframe></section></main>',{headers:{'content-type':'text/html; charset=utf-8','x-robots-tag':'noindex','cache-control':'no-store'}});
+    }
 
     if (requestUrl.pathname === TEACHER_IMAGE_PATH) {
       const raw = await fetch(TEACHER_IMAGE_RAW, {
@@ -102,6 +105,7 @@ export default {
     if (isHome) {
       rewriter
         .on('head', { element(element) { element.append(OBSERVATORY_STYLE, {html:true}); } })
+        .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend(OBSERVATORY_PORTAL_ART, {html:true}); } })
         .on('#astrovip-hero', { element(element) { element.prepend(OBSERVATORY_HTML, {html:true}); } })
         .on('#astrovip-hero picture source[media="(max-width: 820px)"]', { element(element) { element.remove(); } })
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
