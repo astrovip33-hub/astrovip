@@ -87,6 +87,10 @@ html body:not(.guide-page) main#top #astrovip-hero #av-observatory-mobile{displa
 #av-observatory-mobile .avobs-title{position:relative;margin:34px 0 0;color:#fbf2df;font:400 clamp(44px,14vw,66px)/.93 Georgia,serif;letter-spacing:-.025em;text-transform:none;text-shadow:none}
 #av-observatory-mobile .avobs-title span{display:block;color:#edca89;font-size:1.12em;margin-top:3px}
 #av-observatory-mobile .avobs-subtitle{box-sizing:border-box;width:fit-content;max-width:100%;margin:10px auto 0;padding:5px 12px;border:1px solid #e8cc8d5c;border-radius:8px;background:#071934;color:#fff4df;font-size:clamp(14px,4.35vw,17px);font-weight:750;line-height:1.25;letter-spacing:.01em;text-align:center;text-wrap:balance}\n#av-observatory-mobile .avobs-subtitle strong{color:#ffe0a2;font-weight:800}
+@media(max-height:700px){
+ #av-observatory-mobile .avobs-title{font-size:clamp(35px,10.6vw,43px)}
+ #av-observatory-mobile .avobs-subtitle{margin-top:7px}
+}
 #av-observatory-mobile .avobs-cta{display:inline-flex;align-items:center;justify-content:center;min-height:49px;min-width:min(240px,100%);margin-top:22px;padding:8px 20px;border:1px solid #deb779;border-radius:12px;box-shadow:inset 0 0 0 3px #f4d396,inset 0 0 0 4px #a37a49;background:linear-gradient(150deg,#fff0ca,#e7c482 56%,#b98042);color:#14223a;font-size:15px;font-weight:800;text-decoration:none}
 #av-observatory-services{max-width:520px;margin:36px auto 0;padding-top:22px;border-top:1px solid #a0885b65;text-align:left;scroll-margin-top:94px}
 #av-observatory-services h3{margin:0;color:#f6ead3;font:400 27px/1.26 Georgia,serif;text-transform:none}
