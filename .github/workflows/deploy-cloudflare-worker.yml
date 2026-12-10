@@ -498,15 +498,27 @@ jobs:
               exit 42
             fi
           done
-          LANGUAGE_AR_COUNT=$( { grep -o 'href="/ar/"' "$LIVE_HTML" || true; } | wc -l | tr -d ' ')
-          LANGUAGE_RU_COUNT=$( { grep -o 'href="/ru/"' "$LIVE_HTML" || true; } | wc -l | tr -d ' ')
+          LANGUAGE_COUNTS=$(python3 - "$LIVE_HTML" <<'PY'
+          import re,sys
+          html=open(sys.argv[1],encoding="utf-8",errors="ignore").read()
+          anchors=re.findall(r'<a\b[^>]*\bhref=["\'](/(?:ar|ru)/)["\'][^>]*>',html,re.I)
+          print(anchors.count('/ar/'), anchors.count('/ru/'))
+          PY
+          )
+          read -r LANGUAGE_AR_COUNT LANGUAGE_RU_COUNT <<<"$LANGUAGE_COUNTS"
           if [ "$LANGUAGE_AR_COUNT" != "1" ] || [ "$LANGUAGE_RU_COUNT" != "1" ]; then
-            echo "::error::Language selector duplication: AR=$LANGUAGE_AR_COUNT RU=$LANGUAGE_RU_COUNT (expected exactly 1 each in the live document)."
+            echo "::error::Language selector duplication: AR=$LANGUAGE_AR_COUNT RU=$LANGUAGE_RU_COUNT (expected exactly 1 real anchor each)."
             exit 46
           fi
-          CHAT_COUNT=$( { grep -o 'class="avchat-launcher[^"]*"' "$LIVE_HTML" || true; } | wc -l | tr -d ' ')
+          CHAT_COUNT=$(python3 - "$LIVE_HTML" <<'PY'
+          import re,sys
+          html=open(sys.argv[1],encoding="utf-8",errors="ignore").read()
+          buttons=re.findall(r'<button\b[^>]*\bclass=["\'][^"\']*\bavchat-launcher\b[^"\']*["\'][^>]*>',html,re.I)
+          print(len(buttons))
+          PY
+          )
           if [ "$CHAT_COUNT" != "1" ] || ! grep -q 'class="av-footer-action-tools"' "$LIVE_HTML"; then
-            echo "::error::Current footer tools must expose exactly one AstroVip Chat launcher."
+            echo "::error::Current footer tools must expose exactly one real AstroVip Chat launcher."
             exit 44
           fi
           echo "Current responsive navigation verified: one language selector and one footer Chat launcher."
