@@ -34,6 +34,10 @@ OG_RE = re.compile(
     r'<meta\b[^>]*content=["\']([^"\']+)["\'][^>]*property=["\']og:image["\'][^>]*>',
     re.I,
 )
+NOINDEX_RE = re.compile(
+    r'<meta\b(?=[^>]*\bname=["\']robots["\'])(?=[^>]*\bcontent=["\'][^"\']*noindex[^"\']*["\'])[^>]*>',
+    re.I,
+)
 
 AUTHOR_BOX = """
 <aside class="guide-author av-author-trust" aria-label="Despre autor">
@@ -43,22 +47,6 @@ AUTHOR_BOX = """
 </aside>
 """.strip()
 
-DESKTOP_TRUST_RIBBON_STYLE = """
-<style id="astrovip-desktop-hide-hero-trust-ribbon-20261006">
-@media (min-width:821px){
-  html body:not(.guide-page) main#top .hero.av-hero-v2 .av-premium-trust-ribbon{
-    display:none!important;
-    visibility:hidden!important;
-    height:0!important;
-    min-height:0!important;
-    margin:0!important;
-    padding:0!important;
-    border:0!important;
-    overflow:hidden!important;
-  }
-}
-</style>
-""".strip()
 
 def page_image(html: str) -> str:
     m = OG_RE.search(html)
@@ -184,20 +172,6 @@ def enrich(node, image_url: str) -> bool:
             changed = enrich(value, image_url) or changed
     return changed
 
-def force_desktop_hide_trust_ribbon(html: str) -> str:
-    # Inject a late, inline production rule so browser/CDN caches of external CSS
-    # cannot keep the Hero trust ribbon visible on desktop.
-    html = re.sub(
-        r'\s*<style\s+id=["\']astrovip-desktop-hide-hero-trust-ribbon-20261006["\'][\s\S]*?</style>\s*',
-        "\n",
-        html,
-        flags=re.I,
-    )
-    marker = "</head>"
-    if marker in html.lower():
-        pos = html.lower().rfind(marker)
-        return html[:pos].rstrip() + "\n" + DESKTOP_TRUST_RIBBON_STYLE + "\n" + html[pos:]
-    return DESKTOP_TRUST_RIBBON_STYLE + "\n" + html
 
 files_scanned = 0
 files_changed = 0
@@ -206,11 +180,18 @@ author_boxes_added = 0
 invalid_blocks = 0
 
 for path in ROOT.rglob("index.html"):
-    if any(part in {".git","node_modules"} for part in path.parts):
+    if any(part in {".git","node_modules",".wrangler"} for part in path.parts):
+        continue
+    # The 10k legacy Atlas is served noindex and is intentionally outside the
+    # editorial/search corpus. Do not spend build time rewriting it.
+    if path.parts and path.parts[0] == "atlas":
         continue
     try:
         html = path.read_text(encoding="utf-8", errors="ignore")
     except Exception:
+        continue
+    # Structured-data enrichment has no search value on explicitly noindex pages.
+    if NOINDEX_RE.search(html):
         continue
 
     files_scanned += 1
@@ -237,8 +218,6 @@ for path in ROOT.rglob("index.html"):
     updated = SCRIPT_RE.sub(repl, html)
 
     # Preserve editorial review counts and verification dates; deployment is not verification.
-    if path == ROOT / "index.html":
-        updated = force_desktop_hide_trust_ribbon(updated)
 
     # Visible E-E-A-T signal: add a consistent author box only to article pages
     # that use the editorial guide layout and do not already have one.
