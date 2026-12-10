@@ -72,3 +72,20 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
           echo "Preview URL: https://astrovip-preview-ux-compact.${CLOUDFLARE_ACCOUNT_ID}.workers.dev"
+
+      - name: Verify isolated preview headers and redirects
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://astrovip-preview-ux-compact.${CLOUDFLARE_ACCOUNT_ID}.workers.dev"
+          HDR=$(mktemp)
+          curl -sS -D "$HDR" -o /dev/null --retry 5 --retry-delay 2 "$BASE/"
+          grep -Eiq '^x-robots-tag:.*noindex' "$HDR"
+          STATUS=$(curl -sS -o /dev/null -w '%{http_code}' --max-redirs 0 "$BASE/programare/" || true)
+          test "$STATUS" = "308"
+          LOCATION=$(curl -sS -D - -o /dev/null --max-redirs 0 "$BASE/programare/" | awk 'BEGIN{IGNORECASE=1} /^location:/ {sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); print; exit}')
+          case "$LOCATION" in
+            "$BASE/booking/"*) ;;
+            *) echo "::error::Unexpected preview redirect location: $LOCATION"; exit 1 ;;
+          esac
+          echo "Preview noindex and /programare/ redirect verified."
