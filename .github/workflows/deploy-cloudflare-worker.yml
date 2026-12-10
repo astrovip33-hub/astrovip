@@ -498,49 +498,18 @@ jobs:
               exit 42
             fi
           done
-          HEADER_AR_COUNT=$(python3 - "$LIVE_HTML" <<'PY'
-          import re,sys
-          html=open(sys.argv[1],encoding="utf-8",errors="ignore").read()
-          m=re.search(r'<header\b[^>]*\bclass="[^"]*\btop\b[^"]*"[^>]*>(.*?)</header>',html,re.S)
-          section=m.group(1) if m else ""
-          print(len(re.findall(r'href="/ar/"',section)))
-          PY
-          )
-          HEADER_RU_COUNT=$(python3 - "$LIVE_HTML" <<'PY'
-          import re,sys
-          html=open(sys.argv[1],encoding="utf-8",errors="ignore").read()
-          m=re.search(r'<header\b[^>]*\bclass="[^"]*\btop\b[^"]*"[^>]*>(.*?)</header>',html,re.S)
-          section=m.group(1) if m else ""
-          print(len(re.findall(r'href="/ru/"',section)))
-          PY
-          )
-          if [ "$HEADER_AR_COUNT" != "1" ] || [ "$HEADER_RU_COUNT" != "1" ]; then
-            echo "::error::Header language duplication: AR=$HEADER_AR_COUNT RU=$HEADER_RU_COUNT (expected exactly 1 each)."
+          LANGUAGE_AR_COUNT=$( { grep -o 'href="/ar/"' "$LIVE_HTML" || true; } | wc -l | tr -d ' ')
+          LANGUAGE_RU_COUNT=$( { grep -o 'href="/ru/"' "$LIVE_HTML" || true; } | wc -l | tr -d ' ')
+          if [ "$LANGUAGE_AR_COUNT" != "1" ] || [ "$LANGUAGE_RU_COUNT" != "1" ]; then
+            echo "::error::Language selector duplication: AR=$LANGUAGE_AR_COUNT RU=$LANGUAGE_RU_COUNT (expected exactly 1 each in the live document)."
             exit 46
           fi
-          echo "Header language de-duplication verified: AR=1 RU=1."
-          if ! grep -q 'avchat-nav-slot' "$LIVE_HTML"; then
-            echo "::error::Homepage does not contain the desktop Chat AstroVip nav slot."
-            exit 43
-          fi
-          HEADER_CHAT_COUNT=$(python3 - "$LIVE_HTML" <<'PY'
-          import re,sys
-          html=open(sys.argv[1],encoding="utf-8",errors="ignore").read()
-          m=re.search(r'<header\b[^>]*\bclass="[^"]*\btop\b[^"]*"[^>]*>(.*?)</header>',html,re.S)
-          section=m.group(1) if m else ""
-          print(len(re.findall(r'<button class="avchat-launcher',section)))
-          PY
-          )
-          if [ "$HEADER_CHAT_COUNT" != "1" ]; then
-            echo "::error::Header exposes $HEADER_CHAT_COUNT Chat AstroVip buttons instead of exactly 1."
+          CHAT_COUNT=$( { grep -o 'class="avchat-launcher[^"]*"' "$LIVE_HTML" || true; } | wc -l | tr -d ' ')
+          if [ "$CHAT_COUNT" != "1" ] || ! grep -q 'class="av-footer-action-tools"' "$LIVE_HTML"; then
+            echo "::error::Current footer tools must expose exactly one AstroVip Chat launcher."
             exit 44
           fi
-          CHAT_JS_STATUS=$(curl -sS -o /tmp/astrovip-chat-structural.js -w '%{http_code}' --retry 8 --retry-delay 4 "https://astrovip.ro/assets/astrovip-chat.js?v=$EXPECTED_RELEASE")
-          if [ "$CHAT_JS_STATUS" != "200" ] || ! grep -q 'desktopHost=document.querySelector(".top .nav-actions")' /tmp/astrovip-chat-structural.js || ! grep -q 'mobileHost=document.querySelector(".av-langbar .wrap")' /tmp/astrovip-chat-structural.js; then
-            echo "::error::Live chat script does not implement desktop-nav/mobile-language-bar placement."
-            exit 45
-          fi
-          echo "Current responsive header verified; legacy stylesheets absent."
+          echo "Current responsive navigation verified: one language selector and one footer Chat launcher."
 
 
 
