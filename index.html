@@ -1653,27 +1653,38 @@ html body header#av-site-header nav#menu.menu.open details:not([open]) > :is(.av
 </style>
 <script id="av-mobile-accordion-handler-20261211">
 (function(){
- const menu=document.getElementById('menu');
- if(!menu)return;
+ const menu=document.getElementById('menu'),hamb=document.getElementById('hamb');
+ if(!menu||!hamb)return;
  const mobile=matchMedia('(max-width:820px)');
- function sync(){
-  if(!menu.classList.contains('open'))return;
-  menu.inert=false;
-  menu.removeAttribute('aria-hidden');
+ const backdrop=document.querySelector('.av-pro-backdrop');
+ function setOpen(open){
+  menu.classList.toggle('open',open);
+  document.body.classList.toggle('av-menu-open',open);
+  hamb.setAttribute('aria-expanded',String(open));
+  hamb.dataset.iconState=open?'open':'closed';
+  menu.inert=!open;
+  if(backdrop)backdrop.hidden=!open;
  }
- new MutationObserver(sync).observe(menu,{attributes:true,attributeFilter:['class','inert','aria-hidden']});
  document.addEventListener('click',function(e){
-  if(!mobile.matches||!menu.classList.contains('open'))return;
-  const summary=e.target.closest('summary');
-  if(!summary||!menu.contains(summary)||summary.parentElement.tagName!=='DETAILS')return;
-  e.preventDefault();
-  e.stopImmediatePropagation();
-  const group=summary.parentElement;
-  group.open=!group.open;
+  if(!mobile.matches)return;
+  const target=e.target;
+  if(hamb.contains(target)){e.preventDefault();e.stopImmediatePropagation();setOpen(!menu.classList.contains('open'));return;}
+  if(!menu.classList.contains('open'))return;
+  const summary=target.closest('summary');
+  if(summary&&menu.contains(summary)&&summary.parentElement.tagName==='DETAILS'){
+   e.preventDefault();e.stopImmediatePropagation();summary.parentElement.open=!summary.parentElement.open;return;
+  }
+  if(target.closest('.av-pro-menu-close')||!menu.contains(target)){e.preventDefault();e.stopImmediatePropagation();setOpen(false);}
  },true);
- sync();
 })();
 </script>
+<style id="av-mobile-hit-testing-20261211">
+@media(max-width:820px){
+html body header#av-site-header:has(#menu.open) .av-pro-backdrop{pointer-events:none!important}
+html body header#av-site-header nav#menu.menu.open{isolation:isolate!important;pointer-events:auto!important;z-index:2147483000!important}
+html body header#av-site-header nav#menu.menu.open summary{position:relative!important;z-index:2!important;pointer-events:auto!important}
+}
+</style>
 <style id="av-mobile-accordion-layout-20261211">
 @media(max-width:820px){
 html body.av-ux-refresh:not(.guide-page) header#av-site-header.top nav#menu.menu.open{pointer-events:auto!important}
