@@ -14,5 +14,20 @@ const tools=[
 ['An și lună personală',['Zi naștere','Lună naștere','An analizat','Lună analizată'],([d,m,y,l])=>{if(![d,m,y,l].every(Number.isInteger)||d<1||d>31||m<1||m>12||l<1||l>12||y<1||y>9999||d>new Date(Date.UTC(2000,m,0)).getUTCDate())throw Error('Date invalide.');let a=reduce(d+m+y);return 'An personal: '+a+'\nLună personală: '+reduce(a+l)}],
 ['Ciclu numerologic al zilei',['Zi','Lună','An'],([d,m,y])=>{if(![d,m,y].every(Number.isInteger)||y<100||y>9999||m<1||m>12||d<1||d>new Date(Date.UTC(y,m,0)).getUTCDate())throw Error('Dată invalidă.');return 'Număr universal al zilei: '+reduce(d+m+y)}]
 ];
+
+tools.push(
+['Punctul Norocului și Spiritului',['Ascendent','Soare','Lună','Hartă diurnă (1) / nocturnă (0)'],([a,b,c,d])=>{if(d!==0&&d!==1)throw Error('Alege 0 sau 1.');return 'Noroc: '+fmt(a+(d?c-b:b-c))+'\nSpirit: '+fmt(a+(d?b-c:c-b))}],
+['Punct arab configurabil',['Punct A','Punct B','Punct C'],([a,b,c])=>fmt(a+b-c)],
+['Hartă Persona – țintă solară',['Longitudine natală a corpului'],([a])=>'Ținta Soarelui: '+fmt(a)+'\nMomentul revenirii trebuie determinat din efemeride; aceasta nu este harta Persona completă.'],
+['Monomoiria – metodă caldeeană',['Longitudine'],([a])=>{const rulers=['Marte','Venus','Mercur','Lună','Soare','Mercur','Venus','Marte','Jupiter','Saturn','Saturn','Jupiter'],order=['Saturn','Jupiter','Marte','Soare','Venus','Mercur','Lună'];let x=norm(a);return 'Stăpânul gradului: '+order[(order.indexOf(rulers[Math.floor(x/30)])+Math.floor(x%30))%7]}],
+['Decani caldeeni',['Longitudine'],([a])=>{const order=['Marte','Soare','Venus','Mercur','Lună','Saturn','Jupiter'];return 'Decan: '+(Math.floor(norm(a)%30/10)+1)+'\nStăpân: '+order[Math.floor(norm(a)/10)%7]}],
+['Dodecatemoria',['Longitudine'],([a])=>{let x=norm(a);return fmt(Math.floor(x/30)*30+(x%30)*12)}],
+['Faza lunară geometrică',['Soare','Lună'],([a,b])=>{let x=norm(b-a);return 'Elongație: '+x.toFixed(2)+'°\nFază aproximativă: '+['Lună nouă','Semilună în creștere','Primul pătrar','Gibboasă în creștere','Lună plină','Gibboasă în descreștere','Ultimul pătrar','Semilună în descreștere'][Math.floor((x+22.5)/45)%8]}],
+['Ore planetare – interval diurn',['Răsărit (ore zecimale)','Apus (ore zecimale)','Ziua săptămânii (1 luni – 7 duminică)'],([a,b,d])=>{if(a<0||b>24||b<=a||!Number.isInteger(d)||d<1||d>7)throw Error('Interval sau zi invalidă.');let o=['Saturn','Jupiter','Marte','Soare','Venus','Mercur','Lună'],start=o.indexOf(['Lună','Marte','Mercur','Jupiter','Venus','Saturn','Soare'][d-1]),f=x=>{let m=Math.round(x*60);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};return Array.from({length:12},(_,i)=>f(a+(b-a)*i/12)+'–'+f(a+(b-a)*(i+1)/12)+' '+o[(start+i)%7]).join('\n')}],
+['Axa zodiacală opusă',['Longitudine'],([a])=>fmt(a+180)],
+['Distanță față de axă',['Longitudine','Cuspida axei'],([a,b])=>Math.min(dist(a,b),dist(a,b+180)).toFixed(4)+'°'],
+['Ciclul numerologic de nouă ani',['An personal (1–9)'],([a])=>{if(!Number.isInteger(a)||a<1||a>9)throw Error('Introdu 1–9.');return Array.from({length:9},(_,i)=>'+'+i+' ani: '+((a-1+i)%9+1)).join('\n')}]
+);
+
 for(const [name,fields,calc] of tools){const s=document.createElement('section'),h=document.createElement('h2'),f=document.createElement('form'),out=document.createElement('output');h.textContent=name;s.append(h,f,out);out.setAttribute('aria-live','polite');const inputs=fields.map(t=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=t;i.type='number';i.step='any';i.required=true;l.append(i);f.append(l);return i});const b=document.createElement('button');b.textContent='Calculează';f.append(b);f.addEventListener('submit',e=>{e.preventDefault();try{const v=inputs.map(i=>i.valueAsNumber);if(!v.every(Number.isFinite))throw Error('Completează toate valorile.');if(name==='Aspectarium AstroVip'&&(v[2]<0||v[2]>180))throw Error('Orb invalid.');out.textContent=calc(v)}catch(e){out.textContent=e.message}});document.getElementById('grid').append(s)}
 </script></body></html>
