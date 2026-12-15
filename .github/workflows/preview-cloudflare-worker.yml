@@ -118,6 +118,18 @@ jobs:
               await cta.click();
               assert.equal(new URL(page.url()).hash,'#av-orbit-links');
               assert.equal(await hero.evaluate(el=>el.getBoundingClientRect().right>innerWidth),false);
+              const ribbon=hero.locator('#av-orbit-planets');
+              await ribbon.locator('.av-hps-item').first().waitFor({state:'visible'});
+              assert.equal(await ribbon.locator('.av-hps-sequence:not([aria-hidden]) .av-hps-item').count(),10);
+              assert.match(await ribbon.locator('.av-hps-value').first().textContent(),/\d{2}°\d{2}′/);
+              const track=ribbon.locator('.av-hps-track');
+              assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'none');
+              await page.emulateMedia({reducedMotion:'no-preference'});
+              assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'avOrbitPlanets');
+              const pause=ribbon.getByRole('button',{name:'Pauză'});
+              await pause.click();
+              assert.equal(await track.evaluate(el=>getComputedStyle(el).animationName),'none');
+              assert.equal(await ribbon.getByRole('button',{name:'Pornește'}).isVisible(),true);
               if(width<820){await page.locator('#hamb').click();await page.locator('#menu.open').waitFor({state:'visible'});}
               console.log('Observator: '+width+'px');
               await page.close();
