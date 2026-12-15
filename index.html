@@ -869,8 +869,8 @@ html body header#av-site-header button#hamb.hamb .hamb-lines{align-self:center!i
 <a id="av-offers-menu-link-20261113" href="/oferte/">Oferte și tarife</a>
 <details class="av-menu-group"><summary>Astrologie</summary><div class="av-menu-group-links"><a href="/astrologie/">Toate secțiunile de astrologie</a><a href="/astrologie/emisfere-in-astrologie/">Emisferele în astrologie</a><a href="/astrologie/emisfera-nordica/">Emisfera nordică</a><a href="/astrologie/emisfera-sudica/">Emisfera sudică</a><a href="/astrologie/emisfera-estica/">Emisfera estică</a><a href="/astrologie/emisfera-vestica/">Emisfera vestică</a><a href="/astrologie/cadrane-astrologice/">Cele patru cadrane</a><a href="/astrologie/distributia-planetelor/">Distribuția planetelor</a><a href="/astrologie/tipare-planetare/">Tipare planetare – Marc Edmund Jones</a></div></details>
 <a href="/instrumente-astrologie/">Instrumente</a>
-<a href="/algoritm-astrovip/#laborator-loto" class="av-menu-method-card"><span>Algoritm loto</span><img class="av-menu-method-art" src="/assets/astrovip-algoritm-loto-v1-grafic.png" alt="" width="31" height="39" loading="lazy" decoding="async"></a>
-<a href="/algoritm-pariuri-sportive/" class="av-menu-method-card"><span>Algoritm pariuri sportive</span><img class="av-menu-method-art" src="/assets/astrovip-algoritm-fotbal-grafic.png" alt="" width="31" height="39" loading="lazy" decoding="async"></a>
+<a href="/algoritm-astrovip/#laborator-loto" class="av-menu-method-card"><img class="av-menu-method-art" src="/assets/meniu-algoritm-loto-orbita.svg" alt="" width="240" height="130" loading="lazy" decoding="async"><span>Algoritm loto</span></a>
+<a href="/algoritm-pariuri-sportive/" class="av-menu-method-card"><img class="av-menu-method-art" src="/assets/meniu-algoritm-fotbal-teren.svg" alt="" width="240" height="130" loading="lazy" decoding="async"><span>Algoritm pariuri sportive</span></a>
 <a href="/horoscop-azi/">Semnătura AstroVip de azi</a>
 <a href="/ascendent-soare-luna/">Ascendent | Soare | Luna</a>
 <a href="/studii-de-caz/">116 Studii de Caz</a><a href="/puncte-mijlocii/">Puncte Mijlocii</a>
@@ -1798,10 +1798,10 @@ html body #astrovip-hero #av-hero-timing-card .av-timing-separator{color:#d9b777
 #menu .av-menu-method-art{display:none}
 @layer astrovip-menu-fit {
 @media (max-width:820px) {
-html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>a.av-menu-method-card{justify-content:space-between!important;gap:6px!important}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>a.av-menu-method-card{flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:5px!important;padding:5px 6px 7px!important}
 html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>a.av-menu-method-card::before{display:none!important}
-#menu.open .av-menu-method-card>span{min-width:0;text-align:left;overflow-wrap:normal}
-#menu.open .av-menu-method-card .av-menu-method-art{display:block!important;flex:0 0 31px;width:31px;height:39px;object-fit:cover;object-position:center top;border-radius:5px;border:1px solid #e5c481;box-shadow:0 2px 6px #050b1a}
+#menu.open .av-menu-method-card>span{min-width:0;text-align:center;overflow-wrap:normal;display:grid;place-items:center;min-height:2.5em}
+#menu.open .av-menu-method-card .av-menu-method-art{display:block!important;flex:0 0 auto;width:100%;height:auto;aspect-ratio:24/13;object-fit:cover;object-position:center;border-radius:7px;border:1px solid #e5c481;box-shadow:0 2px 6px #050b1a}
 }
 }
 </style>
