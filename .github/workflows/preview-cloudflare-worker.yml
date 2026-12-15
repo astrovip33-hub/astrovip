@@ -130,6 +130,12 @@ jobs:
                   assert.equal(after.homeCards,width<821?4:9);
                   const featured=p.locator('#av-home-example[data-av-study-feature="business-2016"]');
                   assert.ok(await featured.isVisible());
+                  const cover=featured.locator('img.av-home-study-cover');
+                  await cover.scrollIntoViewIfNeeded();
+                  await p.waitForFunction(()=>{const img=document.querySelector('#av-home-example .av-home-study-cover');return img?.complete&&img.naturalWidth>0;},undefined,{timeout:10000});
+                  const cb=await cover.boundingBox(),fb=await featured.boundingBox();
+                  assert.ok(cb&&fb&&cb.x>=fb.x&&cb.x+cb.width<=fb.x+fb.width+1,JSON.stringify({cb,fb,width}));
+                  await p.evaluate(()=>scrollTo(0,0));
                   assert.equal(await featured.locator('a').getAttribute('href'),'/studii-de-caz/infiintare-firma-7-decembrie-2016/');
                   const rail=p.locator('#astrovip-footer .avf-social');
                   assert.equal(await rail.locator('.avf-social-label').count(),0);
