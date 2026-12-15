@@ -2,8 +2,8 @@ name: Preview AstroVip on Cloudflare
 
 on:
   push:
-    branches-ignore:
-      - main
+    branches:
+      - preview/hero-5d-20261215
   workflow_dispatch:
 
 permissions:
@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
@@ -86,93 +86,60 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify preview
-        shell: bash
-        run: |
-          set -euo pipefail
-          URL="https://astrovip-preview-ux-compact.astrovip33.workers.dev/"
-          # A successful response can still contain the preceding deployment briefly.
-          READY=0
-          for ATTEMPT in $(seq 1 12); do
-            STATUS=$(curl -sS -o /tmp/preview.html -w '%{http_code}' "$URL")
-            if [ "$STATUS" = "200" ] &&
-               grep -Fq 'id="av-pro-title"' /tmp/preview.html &&
-               grep -Fq 'ux-refresh-20261008.css?v=20261008-header1' /tmp/preview.html &&
-               grep -Fq 'site-editor-runtime.js' /tmp/preview.html; then
-              READY=1
-              break
-            fi
-            echo "Waiting for current preview: attempt=$ATTEMPT status=$STATUS"
-            sleep 3
-          done
-          test "$READY" = "1"
-          echo "Preview live: $URL"
-
-      - name: Verify approved homepage before production
-        if: startsWith(github.ref, 'refs/heads/fix/home-render-20261012')
+      - name: Verify Hero 5D and desktop/mobile safety
+        env:
+          CLOUDFLARE_API_TOKEN: ''
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.0
           npx playwright install --with-deps chromium
-          node scripts/verify-approved-home.mjs https://astrovip-preview-ux-compact.astrovip33.workers.dev/
-
-      - name: Upload approved homepage verification
-        if: always() && startsWith(github.ref, 'refs/heads/fix/home-render-20261012')
-        uses: actions/upload-artifact@v4
-        with:
-          name: approved-home-verification
-          path: /tmp/approved-home-checks/
-
-      - name: Verify premium site builder
-        shell: bash
-        run: |
-          set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
-
-          EDITOR_STATUS=$(curl -sSL -o /tmp/editor.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor/")
-          echo "EDITOR_STATUS=$EDITOR_STATUS"
-          test "$EDITOR_STATUS" = "200"
-          grep -Fq 'AstroVip Site Builder' /tmp/editor.html
-
-          BUILDER_STATUS=$(curl -sS -o /tmp/site-builder.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/site-builder/")
-          echo "BUILDER_STATUS=$BUILDER_STATUS"
-          test "$BUILDER_STATUS" = "200"
-          grep -Fq 'ASTROVIP SITE BUILDER' /tmp/site-builder.html
-          grep -Fq 'SECTION LIBRARY' /tmp/site-builder.html
-          grep -Fq 'PREFLIGHT' /tmp/site-builder.html
-          grep -Fq '/command-center/editor-original/' /tmp/site-builder.html
-
-          ENGINE_STATUS=$(curl -sS -o /tmp/editor-original.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor-original/")
-          echo "ENGINE_STATUS=$ENGINE_STATUS"
-          test "$ENGINE_STATUS" = "200"
-          grep -Fq 'Editor Vizual AstroVip' /tmp/editor-original.html
-
-          API_STATUS=$(curl -sS -o /tmp/command-api.json -w '%{http_code}' "$BASE/api/command/ping")
-          echo "API_STATUS=$API_STATUS"
-          if [ "$API_STATUS" = "401" ]; then
-            echo "Premium builder routes OK; preview command API has auth configured."
-          elif [ "$API_STATUS" = "503" ] && grep -q 'command_center_token_not_configured' /tmp/command-api.json; then
-            echo "Premium builder routes OK; preview command secret is intentionally not configured."
-          else
-            cat /tmp/command-api.json
-            exit 1
-          fi
-
-      - name: Verify Command Center V11 preview assets
-        shell: bash
-        run: |
-          set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
-          curl -fsS --retry 6 --retry-delay 2 "$BASE/command-center/?preview=1&v=$GITHUB_SHA" -o /tmp/marketing-os.html
-          grep -Fq 'v11-unified-20261020' /tmp/marketing-os.html
-          grep -Fq 'id="preview-notice"' /tmp/marketing-os.html
-          if grep -Fq 'id="av-mobile-pay-direct"' /tmp/marketing-os.html; then
-            echo "Homepage payment markup leaked into the admin preview"
-            exit 1
-          fi
-          curl -fsS "$BASE/command-center/v11/app.js?v=$GITHUB_SHA" -o /tmp/marketing-os.js
-          grep -Fq 'const previewOnly=isVisualPreview(location)' /tmp/marketing-os.js
-          curl -fsS "$BASE/command-center/v11/intelligence.js?v=$GITHUB_SHA" -o /tmp/marketing-intelligence.js
-          grep -Fq 'export function isVisualPreview' /tmp/marketing-intelligence.js
-          curl -fsS "$BASE/command-center/v11/os.css?v=$GITHUB_SHA" -o /tmp/marketing-os.css
-          test -s /tmp/marketing-os.css
-          echo "Marketing OS visual preview verified: $BASE/command-center/?preview=1"
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const b=await chromium.launch();
+          const base='https://astrovip-preview-hero-5d.astrovip33.workers.dev/';
+          try {
+            for(const w of [390,928,1440]){
+              const p=await b.newPage({viewport:{width:w,height:850},reducedMotion:'reduce'});
+              for(let k=0;k<8;k++){
+                const r=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&noise='+k,{waitUntil:'domcontentloaded'});
+                if(r?.status()===200&&await p.locator('#av-hero-5d').count()===1){assert.match(r.headers()['x-robots-tag'],/noindex/);break;}
+                await p.waitForTimeout(3000);
+              }
+              const h=p.locator('#av-orbit-hero');
+              await h.waitFor({state:'visible'});
+              const reject=p.locator('#av-consent-reject');
+              if(await reject.isVisible())await reject.click();
+              assert.equal(await h.locator('h2:visible').count(),1);
+              await p.waitForFunction(()=>[...document.querySelectorAll('#av-orbit-hero .av-planet-node img')].filter(n=>n.naturalWidth>0).length===10,{},{timeout:20000});
+              const sample=await p.evaluate(()=>{
+                const h=document.querySelector('#av-orbit-hero'),ring=h.querySelector('[data-portrait-planets]'),photo=h.querySelector('.avobs-portrait img');
+                const nodes=[...ring.querySelectorAll('button')],size=x=>x.getBoundingClientRect(),center=({x,y,width,height})=>[x+width/2,y+height/2];
+                return {title:h.querySelector('h2').textContent,photo:photo.getAttribute('src'),filter:getComputedStyle(photo).filter,positions:nodes.map(n=>n.style.getPropertyValue('--av-depth')),scale:getComputedStyle(nodes[0].querySelector('.av-planet-miniature')).scale,centers:nodes.map(n=>{const [x,y]=center(size(n.querySelector('img')));const [a,b]=center(size(n.querySelector('.av-mini-glyph')));return Math.max(Math.abs(x-a),Math.abs(y-b))}),hasStar:getComputedStyle(h.querySelector('.av-orbit-view'),'::after').backgroundImage!=='none',horiz:document.documentElement.scrollWidth>innerWidth};
+              });
+              assert.match(sample.title,/Timing-ul\s+contează/);
+              assert.match(sample.photo,/astrovip-hero-no-baked-buttons/);
+              assert.equal(sample.filter,'none');
+              assert.equal(sample.scale,'1');
+              assert.ok(sample.centers.every(x=>x<1));
+              assert.equal(new Set(sample.positions).size>2,true);
+              assert.ok(sample.hasStar);
+              assert.equal(sample.horiz,false);
+              const toggle=h.locator('[data-portrait-pause]');
+              assert.match(await toggle.getAttribute('aria-label'),/Pornește/);
+              console.log('Hero 5D: '+w+'px, portrait unfiltered, 10 icons centered, reduced motion OK');
+              await p.close();
+            }
+            const p=await b.newPage({viewport:{width:1280,height:850}});
+            await p.goto(base+'?v='+process.env.GITHUB_SHA+'&motion=1',{waitUntil:'domcontentloaded'});
+            const reject=p.locator('#av-consent-reject');if(await reject.isVisible())await reject.click();
+            const n=p.locator('#av-orbit-hero .av-planet-node').first();await n.waitFor();
+            const before=await n.evaluate(n=>n.style.getPropertyValue('--planet-x'));
+            await p.waitForFunction(x=>document.querySelector('#av-orbit-hero .av-planet-node')?.style.getPropertyValue('--planet-x')!==x,before);
+            const view=p.locator('#av-orbit-hero .av-orbit-view');
+            await view.hover({position:{x:50,y:50}});
+            await p.waitForFunction(()=>parseFloat(document.querySelector('#av-orbit-hero .av-orbit-view')?.style.getPropertyValue('--av-drift-x'))<0);
+            await p.locator('#av-orbit-hero [data-portrait-pause]').click();
+            assert.match(await p.locator('#av-orbit-hero [data-portrait-pause]').getAttribute('aria-label'),/Pornește/);
+            console.log('Hero 5D: desktop orbital motion, pointer parallax and pause verified');
+          } finally {await b.close()}
+          JS

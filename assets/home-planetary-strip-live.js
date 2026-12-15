@@ -1,13 +1,18 @@
 (()=>{"use strict";if(window.__AV_HOME_PLANET_STRIP_LIVE__)return;window.__AV_HOME_PLANET_STRIP_LIVE__=1;const SIGNS=[["Berbec","♈"],["Taur","♉"],["Gemeni","♊"],["Rac","♋"],["Leu","♌"],["Fecioară","♍"],["Balanță","♎"],["Scorpion","♏"],["Săgetător","♐"],["Capricorn","♑"],["Vărsător","♒"],["Pești","♓"]],BODIES=[["Sun","Soare","☉"],["Moon","Lună","☽"],["Mercury","Mercur","☿"],["Venus","Venus","♀"],["Mars","Marte","♂"],["Jupiter","Jupiter","♃"],["Saturn","Saturn","♄"],["Uranus","Uranus","♅"],["Neptune","Neptun","♆"],["Pluto","Pluto","♇"]],norm=x=>(x%360+360)%360;function lon(body,date){return norm(Astronomy.Ecliptic(Astronomy.GeoVector(body,date,true)).elon)}function pos(x){x=norm(x);let s=Math.floor(x/30),v=x-s*30,d=Math.floor(v),m=Math.round((v-d)*60);if(m===60){m=0;d++;if(d===30){d=0;s=(s+1)%12}}return{symbol:SIGNS[s][1],name:SIGNS[s][0],deg:d,min:m}}function mountPortraitMotion(portrait,buttons,value){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), pause=document.querySelector('[data-portrait-pause]');
  let stopped=reduced.matches, inView=!('IntersectionObserver' in window), elapsed=0, last=0, frame=0, lastSlot=0;
- const draw=()=>{const offset=elapsed*360/52000;buttons.forEach((b,i)=>{const a=(-90+i*36+offset)*Math.PI/180;const sin=Math.sin(a),radius=32.5+Math.max(0,sin);b.style.setProperty('--planet-x',50+radius*Math.cos(a)+'%');b.style.setProperty('--planet-y',50+radius*390/315*sin+'%')})};
+ const draw=()=>{const offset=elapsed*360/52000;buttons.forEach((b,i)=>{const a=(-90+i*36+offset)*Math.PI/180;const sin=Math.sin(a),radius=32.5+Math.max(0,sin);b.style.setProperty('--planet-x',50+radius*Math.cos(a)+'%');b.style.setProperty('--planet-y',50+radius*390/315*sin+'%');b.style.setProperty('--av-depth',(1+sin*.115).toFixed(3));b.style.setProperty('--av-depth-m',(1+sin*.045).toFixed(3))})};
+ const view=portrait.closest('.av-orbit-view');
+ const pointerFine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:821px)');
+ const drift=(x,y)=>{view?.style.setProperty('--av-drift-x',x+'px');view?.style.setProperty('--av-drift-y',y+'px')};
+ view?.addEventListener('pointermove',ev=>{if(stopped||reduced.matches||!pointerFine.matches)return;const r=view.getBoundingClientRect();drift(14*((ev.clientX-r.left)/r.width-.5),10*((ev.clientY-r.top)/r.height-.5))},{passive:true});
+ view?.addEventListener('pointerleave',()=>drift(0,0),{passive:true});
  const setReading=(b)=>{buttons.forEach(x=>x.setAttribute('aria-current',String(x===b)));if(b.dataset.position)value.textContent=b.dataset.position};
  const toggleLabel=()=>{if(pause){pause.textContent=stopped?'Pornește':'Pauză';pause.setAttribute('aria-label',stopped?'Pornește orbita':'Pune orbita pe pauză')}};
  const tick=(ts)=>{frame=0;if(!inView||stopped||document.hidden||portrait.contains(document.activeElement)){last=0;return}if(last)elapsed+=Math.min(64,ts-last);last=ts;draw();const slot=Math.floor(elapsed/5200);if(slot!==lastSlot){lastSlot=slot;setReading(buttons[(buttons.length-slot%buttons.length)%buttons.length])}frame=requestAnimationFrame(tick)};
  const wake=()=>{if(!frame&&inView&&!stopped&&!document.hidden)frame=requestAnimationFrame(tick)};
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;if(inView)wake()}).observe(portrait);
- if(pause)pause.addEventListener('click',()=>{stopped=!stopped;toggleLabel();if(stopped&&frame){cancelAnimationFrame(frame);frame=0;last=0}else wake()});
+ if(pause)pause.addEventListener('click',()=>{stopped=!stopped;if(stopped)drift(0,0);toggleLabel();if(stopped&&frame){cancelAnimationFrame(frame);frame=0;last=0}else wake()});
  reduced.addEventListener('change',()=>{stopped=reduced.matches;toggleLabel();wake()});
  portrait.addEventListener('focusout',()=>requestAnimationFrame(wake));
  document.addEventListener('visibilitychange',wake);
