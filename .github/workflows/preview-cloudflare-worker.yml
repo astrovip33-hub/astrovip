@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify title-aligned futuristic sapphire hourglass
+      - name: Verify visible two-way time pulse and responsive title
         env:
           CLOUDFLARE_API_TOKEN: ''
         run: |
@@ -147,6 +147,10 @@ jobs:
             assert.equal(await eclipse.evaluate(e=>getComputedStyle(e).animationDuration),'9s');
             const tags=await p.locator('#av-orbit-hero .av-planet-node').evaluateAll(nodes=>nodes.map(x=>getComputedStyle(x).getPropertyValue('--av-planet-color')));
             assert.equal(new Set(tags).size,5);
+            const pulse=p.locator('#av-hero-hourglass .av-hourglass-pulse');
+            const timing=await pulse.evaluate(e=>{const a=e.getAnimations()[0];const dur=a.effect.getTiming().duration;const y=t=>{a.currentTime=t;return new DOMMatrix(getComputedStyle(e).transform).m42;};a.pause();const top=y(0),bottom=y(dur/2),back=y(dur);a.play();return {dur,top,bottom,back};});
+            assert.equal(timing.dur,1500);
+            assert.ok(timing.top<=-26&&timing.bottom>=26&&timing.back<=-26,JSON.stringify(timing));
             const firstTurn=await eclipse.evaluate(e=>getComputedStyle(e).transform);
             await p.waitForFunction(t=>getComputedStyle(document.querySelector('#av-gold-eclipse .av-eclipse-glide')).transform!==t,firstTurn);
             const before=await n.evaluate(n=>n.style.getPropertyValue('--planet-x'));
