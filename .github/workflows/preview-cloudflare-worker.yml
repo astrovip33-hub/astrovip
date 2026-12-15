@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
@@ -86,7 +86,47 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
+      - name: Verify Observatory 2300 on mobile and desktop
+        if: github.ref_name == 'preview/observator-safir-2300-20261215'
+        env:
+          CLOUDFLARE_API_TOKEN: ''
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.0
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright';
+          const url='https://astrovip-preview-ux-compact.astrovip33.workers.dev/?v='+process.env.GITHUB_SHA;
+          const browser=await chromium.launch();
+          try {
+            for(const width of [360,390,1280]){
+              const page=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce'});
+              await page.goto(url,{waitUntil:'domcontentloaded'});
+              const consent=page.locator('#av-consent-reject');
+              if(await consent.isVisible())await consent.click();
+              const hero=page.locator('#av-orbit-hero');
+              await hero.waitFor({state:'visible'});
+              assert.equal(await hero.count(),1);
+              assert.equal(await hero.locator('.avobs-portrait img').getAttribute('src'),'/assets/astrovip-hero-no-baked-buttons-20261111-optimized.webp?v=20261112-hero-identic');
+              await page.waitForFunction(()=>document.querySelector('#av-orbit-hero .avobs-portrait img')?.naturalWidth>0);
+              await page.waitForFunction(()=>/^\d{2}:\d{2}$/.test(document.querySelector('[data-orbit-next]')?.textContent));
+              assert.match(await hero.locator('[data-orbit-clock]').textContent(),/^\d{2}:\d{2}$/);
+              assert.equal(await page.locator('#av-mobile-approved-home:visible,section.av-pro-hero:visible').count(),0);
+              assert.equal(await hero.locator('#av-orbit-links a:visible').count(),3);
+              const cta=hero.getByRole('link',{name:'Alege analiza ta'});
+              assert.ok((await cta.boundingBox()).height>=44);
+              await cta.click();
+              assert.equal(new URL(page.url()).hash,'#av-orbit-links');
+              assert.equal(await hero.evaluate(el=>el.getBoundingClientRect().right>innerWidth),false);
+              if(width<820){await page.locator('#hamb').click();await page.locator('#menu.open').waitFor({state:'visible'});}
+              console.log('Observator: '+width+'px');
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          JS
+
       - name: Verify preview
+        if: github.ref_name != 'preview/observator-safir-2300-20261215'
         shell: bash
         run: |
           set -euo pipefail
