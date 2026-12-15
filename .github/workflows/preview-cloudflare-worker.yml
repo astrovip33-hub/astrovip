@@ -107,6 +107,12 @@ jobs:
               const hero=page.locator('#av-orbit-hero');
               await hero.waitFor({state:'visible'});
               assert.equal(await hero.count(),1);
+              const premium=hero.getByText('Astrologie Premium',{exact:true});
+              assert.equal(await premium.isVisible(),true);
+              const labelRect=await premium.boundingBox();
+              assert.ok(labelRect.y>=0&&labelRect.y+labelRect.height<500);
+              assert.ok(await premium.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=15));
+              if(width<820)assert.ok(labelRect.y+labelRect.height<=(await hero.locator('.av-portrait-stage').boundingBox()).y);
               assert.equal(await hero.locator('.avobs-portrait img').getAttribute('src'),'/assets/astrovip-hero-no-baked-buttons-20261111-optimized.webp?v=20261112-hero-identic');
               await page.waitForFunction(()=>document.querySelector('#av-orbit-hero .avobs-portrait img')?.naturalWidth>0);
               await page.waitForFunction(()=>/^\d{2}:\d{2}$/.test(document.querySelector('[data-orbit-next]')?.textContent));
