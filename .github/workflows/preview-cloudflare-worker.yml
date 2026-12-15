@@ -99,7 +99,7 @@ jobs:
           const url='https://astrovip-preview-ux-compact.astrovip33.workers.dev/?v='+process.env.GITHUB_SHA;
           const browser=await chromium.launch();
           try {
-            for(const width of [360,390,1280]){
+            for(const width of [360,390,821,1024,1280,1440]){
               const page=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce'});
               await page.goto(url,{waitUntil:'domcontentloaded'});
               const consent=page.locator('#av-consent-reject');
@@ -107,6 +107,12 @@ jobs:
               const hero=page.locator('#av-orbit-hero');
               await hero.waitFor({state:'visible'});
               assert.equal(await hero.count(),1);
+              if(width>=821){
+                const desktop=await hero.evaluate(el=>{const sheet=document.getElementById('av-orbit-desktop-only').sheet,old=el.parentElement.querySelector(':scope > .av-observatory-inner');sheet.disabled=true;const oldVisibleBefore=old?.getBoundingClientRect().height>0;sheet.disabled=false;const oldVisibleAfter=old?.getBoundingClientRect().height>0;const copy=el.querySelector('.av-orbit-copy').getBoundingClientRect(),view=el.querySelector('.av-orbit-view').getBoundingClientRect();return {oldVisibleBefore,oldVisibleAfter,clearColumns:copy.right<view.left}});
+                assert.deepEqual(desktop,{oldVisibleBefore:true,oldVisibleAfter:false,clearColumns:true});
+                assert.equal(await page.locator('#astrovip-hero h2:visible').count(),1);
+                assert.equal(await page.locator('#astrovip-hero img[alt^="Cătălin"]:visible').count(),1);
+              }
               const contrast=await hero.evaluate(el=>({bg:getComputedStyle(el).backgroundImage,field:getComputedStyle(el.querySelector('.av-orbit-view'),'::before').backgroundImage,photo:getComputedStyle(el.querySelector('.avobs-portrait img')).filter}));
               assert.match(contrast.bg,/rgb\(6, 12, 27\)/);
               assert.match(contrast.field,/rgb\(9, 20, 43\)/);
