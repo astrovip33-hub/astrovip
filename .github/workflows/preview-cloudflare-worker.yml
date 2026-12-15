@@ -98,7 +98,7 @@ jobs:
           const browser=await chromium.launch();
           const stage='https://astrovip-preview-audit-ux.astrovip33.workers.dev';
           const live='https://astrovip.ro';
-          const routes=['/','/oferte/','/oferte/#analiza-cariera','/booking/','/harta-mea/','/forum/'];
+          const routes=['/','/oferte/','/oferte/#analiza-cariera','/oferte/#analiza-afaceri','/booking/','/harta-mea/','/forum/'];
           try {
             for(const [width,height] of [[320,600],[360,680],[390,740],[821,900],[1440,900]]){
               for(const route of routes){
@@ -128,6 +128,9 @@ jobs:
                 if(route==='/'){
                   assert.equal(after.legacyHero,0);
                   assert.equal(after.homeCards,width<821?4:9);
+                  const featured=p.locator('#av-home-example[data-av-study-feature="business-2016"]');
+                  assert.ok(await featured.isVisible());
+                  assert.equal(await featured.locator('a').getAttribute('href'),'/studii-de-caz/infiintare-firma-7-decembrie-2016/');
                   const rail=p.locator('#astrovip-footer .avf-social');
                   assert.equal(await rail.locator('.avf-social-label').count(),0);
                   assert.equal(await rail.locator('.avf-social-run:not([aria-hidden]) a').count(),10);
@@ -163,6 +166,12 @@ jobs:
                 }
                 if(route.startsWith('/oferte/')){
                   assert.equal(after.offers,route.includes('#')?1:12);
+                  if(route.endsWith('#analiza-afaceri')){
+                    const related=p.locator('#analiza-afaceri .av-offer-case-link a');
+                    assert.ok(await related.isVisible());
+                    assert.equal(await related.getAttribute('href'),'/studii-de-caz/infiintare-firma-7-decembrie-2016/');
+                    assert.ok(await p.locator('#analiza-afaceri [data-offer-request]').isVisible());
+                  }
                   assert.equal(await p.locator('script[src*="/assets/homepage.js"],script[src*="/assets/services-slider"]').count(),0);
                   assert.equal(errors.length,0,JSON.stringify(errors));
                   if(width<821 && route==='/oferte/'){
