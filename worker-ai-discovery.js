@@ -161,7 +161,17 @@ export default {
       });
 
     if (isHome) {
+      // The compact mobile group can supply its own higher-priority layered
+      // styles. Expose visual values on cards; only the mobile CSS consumes them.
+      const setPrismCard = {
+        element(element) {
+          const oldStyle = element.getAttribute('style') || '';
+          element.setAttribute('style', oldStyle + ';--av-prism-card-fill:conic-gradient(from 224deg at 92% 14%,transparent 10%,#a076ee90 21%,#75d7ff9c 29%,#ffe4a480 37%,transparent 46%) right top/57% 100% no-repeat,linear-gradient(144deg,#365d94,#1b315b 46%,#0a142d);');
+        }
+      };
       rewriter
+        .on('nav#menu > a:not(.av-menu-booking)', setPrismCard)
+        .on('nav#menu > details > summary', setPrismCard)
         .on('nav#menu', { element(element) { element.setAttribute('data-av-menu-cards', 'prism-20261215-v1'); } })
         .on('head', { element(element) { element.append(PRISM_MENU_STYLE + OBSERVATORY_STYLE + FLOATING_MOTTO_STYLE, {html:true}); } })
         .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend(OBSERVATORY_PORTAL_ART, {html:true}); } })
