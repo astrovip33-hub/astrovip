@@ -98,11 +98,11 @@ jobs:
           const b=await chromium.launch();
           const base='https://astrovip-preview-hero-matrix.astrovip33.workers.dev/';
           try {
-            for(const [width,height] of [[360,640],[390,740],[1440,900]]){
+            for(const [width,height] of [[320,580],[360,640],[390,740],[1440,900]]){
               const p=await b.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
               for(let i=0;i<8;i++){
                 const res=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded'});
-                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='7')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
+                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='8')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
                 await p.waitForTimeout(1500);
               }
               const consent=p.locator('#av-consent-reject');if(await consent.isVisible())await consent.click();
@@ -141,6 +141,11 @@ jobs:
               assert.ok(bounds && bounds.x>=0 && bounds.width+bounds.x<=width+1 && bounds.y <= height+30,JSON.stringify({width,height,bounds}));
               const grid=p.locator('#av-ultra-crystal');
               assert.equal(await grid.locator('.crystal:visible').count(),width<500?4:9);
+              if(width<500){
+                const sc=await grid.locator('.crystal:visible').evaluateAll(nodes=>nodes.map(el=>{const c=getComputedStyle(el),b=el.getBoundingClientRect(),t=el.querySelector('strong').getBoundingClientRect(),p=el.querySelector('small').getBoundingClientRect();return {style:c.getPropertyValue('--av-matrix-jewel-card').trim(),tone:c.getPropertyValue('--av-jewel').trim(),h:b.height,fit:t.x>=b.x&&p.x>=b.x&&t.right<=b.right&&p.right<=b.right&&t.bottom<=b.bottom&&p.bottom<=b.bottom};}));
+                assert.ok(sc.every(x=>x.style==='1'&&x.h>=44&&x.h<=70&&x.fit),JSON.stringify(sc));
+                assert.equal(new Set(sc.map(x=>x.tone)).size,4);
+              }
               assert.equal(await p.locator('#av-home-offers-compact').count(),0);
               assert.ok(await p.locator('#av-home-example a').isVisible());
 
