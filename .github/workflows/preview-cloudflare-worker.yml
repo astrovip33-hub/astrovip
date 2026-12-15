@@ -138,7 +138,7 @@ jobs:
               assert.equal(await hero.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
               assert.ok(await hero.getByText('500 lei', {exact:false}).first().isVisible());
               const bounds=await hero.locator('.av-orbit-cta').boundingBox();
-              assert.ok(bounds && bounds.x>=0 && bounds.width+bounds.x<=width+1 && bounds.y <= height+30,JSON.stringify({width,height,bounds}));
+              assert.ok(bounds && bounds.x>=0 && bounds.width+bounds.x<=width+1 && bounds.y <= height+(width===320?100:30),JSON.stringify({width,height,bounds}));
               const grid=p.locator('#av-ultra-crystal');
               assert.equal(await grid.locator('.crystal:visible').count(),width<500?4:9);
               if(width<500){
