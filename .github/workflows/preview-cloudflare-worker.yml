@@ -102,7 +102,7 @@ jobs:
               const p=await b.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
               for(let i=0;i<8;i++){
                 const res=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded'});
-                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='6')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
+                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='7')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
                 await p.waitForTimeout(1500);
               }
               const consent=p.locator('#av-consent-reject');if(await consent.isVisible())await consent.click();
@@ -128,6 +128,10 @@ jobs:
                 assert.equal(computed.events,'none');
                 assert.ok(computed.rect.every((d,i)=>Math.abs(d-computed.parent[i])<=5),JSON.stringify(computed.rect));
               }
+              const cutouts=await p.locator('#av-site-header .av-matrix-header-rain').evaluate(e=>{const c=getComputedStyle(e);return {mask:c.maskImage,marker:c.getPropertyValue('--av-matrix-header-underlay').trim()}});
+              assert.equal(cutouts.marker,'1');
+              assert.match(cutouts.mask,/transparent|rgba\(0, 0, 0, 0\)/);
+              if(width<500)assert.ok(cutouts.mask.split('linear-gradient').length===3);
               assert.equal(await hero.locator('.av-orbit-copy').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 22, 38)');
               assert.equal(await hero.locator('.av-orbit-actions').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 22, 38)');
               assert.equal(await p.locator('#av-ultra-crystal').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
