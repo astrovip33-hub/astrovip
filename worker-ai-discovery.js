@@ -8,7 +8,8 @@ const OBSERVATORY_WITH_MOTTO = OBSERVATORY_HTML.replace('<p class="avobs-subtitl
 const PRISM_MENU_STYLE = `<style id="av-menu-prism-preview">
 @layer av-menu-prism {
 @media (max-width:820px) {
-html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>:is(a:not(.av-menu-booking),details>summary){
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>a:not(.av-menu-booking),
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>details>summary{
   background:linear-gradient(130deg,#f9dfab,#a98452 60%,#58547e) 10px 50% / 2px 52% no-repeat,
     linear-gradient(147deg,#ffffff32 0%,#a7d8ff18 21%,transparent 22%) right top / 45% 100% no-repeat,
     conic-gradient(from 220deg at 88% 9%,transparent 10%,#a97af25c 24%,#85ceff7a 31%,#f0cb8b4d 39%,transparent 48%) right top / 55% 100% no-repeat,
@@ -29,10 +30,10 @@ html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.
 }
 html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>details>summary::after{color:#8cffb8 !important;-webkit-text-fill-color:#8cffb8 !important}
 html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>details[open]>summary::after{color:#ff9797 !important;-webkit-text-fill-color:#ff9797 !important}
-html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>:is(a,details>summary):focus-visible{outline:2px solid #fff0c8 !important;outline-offset:-3px}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>a:focus-visible,html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>details>summary:focus-visible{outline:2px solid #fff0c8 !important;outline-offset:-3px}
 }
 @media (max-width:820px) and (forced-colors:active){
-html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>:is(a,details>summary){background:Canvas !important;color:CanvasText !important;-webkit-text-fill-color:CanvasText !important;border-color:CanvasText !important;box-shadow:none !important}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>a,html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>details>summary{background:Canvas !important;color:CanvasText !important;-webkit-text-fill-color:CanvasText !important;border-color:CanvasText !important;box-shadow:none !important}
 }
 }</style>`;
 
