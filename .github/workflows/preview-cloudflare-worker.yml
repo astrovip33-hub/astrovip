@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify chromatic Eclipse and faster planet motion
+      - name: Verify luxury hourglass with chromatic eclipse
         env:
           CLOUDFLARE_API_TOKEN: ''
         run: |
@@ -98,7 +98,7 @@ jobs:
           const b=await chromium.launch();
           const base='https://astrovip-preview-hero-5d.astrovip33.workers.dev/';
           try {
-            for(const w of [390,928,1440]){
+            for(const w of [360,390,821,928,1440]){
               const p=await b.newPage({viewport:{width:w,height:850},reducedMotion:'reduce'});
               for(let k=0;k<8;k++){
                 const r=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&noise='+k,{waitUntil:'domcontentloaded'});
@@ -111,6 +111,12 @@ jobs:
               assert.equal(await p.locator('#av-gold-eclipse .av-eclipse-glide').evaluate(x=>getComputedStyle(x).animationName),'none');
               assert.equal(await p.locator('#av-gold-eclipse').evaluate(x=>x.nextElementSibling.className),'avobs-portrait');
               await h.waitFor({state:'visible'});
+              const title=h.locator('h2.av-orbit-timed-title');
+              const clock=title.locator('#av-hero-hourglass');
+              await clock.waitFor({state:'visible'});
+              assert.equal(await clock.getAttribute('aria-hidden'),'true');
+              const fit=await title.evaluate(t=>{const b=t.getBoundingClientRect(),a=t.querySelector('span').getBoundingClientRect(),g=t.querySelector('svg').getBoundingClientRect();return a.right<=g.left&&g.right<=b.right+1&&a.left>=b.left-1&&g.width>=36});
+              assert.equal(fit,true,'Hourglass overflows or intersects title at '+w);
               const reject=p.locator('#av-consent-reject');
               if(await reject.isVisible())await reject.click();
               assert.equal(await h.locator('h2:visible').count(),1);
