@@ -156,7 +156,7 @@ jobs:
               assert.equal(await trust.locator('#av-home-example').count(),1);
               const band=p.locator('#avf-social-ticker');
               assert.equal(await band.locator('.avf-social-run:not([aria-hidden]) a').count(),10);
-              assert.equal(await band.locator('[aria-hidden=true] a[tabindex="-1"]').count(),10);
+              assert.equal(await band.locator('[aria-hidden=true] a[tabindex="-1"]').count(),20);
               const track=band.locator('.avf-social-track');
               const transform=()=>track.evaluate(n=>getComputedStyle(n).transform);
               await p.mouse.move(1,1);
