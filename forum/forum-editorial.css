@@ -17,3 +17,10 @@
 @media(max-width:700px){.forum-editorial-grid{grid-template-columns:minmax(0,1fr)}}
 .forum-editorial-thread .forum-editorial-invitation{background:transparent;padding-inline:0;color:#d4dfef}
 .forum-editorial-thread button{min-height:44px;max-width:100%;white-space:normal}
+
+.forum-editorial-featured{box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:1.15rem;margin-block:1.3rem 1.65rem;scroll-margin-top:6rem;color:#eff4ff;background:linear-gradient(125deg,#142c4c,#0b1c34 75%);border:1px solid #8e784d;border-radius:16px;padding:clamp(.85rem,3vw,1.6rem)}
+.forum-editorial-featured h2{color:#fff3d4;font-size:clamp(1.25rem,3.8vw,1.85rem);margin:.55rem 0}
+.forum-editorial-featured p:not(.forum-editorial-chip){line-height:1.5;margin:.4rem 0}
+.forum-editorial-featured .forum-featured-note{color:#becee9;font-size:.88rem}
+.forum-editorial-featured button{min-height:44px;white-space:normal;flex-shrink:0}
+@media(max-width:700px){.forum-editorial-featured{align-items:flex-start;flex-direction:column}.forum-editorial-featured button{width:100%}}

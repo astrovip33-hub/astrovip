@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
@@ -86,7 +86,68 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
+      - name: Verify editorial forum in a browser
+        if: github.ref_name == 'preview/forum-incepe-aici-20261215'
+        env:
+          CLOUDFLARE_API_TOKEN: ''
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.0
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright';
+          const url='https://astrovip-preview-ux-compact.astrovip33.workers.dev/forum/?v='+process.env.GITHUB_SHA;
+          const browser=await chromium.launch();
+          try {
+            for(const width of [360,390,1280]){
+              const page=await browser.newPage({viewport:{width,height:840}});
+              await page.route('https://*.supabase.co/**', r=>r.abort());
+              await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', r=>r.fulfill({contentType:'text/javascript',body:`window.supabase={createClient:()=>{const result={data:[],error:null};const query={select:()=>query,eq:()=>query,order:()=>query,limit:()=>query,maybeSingle:async()=>({data:null,error:null}),then:(resolve,reject)=>Promise.resolve(result).then(resolve,reject)};return {from:()=>query,auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange:()=>{},signInWithPassword:async()=>({data:{session:{user:{id:"local-test",email:"test@example.invalid"}}},error:null})}}}}` }));
+              await page.goto(url,{waitUntil:'domcontentloaded'});
+              const consent=page.locator('#av-consent-reject');
+              if(await consent.isVisible()) await consent.click();
+              const pinned=page.locator('#incepe-aici');
+              assert.ok(await pinned.isVisible());
+              assert.ok((await pinned.innerText()).includes('Ascendentul, casele sau tranzitele?'));
+              assert.ok((await pinned.innerText()).includes('Nu publica data, ora sau locul nașterii.'));
+              assert.equal(await pinned.evaluate(el=>el.scrollWidth>el.clientWidth),false);
+              const pinnedButton=pinned.getByRole('button',{name:'Intră în discuție'});
+              assert.ok((await pinnedButton.boundingBox()).height>=44);
+              await pinnedButton.click();
+              await page.locator('#authModal.open').waitFor({state:'visible'});
+              await page.keyboard.press('Escape');
+              const demo=page.locator('#subiecte-de-la-echipa');
+              assert.equal(await demo.locator('.forum-editorial-topic').count(),18);
+              assert.equal(await demo.locator('[data-editorial-title]').count(),18);
+              assert.ok((await demo.innerText()).includes('ECHIPA ASTROVIP'));
+              assert.ok(!(await demo.innerText()).includes('DEMO'));
+              assert.equal(await demo.locator('.forum-editorial-grid').evaluate(el=>getComputedStyle(el).display),'grid');
+              const summary=demo.locator('summary').first();
+              assert.ok((await summary.boundingBox()).height>=44);
+              await summary.click();
+              assert.equal(await demo.locator('details[open] .forum-editorial-thread p:visible').count(),3);
+              const continuation=demo.locator('details[open] [data-editorial-title]');
+              assert.equal(await continuation.isVisible(),true);
+              await continuation.click();
+              await page.locator('#authModal.open').waitFor({state:'visible'});
+              await page.locator('#email').fill('test@example.invalid');
+              await page.locator('#password').fill('test-only');
+              await page.locator('#authForm button[type=submit]').click();
+              await page.locator('#topicModal.open').waitFor({state:'visible'});
+              assert.equal(await page.locator('#topicTitle').inputValue(),await continuation.getAttribute('data-editorial-title'));
+              assert.equal(await page.locator('#topicBody').inputValue(),'');
+              await page.keyboard.press('Escape');
+              await summary.click();
+              assert.equal(await demo.locator('details[open]').count(),0);
+              assert.equal(await demo.locator('.forum-editorial-grid').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+              console.log('Forum editorial checked at '+width+'px');
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          JS
+
       - name: Verify preview
+        if: github.ref_name != 'preview/forum-incepe-aici-20261215'
         shell: bash
         run: |
           set -euo pipefail
