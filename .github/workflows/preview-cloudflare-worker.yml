@@ -100,7 +100,7 @@ jobs:
           try {
             for(const [width,height] of [[360,680],[1440,900]]){
               for(const route of ['/','/recenzii/']){
-                const p=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
+                const p=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce',serviceWorkers:'block'});
                 for(let tryNo=0;tryNo<8;tryNo++){
                   const res=await p.goto(stage+route+'?v='+process.env.GITHUB_SHA+'&retry='+tryNo,{waitUntil:'domcontentloaded'});
                   if(await p.locator('[data-av-google-summary]').count()){assert.match(res.headers()['x-robots-tag'],/noindex/);break;}
@@ -108,17 +108,26 @@ jobs:
                 }
                 const st=p.locator('[data-av-google-summary]');
                 assert.equal(await st.count(),1);
-                assert.ok(await st.locator('[data-av-google-fallback]').isVisible());
-                assert.ok(!(await st.locator('[data-av-google-summary-row]').isVisible()));
+                await p.waitForFunction(()=>document.querySelector('[data-av-google-count]')?.textContent==='32 recenzii pe Google');
+                assert.ok(await st.locator('[data-av-google-summary-row]').isVisible());
+                assert.ok(!(await st.locator('[data-av-google-rating]').isVisible()));
+                assert.match(await st.locator('[data-av-google-method]').textContent(),/Confirmat de AstroVip/);
+                assert.match(await st.locator('[data-av-google-date]').textContent(),/15 decembrie 2026/);
                 // Fixtures stay inside the test browser and never enter the deployed dataset.
                 await p.route('**/assets/google-reviews-summary.json',q=>q.fulfill({json:{version:1,source:'google_business_profile',locationId:'16838128769710198604',rating:4.7,reviewCount:43,verifiedAt:'2026-11-30T12:00:00Z'}}));
                 await p.reload({waitUntil:'domcontentloaded'});
+                await p.waitForFunction(()=>document.querySelector('[data-av-google-rating]')?.textContent==='4,7/5');
                 await st.locator('[data-av-google-summary-row]').waitFor();
                 assert.equal(await st.locator('[data-av-google-rating]').innerText(),'4,7/5');
-                assert.equal(await st.locator('[data-av-google-count]').innerText(),'43 recenzii');
+                assert.equal(await st.locator('[data-av-google-count]').innerText(),'43 recenzii pe Google');
                 assert.equal(await st.locator('[data-av-google-date]').getAttribute('datetime'),'2026-11-30T12:00:00Z');
                 assert.match(await st.locator('[data-av-google-date]').innerText(),/30 noiembrie 2026/);
                 assert.ok(!(await st.locator('[data-av-google-fallback]').isVisible()));
+                await p.unroute('**/assets/google-reviews-summary.json');
+                await p.route('**/assets/google-reviews-summary.json',q=>q.fulfill({status:503,body:'temporarily unavailable'}));
+                await p.reload({waitUntil:'domcontentloaded'});
+                assert.ok(await st.locator('[data-av-google-fallback]').isVisible());
+                assert.ok(!(await st.locator('[data-av-google-summary-row]').isVisible()));
                 await p.close();
               }
             }
