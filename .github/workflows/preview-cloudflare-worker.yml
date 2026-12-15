@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
@@ -86,7 +86,140 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
+      - name: Verify Observatory 2300 on mobile and desktop
+        if: github.ref_name == 'preview/carduri-consultatii-latime-desktop-20261215'
+        env:
+          CLOUDFLARE_API_TOKEN: ''
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.0
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright';
+          const url='https://astrovip-preview-ux-compact.astrovip33.workers.dev/?v='+process.env.GITHUB_SHA;
+          const browser=await chromium.launch();
+          try {
+            for(const width of [360,390,821,928,1024,1280,1440,1920]){
+              const page=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce'});
+              await page.goto(url,{waitUntil:'domcontentloaded'});
+              const consent=page.locator('#av-consent-reject');
+              if(await consent.isVisible())await consent.click();
+              const hero=page.locator('#av-orbit-hero');
+              await hero.waitFor({state:'visible'});
+              assert.equal(await hero.count(),1);
+              const gridState=await page.locator('#av-ultra-crystal > .crgrid').evaluate(grid=>{
+                const sheet=document.getElementById('av-crystal-desktop-width').sheet;
+                const read=()=>{const r=grid.getBoundingClientRect();return {x:r.x,width:r.width,right:r.right}};
+                const active=read();sheet.disabled=true;const original=read();sheet.disabled=false;
+                const cards=[...grid.querySelectorAll(':scope > a')].filter(a=>a.getBoundingClientRect().width>0);
+                const boxes=cards.map(a=>a.getBoundingClientRect());
+                const rows=boxes.reduce((acc,b)=>{const y=Math.round(b.top);acc[y]=(acc[y]||0)+1;return acc},{});
+                return {active,original,rows:Object.values(rows),widths:boxes.map(b=>b.width),section:grid.parentElement.getBoundingClientRect().width,overflow:document.documentElement.scrollWidth>innerWidth};
+              });
+              if(width>=821){
+                assert.ok(gridState.active.width>=width*.92,JSON.stringify(gridState));
+                assert.ok(gridState.active.width>=gridState.original.width+100,JSON.stringify(gridState));
+                assert.ok(Math.abs(gridState.active.x-(width-gridState.active.right))<=2,JSON.stringify(gridState));
+                assert.deepEqual(gridState.rows,[3,3,3]);
+                assert.ok(Math.max(...gridState.widths)-Math.min(...gridState.widths)<=1);
+                assert.equal(gridState.overflow,false);
+              }else assert.deepEqual(gridState.active,gridState.original);
+              console.log('Consultation grid '+width+'px: '+Math.round(gridState.active.width)+'px; rows '+gridState.rows.join('/'));
+
+              if(width>=821){
+                const desktop=await hero.evaluate(el=>{const sheet=document.getElementById('av-orbit-desktop-only').sheet,old=el.parentElement.querySelector(':scope > .av-observatory-inner');sheet.disabled=true;const oldVisibleBefore=old?.getBoundingClientRect().height>0;sheet.disabled=false;const oldVisibleAfter=old?.getBoundingClientRect().height>0;const copy=el.querySelector('.av-orbit-copy').getBoundingClientRect(),view=el.querySelector('.av-orbit-view').getBoundingClientRect();return {oldVisibleBefore,oldVisibleAfter,clearColumns:copy.right<view.left}});
+                assert.deepEqual(desktop,{oldVisibleBefore:true,oldVisibleAfter:false,clearColumns:true});
+                assert.equal(await page.locator('#astrovip-hero h2:visible').count(),1);
+                assert.equal(await page.locator('#astrovip-hero img[alt^="Cătălin"]:visible').count(),1);
+              }
+              const contrast=await hero.evaluate(el=>({bg:getComputedStyle(el).backgroundImage,field:getComputedStyle(el.querySelector('.av-orbit-view'),'::before').backgroundImage,photo:getComputedStyle(el.querySelector('.avobs-portrait img')).filter}));
+              assert.match(contrast.bg,/rgb\(6, 12, 27\)/);
+              assert.match(contrast.field,/rgb\(9, 20, 43\)/);
+              assert.equal(contrast.photo,'none');
+              const premium=hero.getByRole('img',{name:'Astrologie Premium',exact:true});
+              assert.equal(await premium.isVisible(),true);
+              const labelRect=await premium.boundingBox();
+              assert.ok(labelRect.y>=0&&labelRect.y+labelRect.height<500);
+              assert.ok((await premium.locator('svg').boundingBox()).width>=200);
+              assert.ok((await premium.locator('svg').boundingBox()).height>=31);
+              assert.equal(await premium.locator('.avobs-signature-swash').count(),1);
+              if(width<820)assert.ok(labelRect.y+labelRect.height<=(await hero.locator('.av-portrait-stage').boundingBox()).y);
+              assert.equal(await hero.locator('.avobs-portrait img').getAttribute('src'),'/assets/astrovip-hero-no-baked-buttons-20261111-optimized.webp?v=20261112-hero-identic');
+              await page.waitForFunction(()=>document.querySelector('#av-orbit-hero .avobs-portrait img')?.naturalWidth>0);
+              await page.waitForFunction(()=>/^\d{2}:\d{2}$/.test(document.querySelector('[data-orbit-next]')?.textContent));
+              assert.match(await hero.locator('[data-orbit-clock]').textContent(),/^\d{2}:\d{2}$/);
+              assert.equal(await page.locator('#av-mobile-approved-home:visible,section.av-pro-hero:visible').count(),0);
+              assert.equal(await hero.locator('#av-orbit-links a:visible').count(),3);
+              const cta=hero.getByRole('link',{name:'Alege analiza ta'});
+              assert.ok((await cta.boundingBox()).height>=44);
+              await cta.click();
+              assert.equal(new URL(page.url()).hash,'#av-orbit-links');
+              assert.equal(await hero.evaluate(el=>el.getBoundingClientRect().right>innerWidth),false);
+              const ring=hero.locator('#av-portrait-planets');
+              const nodes=ring.getByRole('button');
+              await nodes.first().waitFor({state:'visible'});
+              assert.equal(await nodes.count(),10);
+              assert.match(await nodes.first().getAttribute('aria-label'),/\d{2}°\d{2}′/);
+              const moon=ring.getByRole('button',{name:/^Lună ·/});
+              await moon.click();
+              assert.equal(await moon.getAttribute('aria-current'),'true');
+              const paint=b=>b.evaluate(el=>[getComputedStyle(el).color,getComputedStyle(el).textShadow,getComputedStyle(el.querySelector('span')).textShadow]);
+              assert.deepEqual(await paint(moon),await paint(nodes.first()));
+              assert.equal((await paint(moon))[1],'none');
+              assert.equal((await paint(moon))[2],'none');
+              for(const style of await nodes.evaluateAll(items=>items.map(b=>{const s=getComputedStyle(b.querySelector('span'));return [s.webkitTextFillColor,s.opacity,s.filter,s.mixBlendMode]})))assert.deepEqual(style,['rgb(245, 220, 173)','1','none','normal']);
+              assert.match(await hero.locator('#av-portrait-planet-value').textContent(),/^Lună · .+ \d{2}°\d{2}′/);
+              assert.equal(await nodes.evaluateAll(els=>els.every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.width>=44})),true);
+              assert.equal(await hero.locator('#av-orbit-planets').count(),0);
+              const stage=hero.locator('.av-portrait-stage');
+              await stage.scrollIntoViewIfNeeded();
+              const pos=()=>nodes.first().evaluate(el=>el.style.getPropertyValue('--planet-x'));
+              assert.equal(await ring.locator('svg').count(),0);
+              assert.equal(await hero.locator('.av-orbit-facets').count(),1);
+              assert.equal(await nodes.first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)),width<821?19:23);
+              assert.ok((await nodes.first().boundingBox()).width>=44);
+              const glyph=nodes.first().locator(':scope > span');
+              assert.equal(await ring.locator('.av-mini-glyph').count(),10);
+              assert.equal(await ring.getByRole('button',{name:/^Saturn ·/}).locator('.av-mini-glyph').textContent(),'♄');
+              const inside=await ring.evaluate(el=>[...el.querySelectorAll('.av-planet-miniature')].every(tile=>{const i=tile.querySelector('img').getBoundingClientRect(),g=tile.querySelector('.av-mini-glyph').getBoundingClientRect();return g.left>=i.left&&g.top>=i.top&&g.bottom<=i.bottom&&g.right<=i.right}));
+              assert.equal(inside,true);
+              const centered=await ring.evaluate(el=>[...el.querySelectorAll('.av-planet-miniature')].every(tile=>{const i=tile.querySelector('img').getBoundingClientRect(),g=tile.querySelector('.av-mini-glyph').getBoundingClientRect();return Math.abs(i.left+i.width/2-g.left-g.width/2)<.5&&Math.abs(i.top+i.height/2-g.top-g.height/2)<.5}));
+              assert.equal(centered,true);
+              assert.equal(await ring.locator('img').count(),10);
+              await page.waitForFunction(()=>[...document.querySelectorAll('#av-portrait-planets img')].every(im=>im.complete&&im.naturalWidth===35));
+              assert.match(await ring.getByRole('button',{name:/^Saturn ·/}).locator('img').getAttribute('src'),/astrovip-world-saturn\.svg/);
+              assert.equal(await glyph.evaluate(el=>getComputedStyle(el).backgroundImage),'none');
+              assert.equal(await glyph.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
+              const fixed=await pos();
+              await page.waitForTimeout(140);
+              assert.equal(await pos(),fixed);
+              const play=hero.getByRole('button',{name:'Pornește orbita'});
+              await play.click();
+              await page.waitForFunction(x=>document.querySelector('.av-planet-node').style.getPropertyValue('--planet-x')!==x,fixed);
+              if(width===390){
+                await page.waitForFunction(()=>document.querySelector('.av-planet-node[aria-current="true"]')?.getAttribute('aria-label')?.startsWith('Pluto'),{},{timeout:12000});
+                const top=await ring.locator('.av-planet-node[aria-current="true"]').evaluate(b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b.querySelector('span'));return{top:r.top<b.closest('#av-portrait-planets').getBoundingClientRect().top+45,fill:s.webkitTextFillColor,shadow:s.textShadow,image:b.querySelector('img')?.naturalWidth,uncovered:b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}});
+                assert.deepEqual(top,{top:true,fill:'rgb(245, 220, 173)',shadow:'none',image:35,uncovered:true});
+              }
+              await hero.getByRole('button',{name:'Pune orbita pe pauză'}).click();
+              const frozen=await pos();
+              await page.waitForTimeout(140);
+              assert.equal(await pos(),frozen);
+              const measured=await ring.evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return Math.hypot(r.left+r.width/2-box.left-box.width/2,r.top+r.height/2-box.top-box.height/2)/box.width})});
+              assert.ok(measured.every(radius=>radius>.323&&radius<.337),String(measured));
+              const gap=await stage.evaluate(el=>{const frame=el.querySelector('.av-portrait-planets').getBoundingClientRect(),sky=el.querySelector('.avobs-sky').getBoundingClientRect(),outer=sky.width*147/390;return [...el.querySelectorAll('.av-planet-node > span')].map(glyph=>{const b=glyph.getBoundingClientRect(),dx=b.left+b.width/2-frame.left-frame.width/2,dy=b.top+b.height/2-frame.top-frame.height/2;return Math.hypot(dx,dy)-outer-Math.hypot(b.width,b.height)/2})});
+              assert.ok(gap.every(n=>n>1&&n<20),String(gap));
+              const ratio=await stage.evaluate(el=>el.querySelector('.avobs-sky').getBoundingClientRect().width/el.getBoundingClientRect().width);
+              assert.ok(ratio<0.74&&ratio>0.70);
+              if(width<820){await page.locator('#hamb').click();await page.locator('#menu.open').waitFor({state:'visible'});}
+              console.log('Observator: '+width+'px');
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          JS
+
       - name: Verify preview
+        if: github.ref_name != 'preview/carduri-consultatii-latime-desktop-20261215'
         shell: bash
         run: |
           set -euo pipefail
