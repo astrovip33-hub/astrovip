@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify astral compass below mobile cards
+      - name: Verify compact compass strip below mobile cards
         env:
           CLOUDFLARE_API_TOKEN: ''
         run: |
@@ -98,11 +98,11 @@ jobs:
           const browser=await chromium.launch();
           const base='https://astrovip-preview-meniu-mobil.astrovip33.workers.dev/';
           try {
-            for(const [width,height] of [[320,480],[360,560],[390,640],[412,740]]){
+            for(const [width,height] of [[320,480],[360,560],[390,640],[412,740],[393,728],[430,870]]){
               const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
               for(let i=0;i<8;i++){
                 try{const r=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded',timeout:15000});
-                if(r?.status()===200&&await p.locator('#av-orbit-hero').count()&&await p.evaluate(()=>document.getElementById('av-observatory-style')?.textContent.includes('--av-mobile-astral-compass'))){assert.match(r.headers()['x-robots-tag'],/noindex/);break;}}catch(e){if(i===7)throw e;}
+                if(r?.status()===200&&await p.locator('#av-orbit-hero').count()&&await p.evaluate(()=>document.getElementById('av-observatory-style')?.textContent.includes('--av-menu-footer-strip'))){assert.match(r.headers()['x-robots-tag'],/noindex/);break;}}catch(e){if(i===7)throw e;}
                 await p.waitForTimeout(1500);
               }
               const reject=p.locator('#av-consent-reject');if(await reject.isVisible())await reject.click();
@@ -121,17 +121,17 @@ jobs:
               assert.equal(veil.htmlOverflow,'hidden');
               const m=await measure();
               const ornament=await p.evaluate(()=>{const e=document.querySelector('.av-pro-backdrop:not([hidden])');const k=getComputedStyle(e,'::after');return {marker:k.getPropertyValue('--av-mobile-astral-compass').trim(),height:parseFloat(k.height),bottom:parseFloat(k.bottom),bg:k.backgroundImage};});
-              if(height>=550){assert.equal(ornament.marker,'1',JSON.stringify({height,ornament}));assert.match(ornament.bg,/TIMING-UL/);assert.ok(height-ornament.bottom-ornament.height>=m.menuBottom-1,JSON.stringify({height,ornament,m}));}
+              if(height>=550){assert.equal(ornament.marker,'1',JSON.stringify({height,ornament}));assert.match(ornament.bg,/TIMING-UL/);const gap=height-ornament.bottom-ornament.height-m.menuBottom; assert.ok(gap>=0&&gap<=35,JSON.stringify({height,ornament,m,gap}));}
               else assert.equal(ornament.marker,'');console.log(width+'x'+height+' '+JSON.stringify(m));
               assert.equal(m.marker,'1');
               assert.ok(m.entries.length>=12);
               assert.ok(m.entries.every(x=>x[1]>=43&&x[2]<=m.menuBottom+1));
               assert.ok(m.menuBottom<=m.viewport[1]&&m.scroll<=1);
-              assert.ok(m.menuBottom<=500&&m.viewport[1]-m.menuBottom>=18,JSON.stringify(m));
+              assert.ok(m.viewport[1]-m.menuBottom>=18&&m.viewport[1]-m.menuBottom<=100,JSON.stringify(m));
               assert.ok(m.menuBottom-Math.max(...m.entries.map(x=>x[2]))<=9,JSON.stringify(m));
               const skins=await menu.locator('.av-menu-method-card:visible').evaluateAll(nodes=>nodes.map(e=>({marker:getComputedStyle(e).getPropertyValue('--av-jewel-menu').trim(),color:getComputedStyle(e).getPropertyValue('--av-cell-hue').trim(),art:e.querySelector('img')?.getBoundingClientRect().width??0})));
               assert.ok(skins.length>=14&&skins.every(x=>x.marker==='1'&&x.art>20));
-              assert.ok(new Set(skins.map(x=>x.color)).size>=4);assert.ok(m.entries.every(x=>x[1]<=55),JSON.stringify(m));
+              assert.ok(new Set(skins.map(x=>x.color)).size>=4);assert.ok(m.entries.every(x=>x[1]<=Math.max(55,(height-180)/7)),JSON.stringify(m));
               assert.ok(m.entries.some(x=>x[0]==='Algoritm loto')&&m.entries.some(x=>x[0]==='Algoritm pariuri sportive'));
               const summary=menu.locator(':scope > details > summary').first();
               await summary.click();
