@@ -166,7 +166,7 @@ export default {
       const setPrismCard = {
         element(element) {
           const oldStyle = element.getAttribute('style') || '';
-          element.setAttribute('style', oldStyle + ';--av-prism-card-fill:conic-gradient(from 224deg at 92% 14%,transparent 10%,#a076ee90 21%,#75d7ff9c 29%,#ffe4a480 37%,transparent 46%) right top/57% 100% no-repeat,linear-gradient(144deg,#365d94,#1b315b 46%,#0a142d);');
+          element.setAttribute('style', oldStyle + ';--av-prism-card-fill:linear-gradient(90deg,transparent 4%,#e0ad5d 27%,#fff0c7 73%,#bd833b 100%) right 4px top/76% 2px no-repeat,linear-gradient(142deg,transparent 49%,#fff3c9b0 50%,#85d5ffb3 51%,transparent 53%) right top/29% 92% no-repeat,conic-gradient(from 226deg at 96% 12%,transparent 6%,#6b47cfcc 17%,#42a8f4e3 25%,#8ce9ffc4 31%,#f9d997a8 36%,transparent 45%) right top/50% 100% no-repeat,linear-gradient(140deg,#385e95,#172c53 42%,#081125 88%);');
         }
       };
       rewriter
