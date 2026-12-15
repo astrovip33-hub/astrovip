@@ -893,6 +893,22 @@ html.av-ultra-home-production body main#top section#intrebari-frecvente.av-home-
 #top :is(#av-explore-home,#intrebari-frecvente) :is(a,summary):focus-visible{outline:2px solid #f5d992;outline-offset:3px}
 @media(max-width:680px){#top .av-explore-grid{grid-template-columns:minmax(0,1fr)}#top .av-explore-grid article{gap:4px;padding-block:10px}}
 </style>
+<style id="av-home-trust-path-style">
+#top #cine-analizeaza-harta{padding:clamp(22px,4vw,48px) max(16px,4vw);color:#e5edf8;background:#0b1528;scroll-margin-top:106px}
+#top .av-trust-path{max-width:950px;margin:auto;padding:clamp(15px,3vw,30px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:1px solid #7d6a4e;border-radius:16px;background:linear-gradient(145deg,#172e4a,#101b31 70%)}
+#top .av-trust-path h2,#top .av-trust-path h3{margin:0;color:#ffefc9}
+#top .av-trust-path p:not(.av-home-eyebrow){margin:5px 0;line-height:1.55}
+#top .av-trust-path ol{margin:8px 0 0;padding-inline-start:20px;display:grid;gap:7px;line-height:1.4}
+#top .av-trust-path li::marker{color:#f3cd86;font-weight:800}
+#top .av-trust-proof{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#top .av-trust-proof article#av-home-example,#top .av-trust-proof article#av-home-reviews{box-sizing:border-box;margin:0;padding:12px;min-width:0;background:#0c1a31;border:1px solid #536a84;border-radius:10px}
+#top .av-trust-path a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:4px 0;color:#ffe4ad;text-decoration:underline;text-underline-offset:3px}
+#top .av-trust-path a:focus-visible{outline:2px solid #f5d992;outline-offset:3px}
+#top .av-trust-next{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+#top .av-trust-next>a{padding:7px 14px;border:1px solid #bca174;border-radius:8px;background:#1a2e47;text-decoration:none}
+#top .av-trust-next>span{font-size:13px}
+@media(max-width:680px){#top .av-trust-path,#top .av-trust-proof{grid-template-columns:minmax(0,1fr);gap:10px}}
+</style>
 </head>
 <body class="av-ux-refresh av-motion-live"><div id="av-consent" class="av-consent" role="dialog" aria-modal="true" aria-labelledby="av-consent-title"><div class="av-consent__inner"><h2 class="av-consent__title" id="av-consent-title">Confidențialitate și cookie-uri</h2><p class="av-consent__text">Folosim stocarea strict necesară pentru funcționarea site-ului. Cu acordul tău, putem permite măsurarea audienței și servicii Google de publicitate/personalizare. Poți refuza opționalele fără să pierzi accesul la site. <a href="/politica-cookie/">Detalii</a>.</p><div class="av-consent__prefs" id="av-consent-prefs" hidden><label class="av-consent__row"><span><strong>Necesare</strong><small>Securitate și funcționare de bază. Mereu active.</small></span><input class="av-consent__switch" type="checkbox" checked disabled aria-label="Cookie-uri necesare active"></label><label class="av-consent__row"><span><strong>Analiză</strong><small>Măsurarea traficului și performanței.</small></span><input class="av-consent__switch" id="av-consent-analytics" type="checkbox"></label><label class="av-consent__row"><span><strong>Publicitate și personalizare</strong><small>Google Ads, date pentru reclame și personalizare, dacă vor fi activate.</small></span><input class="av-consent__switch" id="av-consent-ads" type="checkbox"></label><button type="button" id="av-consent-save">Salvează selecția</button></div><div class="av-consent__actions"><button class="av-consent__reject" type="button" id="av-consent-reject">Respinge opționale</button><button type="button" id="av-consent-custom">Personalizează</button><button class="av-consent__accept" type="button" id="av-consent-accept">Acceptă toate</button></div></div></div><a class="skip-link" href="#top">Sari la conținut</a>
 <header class="top" id="av-site-header">
@@ -990,54 +1006,22 @@ html.av-ultra-home-production body main#top section#intrebari-frecvente.av-home-
     </div>
   </div>
 </section><section id="av-ultra-crystal" aria-labelledby="av-ultra-crystal-title"><p class="av-home-eyebrow">01 / CONSULTAȚII</p><h2 id="av-ultra-crystal-title">Alege analiza potrivită pentru tine</h2><p class="av-home-choice-lead">Alege tema și vezi direct ce include analiza.</p><nav class="crgrid" aria-label="Explorează serviciile AstroVip"><a class="crystal" data-av-exact-offer="natal" href="/oferte/#analiza-natal"><span class="gem" aria-hidden="true">☉</span><strong>Hartă natală</strong><small>199 lei</small></a><a class="crystal" data-av-exact-offer="sinastrie" href="/oferte/#analiza-sinastrie"><span class="gem" aria-hidden="true">♡</span><strong>Dragoste</strong><small>299 lei</small></a><a class="crystal" data-av-exact-offer="cariera" href="/oferte/#analiza-cariera"><span class="gem" aria-hidden="true">♃</span><strong>Carieră</strong><small>249 lei</small></a><a class="crystal" data-av-exact-offer="afaceri" href="/oferte/#analiza-afaceri"><span class="gem" aria-hidden="true">◈</span><strong>Afaceri</strong><small>299 lei</small></a><a class="crystal" data-av-exact-offer="relocare" href="/oferte/#analiza-relocare"><span class="gem" aria-hidden="true">◎</span><strong>Relocare</strong><small>333 lei</small></a><a class="crystal" data-av-exact-offer="timing" href="/oferte/#analiza-timing"><span class="gem" aria-hidden="true">◷</span><strong>Timing</strong><small>299 lei</small></a><a class="crystal" data-av-exact-offer="numerologie" href="/oferte/#analiza-numerologie"><span class="gem" aria-hidden="true">✧</span><strong>Numerologie</strong><small>149 lei</small></a><a class="crystal" href="/instrumente-astrologie/"><span class="gem" aria-hidden="true">☽</span><strong>Astrologie orară</strong><small>INSTRUMENT</small></a><a class="crystal" href="/studii-de-caz/"><span class="gem" aria-hidden="true">♄</span><strong>Studii de caz</strong><small>EXEMPLE</small></a></nav><a href="/oferte/" class="av-home-all-offers">Vezi toate analizele și tarifele <span aria-hidden="true">→</span></a></section>
-<section class="av-expert-trust" id="cine-analizeaza-harta" aria-labelledby="av-expert-title">
-  <div class="wrap">
-    <div class="av-expert-shell">
+<section id="cine-analizeaza-harta" aria-labelledby="av-expert-title">
+<div class="av-trust-path">
+  <header class="av-trust-intro"><p class="av-home-eyebrow">CINE ÎȚI ANALIZEAZĂ HARTA</p><h2 id="av-expert-title">Cătălin Smaranda</h2><p>Astrolog certificat și licențiat în psihologie. Consultații individuale, online sau în București.</p><a href="/studii-de-caz/diploma-astrologie-2014/">Vezi certificarea <span aria-hidden="true">→</span></a></header>
+  <div class="av-trust-steps"><h3>Cum decurge consultația</h3><ol>
+  <li><strong>Alegi tema și ora.</strong> Rezervi consultația de 60 de minute în calendar.</li>
+  <li><strong>Trimiți datele.</strong> Pregătești data, ora și locul nașterii, plus întrebarea ta.</li>
+  <li><strong>Discutăm harta.</strong> Îți explic interpretarea și reperele de timing în raport cu întrebarea ta.</li>
+  </ol></div>
+  <div class="av-trust-proof">
+    <article id="av-home-example"><h3>Cum arată o analiză</h3><p>Un studiu despre lansarea unei firme, cu faptele separate de interpretare.</p><a href="/studii-de-caz/infiintare-firma-7-decembrie-2016/">Citește studiul <span aria-hidden="true">→</span></a></article>
+    <article id="av-home-reviews"><h3>Ce spun clienții</h3><p>Vezi recenziile publice, direct pe profilul Google.</p><a href="https://www.google.com/maps?cid=15612666586801751925" target="_blank" rel="noopener noreferrer">Citește recenziile <span aria-hidden="true">↗</span></a></article>
+  </div>
+  <div class="av-trust-next"><a href="/booking/">Alege data și ora <span aria-hidden="true">→</span></a><span>Consultație Premium · 500 lei / 60 min</span></div>
+</div></section>
 
-      <div class="av-expert-copy">
-        <p class="av-expert-kicker">CINE ÎȚI ANALIZEAZĂ HARTA</p>
-        <h2 id="av-expert-title">Experiență, metodă și <span>analiză personală</span></h2>
-        <p class="av-expert-lead">Consultațiile AstroVip sunt realizate individual, cu accent pe interpretare clară, timing și corelarea mai multor tehnici astrologice și numerologice. Scopul este să primești o analiză structurată, aplicată întrebării tale reale.</p>
-        <p class="av-expert-name">Cătălin Smaranda</p>
-        <p class="av-expert-role">Astrolog certificat · Licențiat în Psihologie · București &amp; online</p>
-        <div class="av-expert-badges" aria-label="Repere profesionale">
-          <span class="av-expert-badge av-expert-badge--gold">33+ ani experiență</span>
-          <span class="av-expert-badge">Astrolog certificat</span>
-          <span class="av-expert-badge">Psihologie</span>
-          <span class="av-expert-badge av-expert-badge--gold">Analiză 1:1</span>
-          <span class="av-expert-badge">Confidențialitate</span>
-        </div>
-        <div class="av-expert-actions">
-          <a class="cta" href="#programari">PROGRAMEAZĂ-TE</a>
-          <a class="btn2" href="/studii-de-caz/diploma-astrologie-2014/">VEZI CERTIFICAREA</a>
-        </div>
-        <p class="av-expert-proof">Hartă natală · Arce Solare · Tranzite · Progresii · Sinastrie · Relocare · Local Space · Numerologie</p><p class="av-expert-proof"><a href="/instrumente-astrologie/" style="color:#ffe69a;font-weight:850">8 instrumente gratuite →</a> · <a href="/biblioteca-astrologie/" style="color:#7dffad;font-weight:850">Biblioteca AstroVip →</a></p><div class="av-medical-home reveal" style="display:block!important;margin:10px 0 0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important"><a href="/astrologie-medicala/" style="display:inline-block!important;color:#cfc7b7!important;font-size:.78rem!important;font-weight:800!important;text-decoration:none!important">Astrologie medicală · DESCHIDE PAGINA →</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-<section id="av-home-example" aria-labelledby="av-home-example-title"><div><p class="av-home-eyebrow">METODA ASTROVIP</p><h2 id="av-home-example-title">Cum arată o analiză</h2><p>Într-un studiu public despre lansarea unei firme, vezi cum pornesc de la data evenimentului, explic tehnica folosită și separ faptele de interpretarea astrologică.</p><a href="/studii-de-caz/infiintare-firma-7-decembrie-2016/">Citește exemplul de analiză <span aria-hidden="true">→</span></a></div></section>
-<section id="av-home-reviews" aria-labelledby="avgr-title">
-  <div class="avgr-shell">
-    <div class="avgr-head">
-      <div class="avgr-intro">
-        <span class="avgr-eyebrow"><span class="avgr-star-mini" aria-hidden="true">✦</span> ASTROVIP · ÎNCREDERE ȘI TRANSPARENȚĂ</span>
-        <h2 id="avgr-title">Experiențele vorbesc.<br><em>Încrederea se construiește.</em></h2>
-        <p>Descoperă ce spun clienții despre consultațiile AstroVip. Toate recenziile pot fi consultate direct pe profilul public Google.</p>
-      </div>
-      <div class="avgr-score" aria-label="La 1 noiembrie 2026, ratingul Google afișat era 5,0 din 5 din 32 de recenzii">
-        <div class="avgr-google"><span class="avgr-g" aria-hidden="true">G</span><span>RECENZII GOOGLE</span></div>
-        <div class="avgr-score-main"><strong>5,0<span>/5</span></strong><span class="avgr-stars" aria-label="Cinci stele">★★★★★</span></div>
-        <p>32 de recenzii <span aria-hidden="true">·</span> <span>verificate la 01.11.2026</span></p>
-      </div>
-    </div>
-    <div class="avgr-actions">
-      <a class="avgr-primary" href="https://www.google.com/maps?cid=15612666586801751925" target="_blank" rel="noopener noreferrer">CITEȘTE RECENZIILE PE GOOGLE <span aria-hidden="true">↗</span></a>
-      <a class="avgr-secondary" href="/recenzii/">VEZI PAGINA DE RECENZII <span aria-hidden="true">→</span></a>
-    </div>
-    <p class="avgr-disclosure">Ratingul și numărul de recenzii sunt datate, nu se actualizează automat. Pentru evaluările individuale, consultă pagina de recenzii sau sursa Google.</p>
-  </div>
-</section>
+
 
 
 
@@ -1364,7 +1348,7 @@ if(launcher){
 })();
 </script>
 
-<script id="av-home-order-script-v11-20261112">(()=>{function arrange(){const main=document.querySelector('main#top');if(!main)return;const ids=['astrovip-hero','av-ultra-crystal','cine-analizeaza-harta','av-home-example','av-home-reviews','programari','av-explore-home','intrebari-frecvente','contact','av-services-slider','oferte','av-horoscop-entry'];const sections=[...main.children].filter(n=>n.tagName==='SECTION');const get=id=>sections.find(n=>n.id===id||n.classList.contains(id));const found=ids.map(get).filter(Boolean);if(found.length<8)return;let anchor=sections[0];for(const section of found){if(section===anchor){anchor=section;continue;}anchor.after(section);anchor=section;}main.dataset.avHomeOrder='v11-clean';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange()})();</script>
+<script id="av-home-order-script-v11-20261112">(()=>{function arrange(){const main=document.querySelector('main#top');if(!main)return;const ids=['astrovip-hero','av-ultra-crystal','cine-analizeaza-harta','programari','av-explore-home','intrebari-frecvente','contact','av-services-slider','oferte','av-horoscop-entry'];const sections=[...main.children].filter(n=>n.tagName==='SECTION');const get=id=>sections.find(n=>n.id===id||n.classList.contains(id));const found=ids.map(get).filter(Boolean);if(found.length<7)return;let anchor=sections[0];for(const section of found){if(section===anchor){anchor=section;continue;}anchor.after(section);anchor=section;}main.dataset.avHomeOrder='v11-clean';}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',arrange,{once:true});else arrange()})();</script>
 <script id="av-remove-injected-blue-mobile-header-20261112">(()=>{if(!matchMedia('(max-width:820px)').matches)return;const clean=()=>{document.querySelectorAll('#av-site-header #av-mobile-approved-header').forEach(e=>e.remove());const h=document.getElementById('av-site-header');if(h){h.style.setProperty('background','linear-gradient(112deg,#061226 0%,#123b70 48%,#245d94 76%,#102541 100%)','important');h.style.setProperty('height','auto','important');h.style.setProperty('min-height','64px','important');}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean,{once:true});else clean();window.addEventListener('pageshow',clean);})();</script>
 <style id="av-expert-portrait-20261112">
 /* Full portrait: do not force the former 16:9 landscape crop. */

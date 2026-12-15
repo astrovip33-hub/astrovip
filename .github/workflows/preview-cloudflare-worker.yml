@@ -148,6 +148,12 @@ jobs:
               await faq.locator('summary').first().click();
               assert.equal(await faq.locator('details[open]').count(),1);
               assert.ok(await p.locator('#contact').isVisible());
+              const trust=p.locator('#cine-analizeaza-harta');
+              assert.ok(await trust.isVisible());
+              assert.equal(await trust.locator('.av-trust-steps li').count(),3);
+              assert.equal(await trust.locator('#av-home-reviews a').getAttribute('href'),'https://www.google.com/maps?cid=15612666586801751925');
+              assert.equal(await trust.locator('.av-trust-next a').getAttribute('href'),'/booking/');
+              assert.equal(await trust.locator('#av-home-example').count(),1);
               await p.close();
             }
           } finally {await b.close()}
