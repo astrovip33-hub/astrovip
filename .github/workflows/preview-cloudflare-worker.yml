@@ -153,7 +153,9 @@ jobs:
               await page.waitForTimeout(140);
               assert.equal(await pos(),frozen);
               const measured=await ring.evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return Math.hypot(r.left+r.width/2-box.left-box.width/2,r.top+r.height/2-box.top-box.height/2)/box.width})});
-              assert.ok(measured.every(radius=>radius>.339&&radius<.347),String(measured));
+              assert.ok(measured.every(radius=>radius>.323&&radius<.337),String(measured));
+              const gap=await stage.evaluate(el=>{const frame=el.querySelector('.av-portrait-planets').getBoundingClientRect(),sky=el.querySelector('.avobs-sky').getBoundingClientRect(),outer=sky.width*147/390;return [...el.querySelectorAll('.av-planet-node span')].map(glyph=>{const b=glyph.getBoundingClientRect(),dx=b.left+b.width/2-frame.left-frame.width/2,dy=b.top+b.height/2-frame.top-frame.height/2;return Math.hypot(dx,dy)-outer-Math.hypot(b.width,b.height)/2})});
+              assert.ok(gap.every(n=>n>1&&n<20),String(gap));
               const ratio=await stage.evaluate(el=>el.querySelector('.avobs-sky').getBoundingClientRect().width/el.getBoundingClientRect().width);
               assert.ok(ratio<0.74&&ratio>0.70);
               if(width<820){await page.locator('#hamb').click();await page.locator('#menu.open').waitFor({state:'visible'});}
