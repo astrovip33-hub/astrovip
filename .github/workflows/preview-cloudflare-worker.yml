@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify demo forum in a browser
+      - name: Verify editorial forum in a browser
         if: github.ref_name == 'preview/forum-discutii-demo-20261215'
         env:
           CLOUDFLARE_API_TOKEN: ''
@@ -106,17 +106,24 @@ jobs:
               const consent=page.locator('#av-consent-reject');
               if(await consent.isVisible()) await consent.click();
               const demo=page.locator('#discutii-demo');
-              assert.equal(await demo.locator('.forum-demo-topic').count(),18);
-              assert.equal(await demo.locator('.forum-demo-thread p').count(),54);
-              assert.equal(await demo.locator('.forum-demo-grid').evaluate(el=>getComputedStyle(el).display),'grid');
+              assert.equal(await demo.locator('.forum-editorial-topic').count(),18);
+              assert.equal(await demo.locator('[data-editorial-title]').count(),18);
+              assert.ok((await demo.innerText()).includes('ECHIPA ASTROVIP'));
+              assert.ok(!(await demo.innerText()).includes('DEMO'));
+              assert.equal(await demo.locator('.forum-editorial-grid').evaluate(el=>getComputedStyle(el).display),'grid');
               const summary=demo.locator('summary').first();
               assert.ok((await summary.boundingBox()).height>=44);
               await summary.click();
-              assert.equal(await demo.locator('details[open] .forum-demo-thread p:visible').count(),3);
+              assert.equal(await demo.locator('details[open] .forum-editorial-thread p:visible').count(),3);
+              const continuation=demo.locator('details[open] [data-editorial-title]');
+              assert.equal(await continuation.isVisible(),true);
+              await continuation.click();
+              await page.locator('#authModal.open').waitFor({state:'visible'});
+              await page.keyboard.press('Escape');
               await summary.click();
               assert.equal(await demo.locator('details[open]').count(),0);
-              assert.equal(await demo.locator('.forum-demo-grid').evaluate(el=>el.scrollWidth>el.clientWidth),false);
-              console.log('Forum demo checked at '+width+'px');
+              assert.equal(await demo.locator('.forum-editorial-grid').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+              console.log('Forum editorial checked at '+width+'px');
               await page.close();
             }
           } finally { await browser.close(); }
