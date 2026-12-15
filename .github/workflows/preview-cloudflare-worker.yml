@@ -135,6 +135,18 @@ jobs:
               const booking=await p.goto(new URL('/booking/',base).href,{waitUntil:'domcontentloaded'});
               assert.ok(booking?.ok()&&new URL(p.url()).pathname==='/booking/');
               assert.match(await p.title(),/Programare/i);
+              await p.goto(base+'?v='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded'});
+              const hub=p.locator('#av-explore-home');
+              assert.ok(await hub.isVisible());
+              assert.deepEqual(await hub.locator('a').evaluateAll(ns=>ns.map(n=>n.getAttribute('href'))),['/harta-mea/','/forum/','/intrebare-gratuita/']);
+              assert.equal(await p.locator('#av-orbit-links a').getAttribute('href'),'#av-explore-home');
+              assert.equal(await p.locator('.avf-forum,.av-v9-tools,#forum-astrovip-home').count(),0);
+              const faq=p.locator('#intrebari-frecvente');
+              assert.ok(await faq.isVisible());
+              assert.equal(await faq.locator('details').count(),6);
+              await faq.locator('summary').first().click();
+              assert.equal(await faq.locator('details[open]').count(),1);
+              assert.ok(await p.locator('#contact').isVisible());
               await p.close();
             }
           } finally {await b.close()}
