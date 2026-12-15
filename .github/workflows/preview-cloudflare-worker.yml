@@ -108,7 +108,7 @@ jobs:
               const consent=p.locator('#av-consent-reject');if(await consent.isVisible())await consent.click();
               const hero=p.locator('#av-orbit-hero');
               assert.ok(await hero.locator('.av-hourglass-sculpture').isVisible());
-              assert.equal(await hero.locator('.av-orbit-cta').getAttribute('href'),'#programari');
+              assert.equal(await hero.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
               assert.ok(await hero.getByText('500 lei', {exact:false}).first().isVisible());
               const bounds=await hero.locator('.av-orbit-cta').boundingBox();
               assert.ok(bounds && bounds.x>=0 && bounds.width+bounds.x<=width+1 && bounds.y <= height+30,JSON.stringify({width,height,bounds}));
@@ -116,9 +116,7 @@ jobs:
               assert.equal(await grid.locator('.crystal:visible').count(),width<500?4:9);
               assert.equal(await p.locator('#av-home-offers-compact').count(),0);
               assert.ok(await p.locator('#av-home-example a').isVisible());
-              await hero.locator('.av-orbit-cta').click();
-              assert.equal(new URL(p.url()).hash,'#programari');
-              assert.ok(await p.locator('#programari').count());
+
               if(width<500){
                 const toggle=p.locator('#hamb');await toggle.click();
                 assert.equal(await p.locator('#menu.open').count(),1);
@@ -134,6 +132,9 @@ jobs:
                   assert.equal(await p.locator('#analiza-'+slug+' .av-offer-price').innerText(),expected[slug]);
                 }
               }
+              const booking=await p.goto(new URL('/booking/',base).href,{waitUntil:'domcontentloaded'});
+              assert.ok(booking?.ok()&&new URL(p.url()).pathname==='/booking/');
+              assert.match(await p.title(),/Programare/i);
               await p.close();
             }
           } finally {await b.close()}
