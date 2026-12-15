@@ -134,6 +134,15 @@ jobs:
               await page.locator('#hamb').click();
               const menu = page.locator('#menu.open');
               await menu.waitFor({ state: 'visible' });
+              const allCards = await menu.locator(':scope > a:not(.av-menu-booking), :scope > details > summary').filter({ visible: true }).all();
+              assert.ok(allCards.length >= 12, 'Expected all main menu cards');
+              for (const card of allCards) {
+                const picture = card.locator('img.av-menu-method-art');
+                await picture.waitFor({state:'visible'});
+                await picture.evaluate(img => img.decode());
+                assert.ok(await picture.evaluate(img => img.naturalWidth >= 200), 'Menu illustration did not load');
+              }
+              console.log('Illustrations present on all ' + allCards.length + ' cards at ' + width + ' px');
               for (const [label, href] of [['Algoritm loto', '/algoritm-astrovip/#laborator-loto'], ['Algoritm pariuri sportive', '/algoritm-pariuri-sportive/']]) {
                 const item = menu.getByRole('link', { name: label, exact: true });
                 assert.equal(await item.getAttribute('href'), href);

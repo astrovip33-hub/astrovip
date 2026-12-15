@@ -283,6 +283,31 @@
   };
 
   installPremiumMenuGroups();
+  // Mobile-only covers, applied after native disclosures have been built.
+  if (menu?.hasAttribute('data-av-menu-cards')) {
+    const mobileMenu = matchMedia('(max-width:820px)');
+    const linkArtwork = new Map([["/oferte/","tarife"],["/instrumente-astrologie/","instrumente"],["/numerologie/","numerologie"],["/horoscop-azi/","horoscop"],["/ascendent-soare-luna/","astre"],["/studii-de-caz/","studii"],["/puncte-mijlocii/","midpoint"],["/despre-astrovip/","despre"],["/laborator-ultra/","laborator"],["/astrologie/","astrologie"],["#contact","contact"]]);
+    const labelArtwork = new Map([["mai multe","resurse"],["numerologie","numerologie"],["instrumente","instrumente"],["studii de caz","studii"],["despre","despre"],["astrologie","astrologie"],["contact","contact"]]);
+    const addMenuIllustrations = () => {
+      if (!mobileMenu.matches) return;
+      for (const card of menu.querySelectorAll(':scope > a:not(.av-menu-booking), :scope > details > summary')) {
+        if (card.querySelector('.av-menu-method-art')) continue;
+        const text = card.textContent.trim().toLocaleLowerCase('ro');
+        const link = card.getAttribute('href');
+        const topic = linkArtwork.get(link) || labelArtwork.get(text) || [...labelArtwork].find(([name]) => text.startsWith(name))?.[1] || 'resurse';
+        const img = document.createElement('img');
+        img.className = 'av-menu-method-art'; img.alt = ''; img.width = 240; img.height = 108;
+        img.loading = 'lazy'; img.decoding = 'async'; img.src = '/assets/prism-menu-' + topic + '.svg';
+        const span = document.createElement('span');
+        while (card.firstChild) span.append(card.firstChild);
+        card.classList.add('av-menu-method-card');
+        card.append(img, span);
+      }
+    };
+    addMenuIllustrations();
+    mobileMenu.addEventListener('change', addMenuIllustrations);
+    new MutationObserver(addMenuIllustrations).observe(menu,{childList:true});
+  }
 
   if (menu && toggle && backdrop) {
     const setOpen = (open, restoreFocus = false) => {
