@@ -142,6 +142,7 @@ jobs:
               assert.equal(await p.locator('#av-orbit-links a').getAttribute('href'),'#av-explore-home');
               assert.equal(await p.locator('.avf-forum,.av-v9-tools,#forum-astrovip-home').count(),0);
               const faq=p.locator('#intrebari-frecvente');
+              await faq.scrollIntoViewIfNeeded({timeout:7000});
               assert.ok(await faq.isVisible());
               assert.equal(await faq.locator('details').count(),6);
               await faq.locator('summary').first().click();
