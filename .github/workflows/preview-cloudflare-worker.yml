@@ -164,6 +164,8 @@ jobs:
               assert.equal(await ring.getByRole('button',{name:/^Saturn ·/}).locator('.av-mini-glyph').textContent(),'♄');
               const inside=await ring.evaluate(el=>[...el.querySelectorAll('.av-planet-miniature')].every(tile=>{const i=tile.querySelector('img').getBoundingClientRect(),g=tile.querySelector('.av-mini-glyph').getBoundingClientRect();return g.left>=i.left&&g.top>=i.top&&g.bottom<=i.bottom&&g.right<=i.right}));
               assert.equal(inside,true);
+              const centered=await ring.evaluate(el=>[...el.querySelectorAll('.av-planet-miniature')].every(tile=>{const i=tile.querySelector('img').getBoundingClientRect(),g=tile.querySelector('.av-mini-glyph').getBoundingClientRect();return Math.abs(i.left+i.width/2-g.left-g.width/2)<.5&&Math.abs(i.top+i.height/2-g.top-g.height/2)<.5}));
+              assert.equal(centered,true);
               assert.equal(await ring.locator('img').count(),10);
               await page.waitForFunction(()=>[...document.querySelectorAll('#av-portrait-planets img')].every(im=>im.complete&&im.naturalWidth===35));
               assert.match(await ring.getByRole('button',{name:/^Saturn ·/}).locator('img').getAttribute('src'),/astrovip-world-saturn\.svg/);
