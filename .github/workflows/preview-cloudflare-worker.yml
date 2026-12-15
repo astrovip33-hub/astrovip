@@ -137,11 +137,12 @@ jobs:
               assert.match(await nodes.first().getAttribute('aria-label'),/\d{2}°\d{2}′/);
               const moon=nodes.filter({hasText:'☽'});
               await moon.click();
-              assert.equal(await moon.getAttribute('aria-pressed'),'true');
+              assert.equal(await moon.getAttribute('aria-current'),'true');
               const paint=b=>b.evaluate(el=>[getComputedStyle(el).color,getComputedStyle(el).textShadow,getComputedStyle(el.querySelector('span')).textShadow]);
               assert.deepEqual(await paint(moon),await paint(nodes.first()));
               assert.equal((await paint(moon))[1],'none');
               assert.equal((await paint(moon))[2],'none');
+              for(const style of await nodes.evaluateAll(items=>items.map(b=>{const s=getComputedStyle(b.querySelector('span'));return [s.webkitTextFillColor,s.opacity,s.filter,s.mixBlendMode]})))assert.deepEqual(style,['rgb(245, 220, 173)','1','none','normal']);
               assert.match(await hero.locator('#av-portrait-planet-value').textContent(),/^Lună · .+ \d{2}°\d{2}′/);
               assert.equal(await nodes.evaluateAll(els=>els.every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.width>=44})),true);
               assert.equal(await hero.locator('#av-orbit-planets').count(),0);
@@ -161,6 +162,11 @@ jobs:
               const play=hero.getByRole('button',{name:'Pornește orbita'});
               await play.click();
               await page.waitForFunction(x=>document.querySelector('.av-planet-node').style.getPropertyValue('--planet-x')!==x,fixed);
+              if(width===390){
+                await page.waitForFunction(()=>document.querySelector('.av-planet-node[aria-current="true"]')?.getAttribute('aria-label')?.startsWith('Pluto'),{},{timeout:12000});
+                const top=await ring.locator('.av-planet-node[aria-current="true"]').evaluate(b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b.querySelector('span'));return{top:r.top<b.closest('#av-portrait-planets').getBoundingClientRect().top+45,fill:s.webkitTextFillColor,shadow:s.textShadow,uncovered:b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}});
+                assert.deepEqual(top,{top:true,fill:'rgb(245, 220, 173)',shadow:'none',uncovered:true});
+              }
               await hero.getByRole('button',{name:'Pune orbita pe pauză'}).click();
               const frozen=await pos();
               await page.waitForTimeout(140);
