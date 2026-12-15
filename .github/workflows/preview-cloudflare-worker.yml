@@ -107,6 +107,10 @@ jobs:
               const hero=page.locator('#av-orbit-hero');
               await hero.waitFor({state:'visible'});
               assert.equal(await hero.count(),1);
+              const contrast=await hero.evaluate(el=>({bg:getComputedStyle(el).backgroundImage,field:getComputedStyle(el.querySelector('.av-orbit-view'),'::before').backgroundImage,photo:getComputedStyle(el.querySelector('.avobs-portrait img')).filter}));
+              assert.match(contrast.bg,/rgb\(6, 12, 27\)/);
+              assert.match(contrast.field,/rgb\(9, 20, 43\)/);
+              assert.equal(contrast.photo,'none');
               const premium=hero.getByRole('img',{name:'Astrologie Premium',exact:true});
               assert.equal(await premium.isVisible(),true);
               const labelRect=await premium.boundingBox();
