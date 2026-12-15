@@ -103,24 +103,25 @@ jobs:
             for(const [width,height] of [[320,600],[360,680],[390,740],[821,900],[1440,900]]){
               for(const route of routes){
                 const p=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
-                const errors=[];p.on('pageerror',e=>errors.push(e.message.split('\n')[0]));
+                const errors=[];p.on('pageerror',e=>errors.push((e.stack||e.message).split('\n').slice(0,2).join(' ')));
                 const dest=(base)=>{let u=new URL(route,base);u.searchParams.set('audit',process.env.GITHUB_SHA);return u.href;};
-                const seed=await p.goto(dest(live),{waitUntil:'domcontentloaded',timeout:22000});
+                const baseline=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500,reducedMotion:'reduce'});
+                const seed=await baseline.goto(dest(live),{waitUntil:'domcontentloaded',timeout:22000});
                 assert.ok(seed?.ok(),route);
-                const measure=()=>p.evaluate(()=>{
+                const measure=(page)=>page.evaluate(()=>{
                   const visible=e=>!!e&&!!(e.getBoundingClientRect().width&&e.getBoundingClientRect().height)&&!e.closest('[hidden]');
                   const count=s=>[...document.querySelectorAll(s)].filter(visible).length;
                   const seen=new Set(),dupes=new Set();
                   for(const e of document.querySelectorAll('[id]')) {if(seen.has(e.id))dupes.add(e.id);seen.add(e.id);}
                   return {headers:count('body > header,header#av-site-header'),h1:document.querySelectorAll('h1').length,visibleH1:count('h1'),main:count('main'),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),dupes:[...dupes],legacyHero:document.querySelectorAll('#astrovip-hero>.av-observatory-inner').length,offers:count('#oferte .av-offer'),homeCards:count('#av-ultra-crystal .crystal')};
                 });
-                const before=await measure();
-                errors.length=0;
+                const before=await measure(baseline);
+                await baseline.close();
                 const change=await p.goto(dest(stage),{waitUntil:'domcontentloaded',timeout:22000});
                 assert.ok(change?.ok(),route);
                 assert.match(change.headers()['x-robots-tag'],/noindex/);
                 const refuse=p.locator('#av-consent-reject');if(await refuse.isVisible())await refuse.click();
-                const after=await measure();
+                const after=await measure(p);
                 console.log('UX_RESULT '+JSON.stringify({width,route,before,after,errors:[...new Set(errors)].slice(0,6)}));
                 assert.equal(after.main,before.main,JSON.stringify({route,width,before,after}));
                 assert.ok(after.overflow<=Math.max(2,before.overflow+1),JSON.stringify({route,width,before,after}));
@@ -142,6 +143,7 @@ jobs:
                 }
                 if(route.startsWith('/oferte/')){
                   assert.equal(after.offers,route.includes('#')?1:12);
+                  assert.equal(await p.locator('script[src*="/assets/homepage.js"],script[src*="/assets/services-slider"]').count(),0);
                   assert.equal(errors.length,0,JSON.stringify(errors));
                   if(width<821 && route==='/oferte/'){
                     const menu=p.locator('#hamb');await menu.click();
