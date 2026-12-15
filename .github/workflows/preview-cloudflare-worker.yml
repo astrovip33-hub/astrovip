@@ -139,6 +139,9 @@ jobs:
               await stage.scrollIntoViewIfNeeded();
               const pos=()=>nodes.first().evaluate(el=>el.style.getPropertyValue('--planet-x'));
               assert.equal(await ring.locator('svg').count(),0);
+              assert.equal(await hero.locator('.av-orbit-facets').count(),1);
+              assert.equal(await nodes.first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)),width<821?19:23);
+              assert.ok((await nodes.first().boundingBox()).width>=44);
               const glyph=nodes.first().locator('span');
               assert.equal(await glyph.evaluate(el=>getComputedStyle(el).backgroundImage),'none');
               assert.equal(await glyph.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
