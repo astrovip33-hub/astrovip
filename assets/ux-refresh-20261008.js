@@ -291,10 +291,11 @@
     const addMenuIllustrations = () => {
       if (!mobileMenu.matches) return;
       for (const card of menu.querySelectorAll(':scope > a:not(.av-menu-booking), :scope > details > summary')) {
-        if (card.querySelector('.av-menu-method-art')) continue;
         const text = card.textContent.trim().toLocaleLowerCase('ro');
         const link = card.getAttribute('href');
         const topic = linkArtwork.get(link) || labelArtwork.get(text) || [...labelArtwork].find(([name]) => text.startsWith(name))?.[1] || 'resurse';
+        card.dataset.avMenuTopic = link?.startsWith('/algoritm-astrovip/') ? 'loto' : link?.startsWith('/algoritm-pariuri-sportive/') ? 'sport' : topic;
+        if (card.querySelector('.av-menu-method-art')) continue;
         const img = document.createElement('img');
         img.className = 'av-menu-method-art'; img.alt = ''; img.width = 240; img.height = 108;
         img.loading = 'lazy'; img.decoding = 'async'; img.src = '/assets/prism-menu-' + topic + '.svg';

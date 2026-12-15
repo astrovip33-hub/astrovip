@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
@@ -96,9 +96,14 @@ jobs:
           for ATTEMPT in $(seq 1 12); do
             STATUS=$(curl -sS -o /tmp/preview.html -w '%{http_code}' "$URL")
             if [ "$STATUS" = "200" ] &&
-               grep -Fq 'id="av-pro-title"' /tmp/preview.html &&
-               grep -Fq 'ux-refresh-20261008.css?v=20261008-header1' /tmp/preview.html &&
-               grep -Fq 'site-editor-runtime.js' /tmp/preview.html; then
+               grep -Fq 'site-editor-runtime.js' /tmp/preview.html &&
+               { if [ "$GITHUB_REF_NAME" = "preview/meniu-compact-cromatic-20261215" ]; then
+                   grep -Fq 'id="av-menu-prism-preview"' /tmp/preview.html &&
+                   grep -Fq 'data-av-menu-cards="prism-20261215-v1"' /tmp/preview.html;
+                 else
+                   grep -Fq 'id="av-pro-title"' /tmp/preview.html &&
+                   grep -Fq 'ux-refresh-20261008.css?v=20261008-header1' /tmp/preview.html;
+                 fi; }; then
               READY=1
               break
             fi
@@ -107,6 +112,77 @@ jobs:
           done
           test "$READY" = "1"
           echo "Preview live: $URL"
+
+      - name: Verify Sapphire Prism mobile menu
+        if: github.ref_name == 'preview/meniu-compact-cromatic-20261215'
+        env:
+          CLOUDFLARE_API_TOKEN: ''
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.0
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright';
+          const browser = await chromium.launch();
+          try {
+            for (const width of [360, 390]) {
+              const page = await browser.newPage({ viewport: { width, height: 830 }, isMobile: true, hasTouch: true });
+              await page.goto('https://astrovip-preview-ux-compact.astrovip33.workers.dev/?v=' + process.env.GITHUB_SHA, { waitUntil: 'domcontentloaded' });
+              assert.equal(await page.locator('#menu').getAttribute('data-av-menu-cards'), 'prism-20261215-v1');
+              const consent = page.locator('#av-consent-reject');
+              if (await consent.isVisible()) await consent.click();
+              await page.locator('#hamb').click();
+              const menu = page.locator('#menu.open');
+              await menu.waitFor({ state: 'visible' });
+              const allCards = await menu.locator(':scope > a:not(.av-menu-booking), :scope > details > summary').filter({ visible: true }).all();
+              assert.ok(allCards.length >= 12, 'Expected all main menu cards');
+              const palette = new Set();
+              for (const card of allCards) {
+                const picture = card.locator('img.av-menu-method-art');
+                await picture.waitFor({state:'visible'});
+                await picture.evaluate(img => img.decode());
+                assert.ok(await picture.evaluate(img => img.naturalWidth >= 200), 'Menu illustration did not load');
+                const cardStyle = await card.evaluate(el => ({ height: el.getBoundingClientRect().height, accent: getComputedStyle(el).getPropertyValue('--av-card-accent').trim() }));
+                assert.ok(cardStyle.height >= 44 && cardStyle.height <= 72, JSON.stringify(cardStyle));
+                if (cardStyle.accent) palette.add(cardStyle.accent);
+              }
+              assert.ok(palette.size >= 5, 'Expected five or more distinct accents');
+              console.log('Compact illustrated cards: ' + allCards.length + ' at ' + width + ' px, ' + palette.size + ' accent colors');
+              for (const [label, href] of [['Algoritm loto', '/algoritm-astrovip/#laborator-loto'], ['Algoritm pariuri sportive', '/algoritm-pariuri-sportive/']]) {
+                const item = menu.getByRole('link', { name: label, exact: true });
+                assert.equal(await item.getAttribute('href'), href);
+                assert.equal(await item.isVisible(), true);
+                const thumbnail = item.locator('img.av-menu-method-art');
+                assert.equal(await thumbnail.isVisible(), true, label + ': miniatură ascunsă');
+                await thumbnail.evaluate(img => img.decode());
+                assert.ok(await thumbnail.evaluate(img => img.naturalWidth > 100), label + ': miniatură invalidă');
+                const target = await page.request.get(new URL(href, page.url()).href);
+                assert.equal(target.ok(), true, label + ': HTTP ' + target.status());
+                if (href.includes('#')) assert.match(await target.text(), /id=["']laborator-loto["']/);
+              }
+              const link = menu.locator(':scope > a:not(.av-menu-booking)').filter({ visible: true }).first();
+              const summary = menu.locator(':scope > details > summary').filter({ visible: true }).first();
+              for (const card of [link, summary]) {
+                const state = await card.evaluate(el => {
+                  const style = getComputedStyle(el), r = el.getBoundingClientRect();
+                  return { background: style.backgroundImage, tr: style.borderTopRightRadius, left: r.left, right: r.right, width: innerWidth };
+                });
+                assert.match(state.background, /conic-gradient/, JSON.stringify(state));
+                assert.ok(parseFloat(state.tr) <= 6, JSON.stringify(state));
+                assert.ok(state.left >= -1 && state.right <= state.width + 1, JSON.stringify(state));
+              }
+              await summary.click();
+              const opened = await summary.evaluate(el => el.parentElement.open);
+              assert.equal(opened, true);
+              await summary.click();
+              assert.equal(await summary.evaluate(el => el.parentElement.open), false);
+              console.log('Prism visible and submenu works at ' + width + ' px');
+              await page.close();
+            }
+          } finally {
+            await browser.close();
+          }
+          JS
 
       - name: Verify approved homepage before production
         if: startsWith(github.ref, 'refs/heads/fix/home-render-20261012')

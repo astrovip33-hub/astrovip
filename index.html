@@ -1798,14 +1798,21 @@ html body #astrovip-hero #av-hero-timing-card .av-timing-separator{color:#d9b777
 #menu .av-menu-method-art{display:none}
 @layer astrovip-menu-fit {
 @media (max-width:820px) {
-html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>a.av-menu-method-card{flex-direction:column!important;justify-content:center!important;align-items:stretch!important;gap:5px!important;padding:5px 6px 7px!important}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>a.av-menu-method-card{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;min-height:54px!important;gap:6px!important;padding:4px 6px!important}
 html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>a.av-menu-method-card::before{display:none!important}
 
-html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>details>summary.av-menu-method-card{flex-direction:column!important;align-items:stretch!important;gap:5px!important;padding:5px 6px 7px!important}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>details>summary.av-menu-method-card{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;min-height:54px!important;gap:5px!important;padding:4px 5px!important}
 html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>details>summary.av-menu-method-card::before{display:none!important}
-html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>details>summary.av-menu-method-card::after{position:absolute!important;right:9px!important;top:8px!important;margin:0!important;background:#08172f!important;border-radius:4px!important}
-#menu.open .av-menu-method-card>span{min-width:0;text-align:center;overflow-wrap:normal;display:grid;place-items:center;min-height:2.5em}
-#menu.open .av-menu-method-card .av-menu-method-art{display:block!important;flex:0 0 auto;width:100%;height:auto;aspect-ratio:24/13;object-fit:cover;object-position:center;border-radius:7px;border:1px solid #e5c481;box-shadow:0 2px 6px #050b1a}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu.menu.open>details>summary.av-menu-method-card::after{position:static!important;margin:0 0 0 auto!important;flex:0 0 14px!important;width:14px!important;height:16px!important;background:transparent!important}
+#menu.open .av-menu-method-card>span{flex:1 1 0;min-width:0;text-align:left;overflow-wrap:normal;line-height:1.18}
+#menu.open .av-menu-method-card[data-av-menu-topic]{--av-card-fill:linear-gradient(180deg,var(--av-card-accent,#9bc7fb),transparent) 0 center/2px 75% no-repeat,conic-gradient(from 224deg at 96% 8%,transparent 14%,var(--av-card-accent,#9bc7fb) 24%,transparent 41%) right top/10% 40% no-repeat,linear-gradient(140deg,var(--av-card-top,#244267),#0b1429 82%)}
+#menu.open [data-av-menu-topic="tarife"],#menu.open [data-av-menu-topic="loto"]{--av-card-accent:#f0c973;--av-card-top:#514029}
+#menu.open [data-av-menu-topic="astrologie"],#menu.open [data-av-menu-topic="astre"],#menu.open [data-av-menu-topic="midpoint"]{--av-card-accent:#c2a4ff;--av-card-top:#3d315f}
+#menu.open [data-av-menu-topic="instrumente"],#menu.open [data-av-menu-topic="laborator"]{--av-card-accent:#8cddff;--av-card-top:#1e426b}
+#menu.open [data-av-menu-topic="sport"],#menu.open [data-av-menu-topic="numerologie"]{--av-card-accent:#82dfc4;--av-card-top:#194942}
+#menu.open [data-av-menu-topic="studii"],#menu.open [data-av-menu-topic="resurse"]{--av-card-accent:#91b9ff;--av-card-top:#294175}
+#menu.open [data-av-menu-topic="despre"],#menu.open [data-av-menu-topic="contact"],#menu.open [data-av-menu-topic="horoscop"]{--av-card-accent:#ffbecf;--av-card-top:#593550}
+#menu.open .av-menu-method-card .av-menu-method-art{display:block!important;flex:0 0 41px;width:41px;height:31px;object-fit:cover;object-position:center;border-radius:6px;border:1px solid var(--av-card-accent,#e5c481);box-shadow:0 2px 6px #050b1a}
 }
 }
 </style>
