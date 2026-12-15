@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify all mobile menu cards fit with no scroll
+      - name: Verify opaque mobile menu veil and compact cards
         env:
           CLOUDFLARE_API_TOKEN: ''
         run: |
@@ -114,6 +114,11 @@ jobs:
                 const visible=[...el.querySelectorAll(':scope > a,:scope > details > summary')].filter(a=>a.getBoundingClientRect().width);
                 return {marker:getComputedStyle(el).getPropertyValue('--av-mobile-fit-v2').trim(),viewport:[innerWidth,innerHeight],height:r.height,scroll:el.scrollHeight-el.clientHeight,entries:visible.map(a=>[a.textContent.trim(),a.getBoundingClientRect().height,a.getBoundingClientRect().bottom]),menuBottom:r.bottom};
               });
+              const veil=await p.evaluate(()=>{const e=document.querySelector('header#av-site-header .av-pro-backdrop:not([hidden])');if(!e)return null;const c=getComputedStyle(e),b=e.getBoundingClientRect();return {marker:c.getPropertyValue('--av-menu-opaque-veil').trim(),color:c.backgroundColor,opacity:c.opacity,rect:[b.left,b.top,b.right,b.bottom],viewport:[innerWidth,innerHeight],hit:document.elementFromPoint(innerWidth/2,innerHeight-8)===e,htmlOverflow:getComputedStyle(document.documentElement).overflowY};});
+              assert.ok(veil&&veil.marker==='1'&&veil.hit&&veil.opacity==='1',JSON.stringify(veil));
+              assert.equal(veil.color,'rgb(6, 15, 33)');
+              assert.deepEqual(veil.rect,[0,0,...veil.viewport]);
+              assert.equal(veil.htmlOverflow,'hidden');
               const m=await measure();console.log(width+'x'+height+' '+JSON.stringify(m));
               assert.equal(m.marker,'1');
               assert.ok(m.entries.length>=12);
@@ -128,6 +133,10 @@ jobs:
               assert.equal((await measure()).entries.length,1);
               await open.locator('summary').click();
               assert.equal((await measure()).entries.length,m.entries.length);
+              await p.mouse.click(width/2,height-8);
+              assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+              assert.equal(await p.locator('header .av-pro-backdrop:not([hidden])').count(),0);
+              await toggle.click();
               await p.keyboard.press('Escape');
               assert.equal(await toggle.getAttribute('aria-expanded'),'false');
               await p.close();

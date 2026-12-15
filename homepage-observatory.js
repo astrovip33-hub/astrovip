@@ -274,6 +274,20 @@ html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>details[open]>:is(.av-menu-group-links,.av-menu-more-links){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:4px!important;padding:5px!important;margin-top:4px!important}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>details[open]>:is(.av-menu-group-links,.av-menu-more-links)>a{min-height:44px!important;min-width:0!important;white-space:normal!important;margin:0!important;padding:5px 8px!important;line-height:1.15!important;align-content:center!important}
 
+/* A fully opaque sapphire veil behind the compact mobile navigation. */
+html.av-ultra-home-production:has(body.av-menu-open #menu.open){overflow:hidden!important;overscroll-behavior:none}
+html.av-ultra-home-production body.av-ux-refresh.av-menu-open:not(.guide-page){overflow:hidden!important;overscroll-behavior:none}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]:has(nav#menu.menu.open) .av-pro-backdrop:not([hidden]){
+  --av-menu-opaque-veil:1;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  position:fixed!important;inset:0!important;width:100%!important;height:100dvh!important;max-width:none!important;margin:0!important;padding:0!important;transform:none!important;
+  z-index:90!important;border:0!important;border-radius:0!important;appearance:none!important;
+  background:radial-gradient(ellipse at 50% 20%,#163557 0%,transparent 60%),radial-gradient(ellipse at 84% 98%,#132748 0%,transparent 46%),linear-gradient(155deg,#0b172b,#060f21 70%) #060f21!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;
+}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open{z-index:100!important}
+@media(forced-colors:active){html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]:has(nav#menu.menu.open) .av-pro-backdrop:not([hidden]){background:Canvas!important}}
+
+
 }
 }
 
