@@ -163,6 +163,24 @@ jobs:
                   }
                   const hero=p.locator('#av-orbit-hero');
                   assert.ok(await hero.isVisible());
+                  const photo=hero.locator('.avobs-portrait img');
+                  assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationName),'none');
+                  if(width===390||width===1440){
+                    await p.emulateMedia({reducedMotion:'no-preference'});
+                    const motion=await photo.evaluate(e=>{
+                      const a=e.getAnimations().find(x=>x.animationName==='av-portrait-soft-breath');
+                      if(!a)return null;
+                      const box=e.parentElement.getBoundingClientRect();
+                      a.currentTime=4500;
+                      const after=e.parentElement.getBoundingClientRect();
+                      return {src:e.getAttribute('src'),scale:parseFloat(getComputedStyle(e).scale),framing:[box.width,box.height,box.x,box.y].every((v,i)=>v===[after.width,after.height,after.x,after.y][i])};
+                    });
+                    assert.ok(motion&&motion.src&&motion.scale>1.015&&motion.framing,JSON.stringify(motion));
+                    const pause=hero.locator('[data-portrait-pause]');
+                    await pause.click();
+                    assert.equal(await photo.evaluate(e=>getComputedStyle(e).animationPlayState),'paused');
+                    await p.emulateMedia({reducedMotion:'reduce'});
+                  }
                   assert.equal(await hero.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
                   if(width<821){
                     await p.waitForFunction(()=>document.querySelectorAll('#menu .av-menu-method-card').length>=14,undefined,{timeout:12000});
