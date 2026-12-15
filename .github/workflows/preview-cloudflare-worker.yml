@@ -167,7 +167,20 @@ jobs:
                   assert.equal(href,'/oferte/#analiza-'+slug);
                   await p.goto(new URL(href,base).href,{waitUntil:'domcontentloaded'});
                   assert.equal(await p.locator('#analiza-'+slug+' .av-offer-price').innerText(),expected[slug]);
+                  if(['natal','sinastrie','cariera','afaceri'].includes(slug)){
+                    assert.equal(await p.locator('#oferte .av-offer:visible').count(),1);
+                    assert.ok(await p.locator('#analiza-'+slug+' a[data-offer-request]').isVisible());
+                    assert.equal(await p.locator('main#top #astrovip-hero:visible,main#top #av-services-slider:visible').count(),0);
+                    assert.equal(await p.locator('#oferte .av-offers-focus-links a').last().getAttribute('href'),'/oferte/');
+                  }
                 }
+              }
+              if(width<500){
+                await p.goto(base+'oferte/#analiza-cariera',{waitUntil:'domcontentloaded'});
+                assert.equal(await p.locator('#oferte .av-offer:visible').count(),1);
+                assert.ok(await p.locator('#analiza-cariera .av-offer-price').isVisible());
+                await p.locator('#oferte .av-offers-focus-links a').last().click();
+                assert.ok(await p.locator('#oferte .av-offer:visible').count()>4);
               }
               const booking=await p.goto(new URL('/booking/',base).href,{waitUntil:'domcontentloaded'});
               assert.ok(booking?.ok()&&new URL(p.url()).pathname==='/booking/');
