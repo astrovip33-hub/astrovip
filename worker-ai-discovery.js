@@ -1,10 +1,40 @@
 import app from './worker-home-ultra.js';
 import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
-import { MENU_LUX_REVISION } from './mobile-menu-lux-cards.js';
 import { OBSERVATORY_HTML, OBSERVATORY_PORTAL_ART, OBSERVATORY_STYLE } from './homepage-observatory.js';
 import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 
 const OBSERVATORY_WITH_MOTTO = OBSERVATORY_HTML.replace('<p class="avobs-subtitle">Analiza mea. <strong>Deciziile tale.</strong></p>', FLOATING_MOTTO_HTML);
+
+const PRISM_MENU_STYLE = `<style id="av-menu-prism-preview">
+@layer av-menu-prism {
+@media (max-width:820px) {
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>:is(a:not(.av-menu-booking),details>summary){
+  background:linear-gradient(130deg,#f9dfab,#a98452 60%,#58547e) 10px 50% / 2px 52% no-repeat,
+    linear-gradient(147deg,#ffffff32 0%,#a7d8ff18 21%,transparent 22%) right top / 45% 100% no-repeat,
+    conic-gradient(from 220deg at 88% 9%,transparent 10%,#a97af25c 24%,#85ceff7a 31%,#f0cb8b4d 39%,transparent 48%) right top / 55% 100% no-repeat,
+    linear-gradient(145deg,#2c4b80 0%,#182b53 50%,#0b132b 100%) !important;
+  border:1px solid #c9ab72 !important;
+  border-radius:17px 6px 17px 6px !important;
+  box-shadow:inset 0 1px 0 #f6e1bb8f,inset 0 -2px 0 #6b8fc23d,0 5px 13px #02061784 !important;
+  color:#fff9ed !important;
+  -webkit-text-fill-color:#fff9ed !important;
+  font-weight:750 !important;
+  text-shadow:0 1px 2px #050b1a !important;
+}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>a[href="/oferte/"]{
+  border-color:#ffe0a0 !important;
+  background:linear-gradient(130deg,#fff0cf,#c68e4a) 10px 50% / 2px 58% no-repeat,
+    conic-gradient(from 235deg at 90% 10%,transparent 9%,#b28cea75 22%,#f5d4908c 34%,transparent 48%) right top / 59% 100% no-repeat,
+    linear-gradient(145deg,#354a7c,#192a4d 59%,#0d162a) !important;
+}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>details>summary::after{color:#8cffb8 !important;-webkit-text-fill-color:#8cffb8 !important}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>details[open]>summary::after{color:#ff9797 !important;-webkit-text-fill-color:#ff9797 !important}
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>:is(a,details>summary):focus-visible{outline:2px solid #fff0c8 !important;outline-offset:-3px}
+}
+@media (max-width:820px) and (forced-colors:active){
+html.av-ultra-home-production body.av-ux-refresh header#av-site-header nav#menu.menu.open[data-av-menu-cards="prism-20261215-v1"]>:is(a,details>summary){background:Canvas !important;color:CanvasText !important;-webkit-text-fill-color:CanvasText !important;border-color:CanvasText !important;box-shadow:none !important}
+}
+}</style>`;
 
 const LLMS_DISCOVERY_LINK = '<link rel="describedby" href="/llms.txt" type="text/plain">';
 
@@ -131,8 +161,8 @@ export default {
 
     if (isHome) {
       rewriter
-        .on('nav#menu', { element(element) { element.setAttribute('data-av-menu-cards', MENU_LUX_REVISION); } })
-        .on('head', { element(element) { element.append(OBSERVATORY_STYLE + FLOATING_MOTTO_STYLE, {html:true}); } })
+        .on('nav#menu', { element(element) { element.setAttribute('data-av-menu-cards', 'prism-20261215-v1'); } })
+        .on('head', { element(element) { element.append(PRISM_MENU_STYLE + OBSERVATORY_STYLE + FLOATING_MOTTO_STYLE, {html:true}); } })
         .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend(OBSERVATORY_PORTAL_ART, {html:true}); } })
         .on('#astrovip-hero', { element(element) { element.prepend(OBSERVATORY_WITH_MOTTO, {html:true}); } })
         .on('#astrovip-hero picture source[media="(max-width: 820px)"]', { element(element) { element.remove(); } })
