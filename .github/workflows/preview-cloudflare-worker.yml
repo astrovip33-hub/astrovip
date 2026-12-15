@@ -112,7 +112,7 @@ jobs:
                   const count=s=>[...document.querySelectorAll(s)].filter(visible).length;
                   const seen=new Set(),dupes=new Set();
                   for(const e of document.querySelectorAll('[id]')) {if(seen.has(e.id))dupes.add(e.id);seen.add(e.id);}
-                  return {headers:count('body > header,header#av-site-header'),h1:count('main h1'),main:count('main'),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),dupes:[...dupes],legacyHero:document.querySelectorAll('#astrovip-hero>.av-observatory-inner').length,offers:count('#oferte .av-offer'),homeCards:count('#av-ultra-crystal .crystal')};
+                  return {headers:count('body > header,header#av-site-header'),h1:document.querySelectorAll('h1').length,visibleH1:count('h1'),main:count('main'),overflow:Math.max(0,document.documentElement.scrollWidth-innerWidth),dupes:[...dupes],legacyHero:document.querySelectorAll('#astrovip-hero>.av-observatory-inner').length,offers:count('#oferte .av-offer'),homeCards:count('#av-ultra-crystal .crystal')};
                 });
                 const before=await measure();
                 errors.length=0;
@@ -131,8 +131,10 @@ jobs:
                   assert.ok(await hero.isVisible());
                   assert.equal(await hero.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
                   if(width<821){
+                    await p.waitForFunction(()=>document.querySelectorAll('#menu .av-menu-method-card').length>=14,undefined,{timeout:12000});
                     const menu=p.locator('#hamb');await menu.click();
                     const open=p.locator('#menu.open');
+                    await open.locator('.av-menu-method-card:visible').first().waitFor({timeout:8000});
                     assert.equal(await open.locator('.av-menu-method-card:visible').count(),14);
                     await p.keyboard.press('Escape');
                     assert.equal(await open.count(),0);
