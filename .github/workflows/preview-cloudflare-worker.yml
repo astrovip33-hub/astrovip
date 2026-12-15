@@ -132,23 +132,20 @@ jobs:
               const stage=hero.locator('.av-portrait-stage');
               await stage.scrollIntoViewIfNeeded();
               const pos=()=>nodes.first().evaluate(el=>el.style.getPropertyValue('--planet-x'));
-              const halo=ring.locator('.av-planet-orbit-glint');
-              const haloBefore=await halo.evaluate(el=>el.style.strokeDashoffset);
-              const medallion=nodes.first().locator('span');
-              assert.match(await medallion.evaluate(el=>getComputedStyle(el).backgroundImage),/radial-gradient/);
+              assert.equal(await ring.locator('svg').count(),0);
+              const glyph=nodes.first().locator('span');
+              assert.equal(await glyph.evaluate(el=>getComputedStyle(el).backgroundImage),'none');
+              assert.equal(await glyph.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
               const fixed=await pos();
               await page.waitForTimeout(140);
               assert.equal(await pos(),fixed);
               const play=hero.getByRole('button',{name:'Pornește orbita'});
               await play.click();
               await page.waitForFunction(x=>document.querySelector('.av-planet-node').style.getPropertyValue('--planet-x')!==x,fixed);
-              await page.waitForFunction(x=>document.querySelector('.av-planet-orbit-glint').style.strokeDashoffset!==x,haloBefore);
               await hero.getByRole('button',{name:'Pune orbita pe pauză'}).click();
-              const frozenHalo=await halo.evaluate(el=>el.style.strokeDashoffset);
               const frozen=await pos();
               await page.waitForTimeout(140);
               assert.equal(await pos(),frozen);
-              assert.equal(await halo.evaluate(el=>el.style.strokeDashoffset),frozenHalo);
               const ratio=await stage.evaluate(el=>el.querySelector('.avobs-sky').getBoundingClientRect().width/el.getBoundingClientRect().width);
               assert.ok(ratio<0.74&&ratio>0.70);
               if(width<820){await page.locator('#hamb').click();await page.locator('#menu.open').waitFor({state:'visible'});}
