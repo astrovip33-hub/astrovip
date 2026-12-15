@@ -102,24 +102,26 @@ jobs:
               const p=await b.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
               for(let i=0;i<8;i++){
                 const res=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded'});
-                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='3')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
+                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='4')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
                 await p.waitForTimeout(1500);
               }
               const consent=p.locator('#av-consent-reject');if(await consent.isVisible())await consent.click();
               const hero=p.locator('#av-orbit-hero');
               assert.ok(await hero.locator('.av-hourglass-sculpture').isVisible());
-              const rain=hero.locator('.av-matrix-rain');
+              const rain=p.locator('#av-matrix-page-rain');
               assert.ok(await rain.isVisible());
-              assert.equal(await rain.evaluate(n=>getComputedStyle(n).pointerEvents),'none');
               assert.equal(await rain.getAttribute('aria-hidden'),'true');
-              assert.equal(await rain.locator('text').count(),26);
-              assert.equal(await rain.locator('use').count(),1);
-              assert.equal(await rain.locator('.av-matrix-stream').evaluate(e=>getComputedStyle(e).fontSize),'13px');
-              assert.ok(await rain.locator('text').evaluateAll(nodes=>new Set(nodes.map(n=>getComputedStyle(n).fill)).size>=5));
+              const wallpaper=await rain.evaluate(e=>{const c=getComputedStyle(e),b=e.getBoundingClientRect();return {size:c.backgroundSize,speed:c.animationDuration,bg:c.backgroundImage,alpha:c.opacity,events:c.pointerEvents,rect:[b.x,b.y,b.width,b.height],vw:innerWidth,vh:innerHeight}});
+              assert.deepEqual(wallpaper.rect,[0,0,wallpaper.vw,wallpaper.vh]);
+              assert.equal(wallpaper.events,'none');
+              assert.equal(wallpaper.size,'270px 266px');
+              assert.equal(wallpaper.speed,'4s');
+              assert.equal(wallpaper.alpha,'0.65');
+              assert.match(wallpaper.bg,/data:image/);
               assert.equal(await hero.locator('.av-orbit-copy').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 22, 38)');
               assert.equal(await hero.locator('.av-orbit-actions').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 22, 38)');
               assert.equal(await rain.locator('.av-matrix-stream').evaluate(e=>getComputedStyle(e).animationDuration),width<500?'4.7s':'4.2s');
-              assert.match(await p.locator('#av-ultra-crystal').evaluate(e=>getComputedStyle(e).backgroundImage),/data:image/);
+              assert.equal(await p.locator('#av-ultra-crystal').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
               assert.equal(await hero.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
               assert.ok(await hero.getByText('500 lei', {exact:false}).first().isVisible());
               const bounds=await hero.locator('.av-orbit-cta').boundingBox();
@@ -132,8 +134,8 @@ jobs:
               if(width<500){
                 const toggle=p.locator('#hamb');await toggle.click();
                 assert.equal(await p.locator('#menu.open').count(),1);
-                const decor=await p.locator('.av-pro-backdrop:not([hidden])').evaluate(e=>({anim:getComputedStyle(e,'::before').animationDuration,marker:getComputedStyle(e,'::before').getPropertyValue('--av-matrix-mobile-menu').trim(),hits:document.elementFromPoint(innerWidth/2,innerHeight-2)===e}));
-                assert.deepEqual(decor,{anim:'4s',marker:'1',hits:true});
+                const decor=await p.locator('.av-pro-backdrop:not([hidden])').evaluate(e=>{const c=getComputedStyle(e,'::before');return {anim:c.animationDuration,marker:c.getPropertyValue('--av-matrix-mobile-menu').trim(),size:c.backgroundSize,bg:c.backgroundImage,alpha:c.opacity,hits:document.elementFromPoint(innerWidth/2,innerHeight-2)===e}});
+                assert.deepEqual(decor,{anim:wallpaper.speed,marker:'1',size:wallpaper.size,bg:wallpaper.bg,alpha:wallpaper.alpha,hits:true});
                 await p.keyboard.press('Escape');
               }
               const expected={natal:'199 lei',sinastrie:'299 lei',cariera:'249 lei',afaceri:'299 lei',relocare:'333 lei',timing:'299 lei',numerologie:'149 lei'};
@@ -182,7 +184,7 @@ jobs:
               await pause.click();assert.equal(await band.evaluate(n=>getComputedStyle(n).overflowX),'hidden');
               await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>document.querySelector('.avf-social-pause').hidden);
               assert.equal(await transform(),'none');
-              assert.equal(await p.locator('#av-orbit-hero .av-matrix-stream').evaluate(n=>getComputedStyle(n).animationName),'none');
+              assert.equal(await p.locator('#av-matrix-page-rain').evaluate(n=>getComputedStyle(n).animationName),'none');
               assert.equal(await band.evaluate(n=>getComputedStyle(n).overflowX),'auto');
               await p.close();
             }
