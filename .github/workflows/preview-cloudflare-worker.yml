@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
@@ -86,7 +86,44 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
+      - name: Verify demo forum in a browser
+        if: github.ref_name == 'preview/forum-discutii-demo-20261215'
+        env:
+          CLOUDFLARE_API_TOKEN: ''
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.56.0
+          npx playwright install --with-deps chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright';
+          const url='https://astrovip-preview-ux-compact.astrovip33.workers.dev/forum/?v='+process.env.GITHUB_SHA;
+          const browser=await chromium.launch();
+          try {
+            for(const width of [360,390,1280]){
+              const page=await browser.newPage({viewport:{width,height:840}});
+              await page.route('https://*.supabase.co/**', r=>r.abort());
+              await page.goto(url,{waitUntil:'domcontentloaded'});
+              const consent=page.locator('#av-consent-reject');
+              if(await consent.isVisible()) await consent.click();
+              const demo=page.locator('#discutii-demo');
+              assert.equal(await demo.locator('.forum-demo-topic').count(),18);
+              assert.equal(await demo.locator('.forum-demo-thread p').count(),54);
+              assert.equal(await demo.locator('.forum-demo-grid').evaluate(el=>getComputedStyle(el).display),'grid');
+              const summary=demo.locator('summary').first();
+              assert.ok((await summary.boundingBox()).height>=44);
+              await summary.click();
+              assert.equal(await demo.locator('details[open] .forum-demo-thread p:visible').count(),3);
+              await summary.click();
+              assert.equal(await demo.locator('details[open]').count(),0);
+              assert.equal(await demo.locator('.forum-demo-grid').evaluate(el=>el.scrollWidth>el.clientWidth),false);
+              console.log('Forum demo checked at '+width+'px');
+              await page.close();
+            }
+          } finally { await browser.close(); }
+          JS
+
       - name: Verify preview
+        if: github.ref_name != 'preview/forum-discutii-demo-20261215'
         shell: bash
         run: |
           set -euo pipefail
