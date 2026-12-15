@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify Hero 5D and desktop/mobile safety
+      - name: Verify Golden Eclipse on mobile and desktop
         env:
           CLOUDFLARE_API_TOKEN: ''
         run: |
@@ -106,6 +106,10 @@ jobs:
                 await p.waitForTimeout(3000);
               }
               const h=p.locator('#av-orbit-hero');
+              await p.locator('#av-gold-eclipse:visible').waitFor();
+              assert.equal(await p.locator('#av-gold-eclipse').getAttribute('aria-hidden'),'true');
+              assert.equal(await p.locator('#av-gold-eclipse .av-eclipse-glide').evaluate(x=>getComputedStyle(x).animationName),'none');
+              assert.equal(await p.locator('#av-gold-eclipse').evaluate(x=>x.nextElementSibling.className),'avobs-portrait');
               await h.waitFor({state:'visible'});
               const reject=p.locator('#av-consent-reject');
               if(await reject.isVisible())await reject.click();
@@ -133,6 +137,9 @@ jobs:
             await p.goto(base+'?v='+process.env.GITHUB_SHA+'&motion=1',{waitUntil:'domcontentloaded'});
             const reject=p.locator('#av-consent-reject');if(await reject.isVisible())await reject.click();
             const n=p.locator('#av-orbit-hero .av-planet-node').first();await n.waitFor();
+            const eclipse=p.locator('#av-gold-eclipse .av-eclipse-glide');
+            const firstTurn=await eclipse.evaluate(e=>getComputedStyle(e).transform);
+            await p.waitForFunction(t=>getComputedStyle(document.querySelector('#av-gold-eclipse .av-eclipse-glide')).transform!==t,firstTurn);
             const before=await n.evaluate(n=>n.style.getPropertyValue('--planet-x'));
             await p.waitForFunction(x=>document.querySelector('#av-orbit-hero .av-planet-node')?.style.getPropertyValue('--planet-x')!==x,before);
             const view=p.locator('#av-orbit-hero .av-orbit-view');
@@ -140,6 +147,7 @@ jobs:
             await p.waitForFunction(()=>parseFloat(document.querySelector('#av-orbit-hero .av-orbit-view')?.style.getPropertyValue('--av-drift-x'))<0);
             await p.locator('#av-orbit-hero [data-portrait-pause]').click();
             assert.match(await p.locator('#av-orbit-hero [data-portrait-pause]').getAttribute('aria-label'),/Pornește/);
-            console.log('Hero 5D: desktop orbital motion, pointer parallax and pause verified');
+            assert.equal(await eclipse.evaluate(x=>getComputedStyle(x).animationPlayState),'paused');
+            console.log('Golden eclipse: animation, original portrait, pointer parallax and pause verified');
           } finally {await b.close()}
           JS
