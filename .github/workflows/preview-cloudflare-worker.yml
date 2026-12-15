@@ -102,10 +102,11 @@ jobs:
             for(const width of [360,390,1280]){
               const page=await browser.newPage({viewport:{width,height:840}});
               await page.route('https://*.supabase.co/**', r=>r.abort());
+              await page.route('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', r=>r.fulfill({contentType:'text/javascript',body:`window.supabase={createClient:()=>{const result={data:[],error:null};const query={select:()=>query,eq:()=>query,order:()=>query,limit:()=>query,maybeSingle:async()=>({data:null,error:null}),then:(resolve,reject)=>Promise.resolve(result).then(resolve,reject)};return {from:()=>query,auth:{getSession:async()=>({data:{session:null}}),onAuthStateChange:()=>{},signInWithPassword:async()=>({data:{session:{user:{id:"local-test",email:"test@example.invalid"}}},error:null})}}}}` }));
               await page.goto(url,{waitUntil:'domcontentloaded'});
               const consent=page.locator('#av-consent-reject');
               if(await consent.isVisible()) await consent.click();
-              const demo=page.locator('#discutii-demo');
+              const demo=page.locator('#subiecte-de-la-echipa');
               assert.equal(await demo.locator('.forum-editorial-topic').count(),18);
               assert.equal(await demo.locator('[data-editorial-title]').count(),18);
               assert.ok((await demo.innerText()).includes('ECHIPA ASTROVIP'));
@@ -119,6 +120,12 @@ jobs:
               assert.equal(await continuation.isVisible(),true);
               await continuation.click();
               await page.locator('#authModal.open').waitFor({state:'visible'});
+              await page.locator('#email').fill('test@example.invalid');
+              await page.locator('#password').fill('test-only');
+              await page.locator('#authForm button[type=submit]').click();
+              await page.locator('#topicModal.open').waitFor({state:'visible'});
+              assert.equal(await page.locator('#topicTitle').inputValue(),await continuation.getAttribute('data-editorial-title'));
+              assert.equal(await page.locator('#topicBody').inputValue(),'');
               await page.keyboard.press('Escape');
               await summary.click();
               assert.equal(await demo.locator('details[open]').count(),0);
