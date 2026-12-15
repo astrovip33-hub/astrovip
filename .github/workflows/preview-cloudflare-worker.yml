@@ -152,6 +152,8 @@ jobs:
               const frozen=await pos();
               await page.waitForTimeout(140);
               assert.equal(await pos(),frozen);
+              const measured=await ring.evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return Math.hypot(r.left+r.width/2-box.left-box.width/2,r.top+r.height/2-box.top-box.height/2)/box.width})});
+              assert.ok(measured.every(radius=>radius>.339&&radius<.347),String(measured));
               const ratio=await stage.evaluate(el=>el.querySelector('.avobs-sky').getBoundingClientRect().width/el.getBoundingClientRect().width);
               assert.ok(ratio<0.74&&ratio>0.70);
               if(width<820){await page.locator('#hamb').click();await page.locator('#menu.open').waitFor({state:'visible'});}
