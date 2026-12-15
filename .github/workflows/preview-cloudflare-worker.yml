@@ -138,6 +138,10 @@ jobs:
                 const item = menu.getByRole('link', { name: label, exact: true });
                 assert.equal(await item.getAttribute('href'), href);
                 assert.equal(await item.isVisible(), true);
+                const thumbnail = item.locator('img.av-menu-method-art');
+                assert.equal(await thumbnail.isVisible(), true, label + ': miniatură ascunsă');
+                await thumbnail.evaluate(img => img.decode());
+                assert.ok(await thumbnail.evaluate(img => img.naturalWidth > 100), label + ': miniatură invalidă');
                 const target = await page.request.get(new URL(href, page.url()).href);
                 assert.equal(target.ok(), true, label + ': HTTP ' + target.status());
                 if (href.includes('#')) assert.match(await target.text(), /id=["']laborator-loto["']/);
