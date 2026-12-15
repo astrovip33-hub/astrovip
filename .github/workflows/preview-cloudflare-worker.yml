@@ -102,7 +102,7 @@ jobs:
               const p=await b.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
               for(let i=0;i<8;i++){
                 const res=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded'});
-                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='8' && getComputedStyle(document.getElementById('av-home-hero-actions')).getPropertyValue('--av-hero-compact-text').trim()==='1')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
+                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='8' && getComputedStyle(document.getElementById('av-home-hero-actions')).getPropertyValue('--av-hero-compact-text').trim()==='1' && document.getElementById('av-four-label-only-cards'))){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
                 await p.waitForTimeout(1500);
               }
               const consent=p.locator('#av-consent-reject');if(await consent.isVisible())await consent.click();
@@ -145,9 +145,9 @@ jobs:
               const grid=p.locator('#av-ultra-crystal');
               assert.equal(await grid.locator('.crystal:visible').count(),width<500?4:9);
               if(width<500){
-                const sc=await grid.locator('.crystal:visible').evaluateAll(nodes=>nodes.map(el=>{const c=getComputedStyle(el),b=el.getBoundingClientRect(),t=el.querySelector('strong').getBoundingClientRect(),p=el.querySelector('small').getBoundingClientRect();return {style:c.getPropertyValue('--av-matrix-jewel-card').trim(),tone:c.getPropertyValue('--av-jewel').trim(),h:b.height,fit:t.x>=b.x&&p.x>=b.x&&t.right<=b.right&&p.right<=b.right&&t.bottom<=b.bottom&&p.bottom<=b.bottom};}));
-                assert.ok(sc.every(x=>x.style==='1'&&x.h>=44&&x.h<=70&&x.fit),JSON.stringify(sc));
-                assert.equal(new Set(sc.map(x=>x.tone)).size,4);
+                const sc=await grid.locator('.crystal:visible').evaluateAll(nodes=>nodes.map(el=>{const c=getComputedStyle(el),b=el.getBoundingClientRect(),t=el.querySelector('strong').getBoundingClientRect();return {style:c.getPropertyValue('--av-four-label-only').trim(),tone:c.getPropertyValue('--av-jewel').trim(),name:el.querySelector('strong').textContent.trim(),h:b.height,center:Math.abs(t.x+t.width/2-b.x-b.width/2)<3&&Math.abs(t.y+t.height/2-b.y-b.height/2)<3,price:getComputedStyle(el.querySelector('small')).display,glyph:getComputedStyle(el.querySelector('.gem')).display,arrow:getComputedStyle(el,'::after').display};}));
+                assert.ok(sc.every(x=>x.style==='1'&&x.h>=44&&x.h<=58&&x.center&&x.price==='none'&&x.glyph==='none'&&x.arrow==='none'),JSON.stringify(sc));
+                assert.deepEqual(sc.map(x=>x.name),['Hartă natală','Dragoste','Carieră','Afaceri']);
               }
               assert.equal(await p.locator('#av-home-offers-compact').count(),0);
               assert.ok(await p.locator('#av-home-example a').isVisible());
