@@ -159,7 +159,11 @@ jobs:
               assert.equal(await hero.locator('.av-orbit-facets').count(),1);
               assert.equal(await nodes.first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)),width<821?19:23);
               assert.ok((await nodes.first().boundingBox()).width>=44);
-              const glyph=nodes.first().locator('span');
+              const glyph=nodes.first().locator(':scope > span');
+              assert.equal(await ring.locator('.av-mini-glyph').count(),10);
+              assert.equal(await ring.getByRole('button',{name:/^Saturn ·/}).locator('.av-mini-glyph').textContent(),'♄');
+              const inside=await ring.evaluate(el=>[...el.querySelectorAll('.av-planet-miniature')].every(tile=>{const i=tile.querySelector('img').getBoundingClientRect(),g=tile.querySelector('.av-mini-glyph').getBoundingClientRect();return g.left>=i.left&&g.top>=i.top&&g.bottom<=i.bottom&&g.right<=i.right}));
+              assert.equal(inside,true);
               assert.equal(await ring.locator('img').count(),10);
               await page.waitForFunction(()=>[...document.querySelectorAll('#av-portrait-planets img')].every(im=>im.complete&&im.naturalWidth===35));
               assert.match(await ring.getByRole('button',{name:/^Saturn ·/}).locator('img').getAttribute('src'),/astrovip-world-saturn\.svg/);
@@ -182,7 +186,7 @@ jobs:
               assert.equal(await pos(),frozen);
               const measured=await ring.evaluate(el=>{const box=el.getBoundingClientRect();return [...el.querySelectorAll('button')].map(b=>{const r=b.getBoundingClientRect();return Math.hypot(r.left+r.width/2-box.left-box.width/2,r.top+r.height/2-box.top-box.height/2)/box.width})});
               assert.ok(measured.every(radius=>radius>.323&&radius<.337),String(measured));
-              const gap=await stage.evaluate(el=>{const frame=el.querySelector('.av-portrait-planets').getBoundingClientRect(),sky=el.querySelector('.avobs-sky').getBoundingClientRect(),outer=sky.width*147/390;return [...el.querySelectorAll('.av-planet-node span')].map(glyph=>{const b=glyph.getBoundingClientRect(),dx=b.left+b.width/2-frame.left-frame.width/2,dy=b.top+b.height/2-frame.top-frame.height/2;return Math.hypot(dx,dy)-outer-Math.hypot(b.width,b.height)/2})});
+              const gap=await stage.evaluate(el=>{const frame=el.querySelector('.av-portrait-planets').getBoundingClientRect(),sky=el.querySelector('.avobs-sky').getBoundingClientRect(),outer=sky.width*147/390;return [...el.querySelectorAll('.av-planet-node > span')].map(glyph=>{const b=glyph.getBoundingClientRect(),dx=b.left+b.width/2-frame.left-frame.width/2,dy=b.top+b.height/2-frame.top-frame.height/2;return Math.hypot(dx,dy)-outer-Math.hypot(b.width,b.height)/2})});
               assert.ok(gap.every(n=>n>1&&n<20),String(gap));
               const ratio=await stage.evaluate(el=>el.querySelector('.avobs-sky').getBoundingClientRect().width/el.getBoundingClientRect().width);
               assert.ok(ratio<0.74&&ratio>0.70);
