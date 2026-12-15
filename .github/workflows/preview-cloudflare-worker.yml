@@ -118,10 +118,11 @@ jobs:
                 await p.reload({waitUntil:'domcontentloaded'});
                 await p.waitForFunction(()=>document.querySelector('[data-av-google-rating]')?.textContent==='4,7/5');
                 await st.locator('[data-av-google-summary-row]').waitFor();
-                assert.equal(await st.locator('[data-av-google-rating]').innerText(),'4,7/5');
-                assert.equal(await st.locator('[data-av-google-count]').innerText(),'43 recenzii pe Google');
+                assert.ok(await st.locator('[data-av-google-rating]').isVisible());
+                assert.equal(await st.locator('[data-av-google-rating]').textContent(),'4,7/5');
+                assert.equal(await st.locator('[data-av-google-count]').textContent(),'43 recenzii pe Google');
                 assert.equal(await st.locator('[data-av-google-date]').getAttribute('datetime'),'2026-11-30T12:00:00Z');
-                assert.match(await st.locator('[data-av-google-date]').innerText(),/30 noiembrie 2026/);
+                assert.match(await st.locator('[data-av-google-date]').textContent(),/30 noiembrie 2026/);
                 assert.ok(!(await st.locator('[data-av-google-fallback]').isVisible()));
                 await p.unroute('**/assets/google-reviews-summary.json');
                 await p.route('**/assets/google-reviews-summary.json',q=>q.fulfill({status:503,body:'temporarily unavailable'}));
