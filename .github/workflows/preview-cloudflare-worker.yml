@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify Golden Eclipse on mobile and desktop
+      - name: Verify chromatic Eclipse and faster planet motion
         env:
           CLOUDFLARE_API_TOKEN: ''
         run: |
@@ -138,6 +138,9 @@ jobs:
             const reject=p.locator('#av-consent-reject');if(await reject.isVisible())await reject.click();
             const n=p.locator('#av-orbit-hero .av-planet-node').first();await n.waitFor();
             const eclipse=p.locator('#av-gold-eclipse .av-eclipse-glide');
+            assert.equal(await eclipse.evaluate(e=>getComputedStyle(e).animationDuration),'9s');
+            const tags=await p.locator('#av-orbit-hero .av-planet-node').evaluateAll(nodes=>nodes.map(x=>getComputedStyle(x).getPropertyValue('--av-planet-color')));
+            assert.equal(new Set(tags).size,5);
             const firstTurn=await eclipse.evaluate(e=>getComputedStyle(e).transform);
             await p.waitForFunction(t=>getComputedStyle(document.querySelector('#av-gold-eclipse .av-eclipse-glide')).transform!==t,firstTurn);
             const before=await n.evaluate(n=>n.style.getPropertyValue('--planet-x'));
