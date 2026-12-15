@@ -134,6 +134,10 @@ jobs:
                   await cover.scrollIntoViewIfNeeded();
                   await p.waitForFunction(()=>{const img=document.querySelector('#av-home-example .av-home-study-cover');return img?.complete&&img.naturalWidth>0;},undefined,{timeout:10000});
                   const cb=await cover.boundingBox(),fb=await featured.boundingBox();
+                  const copy=await featured.locator('.av-study-editorial-copy').boundingBox();
+                  assert.ok(cb&&copy);
+                  if(width<680)assert.ok(copy.y>=cb.y+cb.height-1,JSON.stringify({cb,copy}));
+                  else assert.ok(copy.x>=cb.x+cb.width-1,JSON.stringify({cb,copy}));
                   assert.ok(cb&&fb&&cb.x>=fb.x&&cb.x+cb.width<=fb.x+fb.width+1,JSON.stringify({cb,fb,width}));
                   await p.evaluate(()=>scrollTo(0,0));
                   assert.equal(await featured.locator('a').getAttribute('href'),'/studii-de-caz/infiintare-firma-7-decembrie-2016/');
