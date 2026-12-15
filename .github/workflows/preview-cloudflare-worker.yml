@@ -142,6 +142,13 @@ jobs:
                 }
                 if(route.startsWith('/oferte/')){
                   assert.equal(after.offers,route.includes('#')?1:12);
+                  assert.equal(errors.length,0,JSON.stringify(errors));
+                  if(width<821 && route==='/oferte/'){
+                    const menu=p.locator('#hamb');await menu.click();
+                    await p.locator('#menu.open').waitFor();
+                    await p.keyboard.press('Escape');
+                    assert.equal(await p.locator('#menu.open').count(),0);
+                  }
                   assert.equal(await p.locator('main#top>section').count(),1);
                   assert.equal(await p.locator('#av-premium-offers-carousel-20261112').count(),0);
                   assert.equal(await p.locator('#av-static-offers-final-20261113').count(),0);
