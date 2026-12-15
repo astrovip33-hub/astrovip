@@ -86,7 +86,7 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify luxury hourglass with chromatic eclipse
+      - name: Verify title-aligned futuristic sapphire hourglass
         env:
           CLOUDFLARE_API_TOKEN: ''
         run: |
@@ -112,7 +112,7 @@ jobs:
               assert.equal(await p.locator('#av-gold-eclipse').evaluate(x=>x.nextElementSibling.className),'avobs-portrait');
               await h.waitFor({state:'visible'});
               const title=h.locator('h2.av-orbit-timed-title');
-              const clock=title.locator('#av-hero-hourglass');
+              const clock=title.locator('#av-hero-hourglass.av-hourglass-prism');
               await clock.waitFor({state:'visible'});
               assert.equal(await clock.getAttribute('aria-hidden'),'true');
               const fit=await title.evaluate(t=>{const b=t.getBoundingClientRect(),a=t.querySelector('span').getBoundingClientRect(),g=t.querySelector('svg').getBoundingClientRect();return a.right<=g.left&&g.right<=b.right+1&&a.left>=b.left-1&&g.width>=36});
