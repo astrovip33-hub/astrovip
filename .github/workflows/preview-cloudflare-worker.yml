@@ -154,6 +154,21 @@ jobs:
               assert.equal(await trust.locator('#av-home-reviews a').getAttribute('href'),'https://www.google.com/maps?cid=15612666586801751925');
               assert.equal(await trust.locator('.av-trust-next a').getAttribute('href'),'/booking/');
               assert.equal(await trust.locator('#av-home-example').count(),1);
+              const band=p.locator('#avf-social-ticker');
+              assert.equal(await band.locator('.avf-social-run:not([aria-hidden]) a').count(),10);
+              assert.equal(await band.locator('[aria-hidden=true] a[tabindex="-1"]').count(),10);
+              const track=band.locator('.avf-social-track');
+              const transform=()=>track.evaluate(n=>getComputedStyle(n).transform);
+              await p.mouse.move(1,1);
+              await band.scrollIntoViewIfNeeded();
+              const t0=await transform();await p.waitForTimeout(420);assert.notEqual(await transform(),t0);
+              const pause=p.locator('.avf-social-pause');
+              await pause.click();assert.equal(await transform(),'none');
+              assert.match(await pause.innerText(),/Pornește/);
+              await pause.click();assert.equal(await band.evaluate(n=>getComputedStyle(n).overflowX),'hidden');
+              await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>document.querySelector('.avf-social-pause').hidden);
+              assert.equal(await transform(),'none');
+              assert.equal(await band.evaluate(n=>getComputedStyle(n).overflowX),'auto');
               await p.close();
             }
           } finally {await b.close()}
