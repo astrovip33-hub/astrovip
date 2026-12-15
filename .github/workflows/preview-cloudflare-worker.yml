@@ -181,7 +181,9 @@ jobs:
                 assert.ok(await p.locator('#analiza-cariera .av-offer-price').isVisible());
                 await p.locator('#oferte .av-offers-focus-links a').last().click();
                 await p.waitForURL(u=>u.pathname==='/oferte/'&&!u.hash);
-                await p.locator('#av-services-slider').waitFor({state:'visible',timeout:8000});
+                await p.locator('#av-offers-title').waitFor({state:'visible',timeout:8000});
+                assert.equal(await p.locator('main#top>section').count(),1);
+                assert.equal(await p.locator('#oferte .av-offer:visible').count(),12);
                 assert.equal(await p.locator('#oferte .av-offers-focus-links:visible').count(),0);
               }
               const booking=await p.goto(new URL('/booking/',base).href,{waitUntil:'domcontentloaded'});
