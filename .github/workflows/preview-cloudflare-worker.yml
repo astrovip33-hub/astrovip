@@ -96,12 +96,20 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import { chromium } from 'playwright';
-          const url='https://astrovip-preview-ux-compact.astrovip33.workers.dev/?v='+process.env.GITHUB_SHA;
+          const url='https://astrovip-preview-carduri-desktop.astrovip33.workers.dev/?v='+process.env.GITHUB_SHA;
           const browser=await chromium.launch();
           try {
             for(const width of [360,390,821,928,1024,1280,1440,1920]){
               const page=await browser.newPage({viewport:{width,height:820},reducedMotion:'reduce'});
-              await page.goto(url,{waitUntil:'domcontentloaded'});
+              let proof;
+              for (let attempt=0;attempt<6;attempt++){
+                const response=await page.goto(url+'&check='+attempt,{waitUntil:'domcontentloaded'});
+                proof={status:response?.status(),title:await page.title(),path:page.url(),robots:response?.headers()['x-robots-tag'],cardStyle:await page.locator('#av-crystal-desktop-width').count(),orbitalHero:await page.locator('#av-orbit-hero').count()};
+                if(proof.status===200&&proof.cardStyle===1&&proof.orbitalHero===1)break;
+                await page.waitForTimeout(3000);
+              }
+              console.log('Preview proof '+width+': '+JSON.stringify(proof));
+              assert.equal(proof.status,200);assert.equal(proof.cardStyle,1);assert.match(proof.robots??'',/noindex/i);
               const consent=page.locator('#av-consent-reject');
               if(await consent.isVisible())await consent.click();
               const hero=page.locator('#av-orbit-hero');
@@ -223,7 +231,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          URL="https://astrovip-preview-ux-compact.astrovip33.workers.dev/"
+          URL="https://astrovip-preview-carduri-desktop.astrovip33.workers.dev/"
           # A successful response can still contain the preceding deployment briefly.
           READY=0
           for ATTEMPT in $(seq 1 12); do
@@ -246,7 +254,7 @@ jobs:
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.0
           npx playwright install --with-deps chromium
-          node scripts/verify-approved-home.mjs https://astrovip-preview-ux-compact.astrovip33.workers.dev/
+          node scripts/verify-approved-home.mjs https://astrovip-preview-carduri-desktop.astrovip33.workers.dev/
 
       - name: Upload approved homepage verification
         if: always() && startsWith(github.ref, 'refs/heads/fix/home-render-20261012')
@@ -259,7 +267,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
+          BASE="https://astrovip-preview-carduri-desktop.astrovip33.workers.dev"
 
           EDITOR_STATUS=$(curl -sSL -o /tmp/editor.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor/")
           echo "EDITOR_STATUS=$EDITOR_STATUS"
@@ -294,7 +302,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
+          BASE="https://astrovip-preview-carduri-desktop.astrovip33.workers.dev"
           curl -fsS --retry 6 --retry-delay 2 "$BASE/command-center/?preview=1&v=$GITHUB_SHA" -o /tmp/marketing-os.html
           grep -Fq 'v11-unified-20261020' /tmp/marketing-os.html
           grep -Fq 'id="preview-notice"' /tmp/marketing-os.html
