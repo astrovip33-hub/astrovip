@@ -102,7 +102,7 @@ jobs:
               const p=await b.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
               for(let i=0;i<8;i++){
                 const res=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded'});
-                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='4')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
+                if(await p.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--av-matrix-8k-home').trim()==='5')){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
                 await p.waitForTimeout(1500);
               }
               const consent=p.locator('#av-consent-reject');if(await consent.isVisible())await consent.click();
@@ -118,6 +118,11 @@ jobs:
               assert.equal(wallpaper.speed,'4s');
               assert.equal(wallpaper.alpha,'0.65');
               assert.match(wallpaper.bg,/data:image/);
+              const header=await p.locator('#av-site-header').evaluate(e=>{const c=getComputedStyle(e);return {background:c.backgroundImage,size:c.backgroundSize,speed:c.animationDuration,marker:c.getPropertyValue('--av-matrix-header').trim()}});
+              assert.equal(header.marker,'1');
+              assert.ok(header.background.includes(wallpaper.bg));
+              assert.ok(header.size.includes(wallpaper.size));
+              assert.equal(header.speed,wallpaper.speed);
               assert.equal(await hero.locator('.av-orbit-copy').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 22, 38)');
               assert.equal(await hero.locator('.av-orbit-actions').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 22, 38)');
               assert.equal(await p.locator('#av-ultra-crystal').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
