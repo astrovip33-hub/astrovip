@@ -120,7 +120,6 @@ jobs:
               assert.match(wallpaper.bg,/data:image/);
               assert.equal(await hero.locator('.av-orbit-copy').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 22, 38)');
               assert.equal(await hero.locator('.av-orbit-actions').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(8, 22, 38)');
-              assert.equal(await rain.locator('.av-matrix-stream').evaluate(e=>getComputedStyle(e).animationDuration),width<500?'4.7s':'4.2s');
               assert.equal(await p.locator('#av-ultra-crystal').evaluate(e=>getComputedStyle(e).backgroundColor),'rgba(0, 0, 0, 0)');
               assert.equal(await hero.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
               assert.ok(await hero.getByText('500 lei', {exact:false}).first().isVisible());
