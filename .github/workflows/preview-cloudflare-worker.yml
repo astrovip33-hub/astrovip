@@ -134,6 +134,14 @@ jobs:
               await page.locator('#hamb').click();
               const menu = page.locator('#menu.open');
               await menu.waitFor({ state: 'visible' });
+              for (const [label, href] of [['Algoritm loto', '/algoritm-astrovip/#laborator-loto'], ['Algoritm pariuri sportive', '/algoritm-pariuri-sportive/']]) {
+                const item = menu.getByRole('link', { name: label, exact: true });
+                assert.equal(await item.getAttribute('href'), href);
+                assert.equal(await item.isVisible(), true);
+                const target = await page.request.get(new URL(href, page.url()).href);
+                assert.equal(target.ok(), true, label + ': HTTP ' + target.status());
+                if (href.includes('#')) assert.match(await target.text(), /id=["']laborator-loto["']/);
+              }
               const link = menu.locator(':scope > a:not(.av-menu-booking)').filter({ visible: true }).first();
               const summary = menu.locator(':scope > details > summary').filter({ visible: true }).first();
               for (const card of [link, summary]) {
