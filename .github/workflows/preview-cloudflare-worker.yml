@@ -182,6 +182,9 @@ jobs:
                 await p.locator('#av-offers-title').waitFor({state:'visible',timeout:8000});
                 assert.equal(await p.locator('main#top>section').count(),1);
                 assert.equal(await p.locator('#oferte .av-offer:visible').count(),12);
+                assert.equal(await p.locator('footer .avf-signature,footer .avf-assurance,footer #avf-explore-title,.av-mobile-sticky:visible').count(),0);
+                assert.ok(await p.locator('footer .avf-legal a[href="https://reclamatiisal.anpc.ro/"]').isVisible());
+                assert.ok(await p.locator('footer .avf-legal a[href="https://www.aar.org.ro/codul-etic/"]').isVisible());
                 assert.equal(await p.locator('#oferte .av-offers-focus-links:visible').count(),0);
               }
               const booking=await p.goto(new URL('/booking/',base).href,{waitUntil:'domcontentloaded'});
