@@ -102,7 +102,7 @@ jobs:
               const p=await b.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
               for(let i=0;i<8;i++){
                 const res=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded'});
-                if(await p.locator('#av-orbit-hero .av-matrix-rain').count()){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
+                if(await p.locator('#av-matrix-8k-home').count()){assert.match(res.headers()['x-robots-tag'],/noindex/);break}
                 await p.waitForTimeout(1500);
               }
               const consent=p.locator('#av-consent-reject');if(await consent.isVisible())await consent.click();
@@ -113,6 +113,9 @@ jobs:
               assert.equal(await rain.evaluate(n=>getComputedStyle(n).pointerEvents),'none');
               assert.equal(await rain.getAttribute('aria-hidden'),'true');
               assert.equal(await rain.locator('text').count(),26);
+              assert.equal(await rain.locator('use').count(),1);
+              assert.equal(await rain.locator('.av-matrix-stream').evaluate(e=>getComputedStyle(e).animationDuration),width<500?'7s':'6s');
+              assert.match(await p.locator('#av-ultra-crystal').evaluate(e=>getComputedStyle(e).backgroundImage),/data:image/);
               assert.equal(await hero.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
               assert.ok(await hero.getByText('500 lei', {exact:false}).first().isVisible());
               const bounds=await hero.locator('.av-orbit-cta').boundingBox();
@@ -125,6 +128,8 @@ jobs:
               if(width<500){
                 const toggle=p.locator('#hamb');await toggle.click();
                 assert.equal(await p.locator('#menu.open').count(),1);
+                const decor=await p.locator('.av-pro-backdrop:not([hidden])').evaluate(e=>({anim:getComputedStyle(e,'::before').animationDuration,marker:getComputedStyle(e,'::before').getPropertyValue('--av-matrix-mobile-menu').trim(),hits:document.elementFromPoint(innerWidth/2,innerHeight-2)===e}));
+                assert.deepEqual(decor,{anim:'5.2s',marker:'1',hits:true});
                 await p.keyboard.press('Escape');
               }
               const expected={natal:'199 lei',sinastrie:'299 lei',cariera:'249 lei',afaceri:'299 lei',relocare:'333 lei',timing:'299 lei',numerologie:'149 lei'};
