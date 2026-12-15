@@ -129,6 +129,21 @@ jobs:
               assert.match(await hero.locator('#av-portrait-planet-value').textContent(),/^Lună · .+ \d{2}°\d{2}′/);
               assert.equal(await nodes.evaluateAll(els=>els.every(el=>{const r=el.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.width>=44})),true);
               assert.equal(await hero.locator('#av-orbit-planets').count(),0);
+              const stage=hero.locator('.av-portrait-stage');
+              await stage.scrollIntoViewIfNeeded();
+              const pos=()=>nodes.first().evaluate(el=>el.style.getPropertyValue('--planet-x'));
+              const fixed=await pos();
+              await page.waitForTimeout(140);
+              assert.equal(await pos(),fixed);
+              const play=hero.getByRole('button',{name:'Pornește orbita'});
+              await play.click();
+              await page.waitForFunction(x=>document.querySelector('.av-planet-node').style.getPropertyValue('--planet-x')!==x,fixed);
+              await hero.getByRole('button',{name:'Pune orbita pe pauză'}).click();
+              const frozen=await pos();
+              await page.waitForTimeout(140);
+              assert.equal(await pos(),frozen);
+              const ratio=await stage.evaluate(el=>el.querySelector('.avobs-sky').getBoundingClientRect().width/el.getBoundingClientRect().width);
+              assert.ok(ratio<0.74&&ratio>0.70);
               if(width<820){await page.locator('#hamb').click();await page.locator('#menu.open').waitFor({state:'visible'});}
               console.log('Observator: '+width+'px');
               await page.close();
