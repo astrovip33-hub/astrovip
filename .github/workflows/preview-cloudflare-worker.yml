@@ -100,9 +100,9 @@ jobs:
           try {
             for(const [width,height] of [[320,480],[360,560],[390,640],[412,740]]){
               const p=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true});
-              for(let i=0;i<6;i++){
+              for(let i=0;i<8;i++){
                 try{const r=await p.goto(base+'?v='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded',timeout:15000});
-                if(r?.status()===200&&await p.locator('#av-orbit-hero').count()&&await p.evaluate(()=>document.getElementById('av-observatory-style')?.textContent.includes('--av-jewel-menu'))){assert.match(r.headers()['x-robots-tag'],/noindex/);break;}}catch(e){if(i===5)throw e;}
+                if(r?.status()===200&&await p.locator('#av-orbit-hero').count()&&await p.evaluate(()=>document.getElementById('av-observatory-style')?.textContent.includes('--av-mobile-astral-compass'))){assert.match(r.headers()['x-robots-tag'],/noindex/);break;}}catch(e){if(i===7)throw e;}
                 await p.waitForTimeout(1500);
               }
               const reject=p.locator('#av-consent-reject');if(await reject.isVisible())await reject.click();
@@ -121,7 +121,7 @@ jobs:
               assert.equal(veil.htmlOverflow,'hidden');
               const m=await measure();
               const ornament=await p.evaluate(()=>{const e=document.querySelector('.av-pro-backdrop:not([hidden])');const k=getComputedStyle(e,'::after');return {marker:k.getPropertyValue('--av-mobile-astral-compass').trim(),height:parseFloat(k.height),bottom:parseFloat(k.bottom),bg:k.backgroundImage};});
-              if(height>=550){assert.equal(ornament.marker,'1');assert.match(ornament.bg,/TIMING-UL/);assert.ok(height-ornament.bottom-ornament.height>=m.menuBottom-1,JSON.stringify({height,ornament,m}));}
+              if(height>=550){assert.equal(ornament.marker,'1',JSON.stringify({height,ornament}));assert.match(ornament.bg,/TIMING-UL/);assert.ok(height-ornament.bottom-ornament.height>=m.menuBottom-1,JSON.stringify({height,ornament,m}));}
               else assert.equal(ornament.marker,'');console.log(width+'x'+height+' '+JSON.stringify(m));
               assert.equal(m.marker,'1');
               assert.ok(m.entries.length>=12);
