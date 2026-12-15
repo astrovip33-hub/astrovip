@@ -51,7 +51,7 @@ const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astr
 export default {
   async fetch(request, env, ctx) {
     const requestUrl = new URL(request.url);
-    const isPreviewHost = requestUrl.hostname === 'astrovip-preview-ux-compact.astrovip33.workers.dev';
+    const isPreviewHost = ['astrovip-preview-ux-compact.astrovip33.workers.dev','astrovip-preview-hero-matrix.astrovip33.workers.dev'].includes(requestUrl.hostname);
     const protectPreview = (response) => {
       if (!isPreviewHost) return response;
       const headers = new Headers(response.headers);
