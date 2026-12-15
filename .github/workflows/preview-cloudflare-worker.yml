@@ -135,7 +135,7 @@ jobs:
               await nodes.first().waitFor({state:'visible'});
               assert.equal(await nodes.count(),10);
               assert.match(await nodes.first().getAttribute('aria-label'),/\d{2}°\d{2}′/);
-              const moon=nodes.filter({hasText:'☽'});
+              const moon=ring.getByRole('button',{name:/^Lună ·/});
               await moon.click();
               assert.equal(await moon.getAttribute('aria-current'),'true');
               const paint=b=>b.evaluate(el=>[getComputedStyle(el).color,getComputedStyle(el).textShadow,getComputedStyle(el.querySelector('span')).textShadow]);
@@ -154,6 +154,9 @@ jobs:
               assert.equal(await nodes.first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)),width<821?19:23);
               assert.ok((await nodes.first().boundingBox()).width>=44);
               const glyph=nodes.first().locator('span');
+              assert.equal(await ring.locator('img').count(),10);
+              await page.waitForFunction(()=>[...document.querySelectorAll('#av-portrait-planets img')].every(im=>im.complete&&im.naturalWidth===35));
+              assert.match(await ring.getByRole('button',{name:/^Saturn ·/}).locator('img').getAttribute('src'),/astrovip-world-saturn\.svg/);
               assert.equal(await glyph.evaluate(el=>getComputedStyle(el).backgroundImage),'none');
               assert.equal(await glyph.evaluate(el=>getComputedStyle(el).borderTopWidth),'0px');
               const fixed=await pos();
@@ -164,8 +167,8 @@ jobs:
               await page.waitForFunction(x=>document.querySelector('.av-planet-node').style.getPropertyValue('--planet-x')!==x,fixed);
               if(width===390){
                 await page.waitForFunction(()=>document.querySelector('.av-planet-node[aria-current="true"]')?.getAttribute('aria-label')?.startsWith('Pluto'),{},{timeout:12000});
-                const top=await ring.locator('.av-planet-node[aria-current="true"]').evaluate(b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b.querySelector('span'));return{top:r.top<b.closest('#av-portrait-planets').getBoundingClientRect().top+45,fill:s.webkitTextFillColor,shadow:s.textShadow,uncovered:b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}});
-                assert.deepEqual(top,{top:true,fill:'rgb(245, 220, 173)',shadow:'none',uncovered:true});
+                const top=await ring.locator('.av-planet-node[aria-current="true"]').evaluate(b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b.querySelector('span'));return{top:r.top<b.closest('#av-portrait-planets').getBoundingClientRect().top+45,fill:s.webkitTextFillColor,shadow:s.textShadow,image:b.querySelector('img')?.naturalWidth,uncovered:b.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2))}});
+                assert.deepEqual(top,{top:true,fill:'rgb(245, 220, 173)',shadow:'none',image:35,uncovered:true});
               }
               await hero.getByRole('button',{name:'Pune orbita pe pauză'}).click();
               const frozen=await pos();
