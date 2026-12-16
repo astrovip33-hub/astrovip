@@ -1359,6 +1359,46 @@ linear-gradient(180deg,#050806 0,#07110b 48%,#050505 100%);border-top:1px solid 
 #av-home-translations :is(.av-langcard,.av-langs-pause):focus-visible{outline:2px solid #ffe6b4;outline-offset:2px}
 @media(hover:hover){#av-home-translations .av-langcard:hover{border-color:var(--tint);background:#192d48}}
 @media(max-width:600px){#av-home-translations .av-langcard{width:111px;padding:7px 6px;grid-template-columns:19px minmax(0,1fr) 11px;gap:4px}#av-home-translations .av-langcard img{width:19px;height:13px}}
+
+/* White highlights across the homepage; retain the sapphire surfaces. */
+html.av-ultra-home-production body{
+ --av-white-polish:linear-gradient(112deg,#ffffff 0%,#ffffff 49%,#f0f5ff 80%,#ffffff 100%);
+}
+html.av-ultra-home-production body #top #astrovip-hero #av-orbit-hero[data-concept="observator-safir"] .av-orbit-timing{
+ background:var(--av-white-polish)!important;border-color:#e1e9f4!important;color:#122a49!important;box-shadow:none!important;
+}
+html.av-ultra-home-production body #top #astrovip-hero #av-orbit-hero[data-concept="observator-safir"] .av-orbit-timing :is(.av-orbit-tag,strong,time,.av-orbit-time>span){
+ color:#122a49!important;text-shadow:none!important;
+}
+html.av-ultra-home-production body #top #astrovip-hero #av-orbit-hero[data-concept="observator-safir"] .av-orbit-timing .av-orbit-glyph{
+ color:#70502b!important;background:#f2e7d4!important;border-color:#d9bd8c!important;text-shadow:none!important;
+}
+html.av-ultra-home-production body #top #av-home-reviews a,
+html.av-ultra-home-production body #top #av-explore-home .av-explore-grid article>a{
+ background:var(--av-white-polish)!important;color:#132b4b!important;border:1px solid #d5e0ef!important;border-radius:8px;
+ padding:6px 12px!important;font-weight:650;text-decoration:none!important;text-shadow:none!important;
+}
+html.av-ultra-home-production body #top #av-explore-home .av-explore-grid article{
+ box-shadow:inset 0 1px 0 #edf6ff48!important;border-color:#899fb8!important;
+}
+html.av-ultra-home-production body #top #intrebari-frecvente .av-home-faq-list details[open]{
+ background:var(--av-white-polish)!important;color:#192f4c!important;border-color:#e2e9f3!important;
+}
+html.av-ultra-home-production body #top #intrebari-frecvente .av-home-faq-list details[open] :is(summary,p,li){color:#192f4c!important;text-shadow:none!important}
+html.av-ultra-home-production body #top #intrebari-frecvente .av-home-faq-list details[open] a{color:#20497e!important}
+html.av-ultra-home-production body #av-home-translations .av-langcard{
+ background:var(--av-white-polish)!important;color:#142d4d!important;border-color:#d8e2f0!important;border-inline-start-color:var(--tint)!important;
+}
+html.av-ultra-home-production body #av-home-translations .av-langcard:hover{background:#e8f1fe!important}
+html.av-ultra-home-production body #av-home-translations .av-langcard svg{color:#34547d!important}
+html.av-ultra-home-production body #contact.av-contact-hub .av-contact-hub__inner{
+ background:var(--av-white-polish)!important;color:#132b4b!important;border-color:#dbe5f1!important;box-shadow:0 12px 24px #02081750!important;
+}
+html.av-ultra-home-production body #contact.av-contact-hub .av-contact-hub__inner :is(h2,.av-contact-hub__lead,.av-contact-hub__meta){color:#203956!important;text-shadow:none!important}
+html.av-ultra-home-production body #contact.av-contact-hub .av-contact-hub__kicker{color:#76552c!important}
+html.av-ultra-home-production body #contact.av-contact-hub .av-contact-hub__actions a{color:#193556!important;background:#f0f5fe!important;border-color:#cddced!important;box-shadow:none}
+html.av-ultra-home-production body #contact.av-contact-hub .av-contact-hub__actions a.av-contact-primary{color:#fff3dc!important;background:#183454!important;border-color:#1d3960!important}
+html.av-ultra-home-production body footer#astrovip-footer.avf-footer{border-top-color:#e3edf180!important}
 </style>
 
 
