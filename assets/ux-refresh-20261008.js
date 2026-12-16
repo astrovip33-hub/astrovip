@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const menu = document.getElementById('menu');
+  const menu = document.getElementById('menu') || document.querySelector('.av-shared-menu-grid[data-av-menu-cards="shared"]');
   const toggle = document.getElementById('hamb');
   const close = menu?.querySelector('.av-pro-menu-close');
   const backdrop = document.querySelector('.av-pro-backdrop');

@@ -104,11 +104,13 @@ jobs:
               const path=(route)=>origin+route;
               const open=async(route)=>{const u=new URL(path(route));u.searchParams.set('v',process.env.GITHUB_SHA);const r=await p.goto(u.href,{waitUntil:'domcontentloaded'});assert.ok(r?.ok(),route);assert.match(r.headers()['x-robots-tag'],/noindex/);const reject=p.locator('#av-consent-reject');if(await reject.isVisible())await reject.click();};
               await open('/');
+              await p.locator('header#av-site-header nav#menu[data-av-accordion-ready="1"]').waitFor({state:'attached'});
               const expected=await signature(p,'header#av-site-header nav#menu');
               assert.ok(expected.length>20);
               const verify=async(route)=>{
                 assert.equal(await p.locator('.av-shared-menu').count(),1,route+' at '+width);
                 assert.equal(await p.locator('header nav#menu,header nav.guide-menu,header nav.main-nav,header.kb-head nav:not(.av-shared-menu-grid)').count(),0,route);
+                await p.locator('.av-shared-menu-grid[data-av-accordion-ready="1"]').waitFor({state:'attached'});
                 assert.deepEqual(await signature(p,'.av-shared-menu-grid'),expected,route);
                 const toggle=p.getByRole('button',{name:'Deschide meniul AstroVip'});
                 await toggle.click();
@@ -119,7 +121,8 @@ jobs:
                 await dlg.locator('summary').first().click();
                 assert.ok(await dlg.getByRole('link',{name:'Toate secțiunile de astrologie'}).isVisible());
                 await dlg.getByRole('button',{name:'Închide meniul'}).click();
-                assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+                await dlg.waitFor({state:'hidden'});
+                await p.waitForFunction(()=>document.querySelector('.av-shared-menu>button')?.getAttribute('aria-expanded')==='false');
                 assert.ok(!(await dlg.isVisible()),route);
                 if(route==='/forum/')assert.equal(await p.locator('#authBtn').count(),1);
                 if(route.startsWith('/oferte/'))assert.ok(await p.locator('#oferte').isVisible());
