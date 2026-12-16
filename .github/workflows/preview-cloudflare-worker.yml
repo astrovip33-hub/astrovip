@@ -1,17 +1,16 @@
-name: Preview AstroVip on Cloudflare
+name: Preview AstroVip Hero Safir editorial
 
 on:
   push:
-    branches-ignore:
-      - main
-  workflow_dispatch:
+    branches:
+      - preview/hero-safir-editorial-20261216
 
 permissions:
   contents: read
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
@@ -86,93 +85,52 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify preview
-        shell: bash
-        run: |
-          set -euo pipefail
-          URL="https://astrovip-preview-ux-compact.astrovip33.workers.dev/"
-          # A successful response can still contain the preceding deployment briefly.
-          READY=0
-          for ATTEMPT in $(seq 1 12); do
-            STATUS=$(curl -sS -o /tmp/preview.html -w '%{http_code}' "$URL")
-            if [ "$STATUS" = "200" ] &&
-               grep -Fq 'id="av-pro-title"' /tmp/preview.html &&
-               grep -Fq 'ux-refresh-20261008.css?v=20261008-header1' /tmp/preview.html &&
-               grep -Fq 'site-editor-runtime.js' /tmp/preview.html; then
-              READY=1
-              break
-            fi
-            echo "Waiting for current preview: attempt=$ATTEMPT status=$STATUS"
-            sleep 3
-          done
-          test "$READY" = "1"
-          echo "Preview live: $URL"
-
-      - name: Verify approved homepage before production
-        if: startsWith(github.ref, 'refs/heads/fix/home-render-20261012')
+      - name: Verify desktop compact, mobile unchanged
+        env:
+          CLOUDFLARE_API_TOKEN: ''
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.0
-          npx playwright install --with-deps chromium
-          node scripts/verify-approved-home.mjs https://astrovip-preview-ux-compact.astrovip33.workers.dev/
-
-      - name: Upload approved homepage verification
-        if: always() && startsWith(github.ref, 'refs/heads/fix/home-render-20261012')
-        uses: actions/upload-artifact@v4
-        with:
-          name: approved-home-verification
-          path: /tmp/approved-home-checks/
-
-      - name: Verify premium site builder
-        shell: bash
-        run: |
-          set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
-
-          EDITOR_STATUS=$(curl -sSL -o /tmp/editor.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor/")
-          echo "EDITOR_STATUS=$EDITOR_STATUS"
-          test "$EDITOR_STATUS" = "200"
-          grep -Fq 'AstroVip Site Builder' /tmp/editor.html
-
-          BUILDER_STATUS=$(curl -sS -o /tmp/site-builder.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/site-builder/")
-          echo "BUILDER_STATUS=$BUILDER_STATUS"
-          test "$BUILDER_STATUS" = "200"
-          grep -Fq 'ASTROVIP SITE BUILDER' /tmp/site-builder.html
-          grep -Fq 'SECTION LIBRARY' /tmp/site-builder.html
-          grep -Fq 'PREFLIGHT' /tmp/site-builder.html
-          grep -Fq '/command-center/editor-original/' /tmp/site-builder.html
-
-          ENGINE_STATUS=$(curl -sS -o /tmp/editor-original.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor-original/")
-          echo "ENGINE_STATUS=$ENGINE_STATUS"
-          test "$ENGINE_STATUS" = "200"
-          grep -Fq 'Editor Vizual AstroVip' /tmp/editor-original.html
-
-          API_STATUS=$(curl -sS -o /tmp/command-api.json -w '%{http_code}' "$BASE/api/command/ping")
-          echo "API_STATUS=$API_STATUS"
-          if [ "$API_STATUS" = "401" ]; then
-            echo "Premium builder routes OK; preview command API has auth configured."
-          elif [ "$API_STATUS" = "503" ] && grep -q 'command_center_token_not_configured' /tmp/command-api.json; then
-            echo "Premium builder routes OK; preview command secret is intentionally not configured."
-          else
-            cat /tmp/command-api.json
-            exit 1
-          fi
-
-      - name: Verify Command Center V11 preview assets
-        shell: bash
-        run: |
-          set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
-          curl -fsS --retry 6 --retry-delay 2 "$BASE/command-center/?preview=1&v=$GITHUB_SHA" -o /tmp/marketing-os.html
-          grep -Fq 'v11-unified-20261020' /tmp/marketing-os.html
-          grep -Fq 'id="preview-notice"' /tmp/marketing-os.html
-          if grep -Fq 'id="av-mobile-pay-direct"' /tmp/marketing-os.html; then
-            echo "Homepage payment markup leaked into the admin preview"
-            exit 1
-          fi
-          curl -fsS "$BASE/command-center/v11/app.js?v=$GITHUB_SHA" -o /tmp/marketing-os.js
-          grep -Fq 'const previewOnly=isVisualPreview(location)' /tmp/marketing-os.js
-          curl -fsS "$BASE/command-center/v11/intelligence.js?v=$GITHUB_SHA" -o /tmp/marketing-intelligence.js
-          grep -Fq 'export function isVisualPreview' /tmp/marketing-intelligence.js
-          curl -fsS "$BASE/command-center/v11/os.css?v=$GITHUB_SHA" -o /tmp/marketing-os.css
-          test -s /tmp/marketing-os.css
-          echo "Marketing OS visual preview verified: $BASE/command-center/?preview=1"
+          npx playwright install chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const browser=await chromium.launch();
+          const hosts=['https://astrovip.ro','https://astrovip-preview-hero-safir.astrovip33.workers.dev'];
+          const sizes=[[360,680],[390,740],[821,768],[1024,768],[1198,740],[1440,900],[1920,1080]];
+          const measure=page=>page.evaluate(()=>{
+            const rect=e=>{const r=e.getBoundingClientRect();return {width:Math.round(r.width),height:Math.round(r.height),left:Math.round(r.left),right:Math.round(r.right),top:Math.round(r.top),bottom:Math.round(r.bottom)}};
+            const get=s=>document.querySelector(s),hero=get('#av-orbit-hero'),view=get('.av-orbit-view'),title=get('.av-orbit-timed-title'),cta=get('.av-orbit-cta');
+            const sels=['.av-orbit-signature','.av-orbit-timed-title','.av-orbit-timing','.av-orbit-cta','.av-orbit-offer','.av-orbit-rates','.av-portrait-stage','.av-portrait-planet-readout','#av-orbit-links'];
+            return {hero:rect(hero),rects:sels.map(s=>rect(get(s))),view:rect(view),title:[rect(title.firstElementChild),rect(title.lastElementChild)],offer:get('.av-orbit-offer').textContent, links:[...hero.querySelectorAll('a')].map(e=>[e.textContent.trim(),e.getAttribute('href')]),portrait:get('.avobs-portrait img').getAttribute('src'),cta:cta.getAttribute('href'), overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth, font:getComputedStyle(title).fontSize, navType:getComputedStyle(get('#av-orbit-links')).display};
+          });
+          try{
+            await Promise.all(sizes.map(async([width,height])=>{
+              const values=[];
+              for(const [idx,host] of hosts.entries()){
+                const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce',isMobile:width<500,hasTouch:width<500});
+                const errors=[];page.on('pageerror',e=>errors.push(e.message));
+                const response=await page.goto(host+'/?qa='+process.env.GITHUB_SHA,{waitUntil:'domcontentloaded',timeout:20000});
+                assert.ok(response?.ok(),host);if(idx)assert.match(response.headers()['x-robots-tag'],/noindex/);
+                await page.locator('#av-orbit-hero .av-orbit-cta').waitFor();
+                await page.waitForLoadState('load',{timeout:5000}).catch(()=>{});
+                const reject=page.locator('#av-consent-reject');if(await reject.isVisible())await reject.click({timeout:3000});
+                const value=await measure(page);values.push(value);
+                if(idx){
+                  assert.ok(value.overflow<=Math.max(1,values[0].overflow));
+                  assert.equal(errors.length,0,errors.join('; '));
+                  for(const [i,r] of value.rects.entries())assert.ok(r.width>0&&r.height>0&&r.left>=0&&r.right<=width,JSON.stringify({width,i,r}));
+                  assert.ok(value.title[0].right<=value.title[1].left+1 || width<=820);
+                  assert.equal(await page.locator('#av-orbit-hero').count(),1);
+                  assert.equal(value.cta,'/booking/');
+                  await page.locator('[data-portrait-pause]').click();
+                }
+                await page.close();
+              }
+              const [before,after]=values;
+              console.log('HERO_CHECK '+JSON.stringify({width,before:before.hero.height,after:after.hero.height,font:after.font,nav:after.navType,rects:after.rects}));
+              for(const key of ['offer','links','portrait'])assert.deepEqual(before[key],after[key]);
+              if(width<=820){assert.equal(before.hero.height,after.hero.height);assert.deepEqual(before.rects,after.rects);}
+              else {assert.ok(after.hero.height<before.hero.height,JSON.stringify({width,before,after}));assert.equal(after.navType,'flex');assert.ok(Math.abs(after.rects[2].top-after.rects[7].top)<=1,JSON.stringify({width,clock:after.rects[2],live:after.rects[7]}));assert.ok(after.rects[5].right<=after.view.left+1);}
+            }));
+          }finally{await browser.close();}
+          JS
