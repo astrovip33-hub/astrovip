@@ -1,9 +1,9 @@
-name: Preview AstroVip matching translation portraits
+name: Preview AstroVip matching translation headers
 
 on:
   push:
     branches:
-      - preview/limbi-portret-hero-20261216-v3
+      - preview/limbi-antet-identic-20261216
 
 permissions:
   contents: read
@@ -97,7 +97,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium, request} from 'playwright';
-          const origin='https://astrovip-preview-limbi-hero.astrovip33.workers.dev';
+          const origin='https://astrovip-preview-limbi-antet.astrovip33.workers.dev';
           const browser=await chromium.launch();
           const api=await request.newContext();
           const entries=[['/en/','English'],['/es/','Español'],['/zh/','中文'],['/it/','Italiano']];
@@ -105,7 +105,7 @@ jobs:
             await Promise.all(entries.map(async([path])=>{
               const r=await api.get('https://astrovip.ro'+path);assert.ok(r.ok(),path+' '+r.status());assert.match(await r.text(),new RegExp('<html[^>]+lang=["\\\']'+path.slice(1,-1),'i'));
             }));
-            const cssReport=await api.get(origin+'/assets/hero-html-i18n.css?v=20261216-unified-portrait');
+            const cssReport=await api.get(origin+'/assets/hero-html-i18n.css?v=20261216-unified-header');
             assert.ok(cssReport.ok(),'Preview portrait stylesheet '+cssReport.status());
             assert.match(await cssReport.text(),/av-intl-portrait-crop/);
             await Promise.all([360,390,1440].map(async width=>{
@@ -131,6 +131,18 @@ jobs:
                 await image.evaluate(e=>e.decode());
                 const info=await image.evaluate(e=>{const stage=e.closest('.av-intl-portrait-stage'),s=stage.getBoundingClientRect();return {loaded:e.naturalWidth>0,mask:getComputedStyle(e.parentElement).maskImage.startsWith('radial-gradient'),fits:s.left>=0&&s.right<=innerWidth,heading:document.querySelector('.intl-hero-i18n h1')?.textContent.trim(),overflow:document.documentElement.scrollWidth-innerWidth}});
                 assert.ok(info.loaded&&info.mask&&info.fits&&info.heading&&info.overflow<=1,JSON.stringify({width,path,info}));
+                const header=p.locator('header#av-site-header.av-intl-matching-header');
+                assert.equal(await header.count(),1);
+                const style=await header.evaluate(e=>{const r=e.getBoundingClientRect(),cs=getComputedStyle(e),d=e.querySelector('.av-header-descriptor');return {height:Math.round(r.height),image:cs.backgroundImage,word:e.querySelector('.av-header-wordmark').textContent,desktopLabel:getComputedStyle(d).display!=='none'};});
+                assert.equal(style.word,'AstroVip');assert.equal(style.desktopLabel,width>820);
+                assert.equal(style.height,width===360?77:width===390?83:75);
+                assert.ok(style.image.includes(width>820?'rgb(6, 69, 174)':'rgb(6, 18, 38)'),JSON.stringify(style));
+                const reject=p.locator('#av-consent-reject');if(await reject.isVisible())await reject.click({timeout:3000});
+                const button=header.locator('#hamb');await button.click({timeout:6000});
+                const menu=header.locator('#menu.open');assert.ok(await menu.isVisible());
+                assert.equal(await button.getAttribute('aria-expanded'),'true');
+                assert.equal(await menu.locator('a[href="'+path+'"]').first().isVisible(),true);
+                await p.keyboard.press('Escape');assert.equal(await button.getAttribute('aria-expanded'),'false');
                 await p.goBack({waitUntil:'domcontentloaded'});
               }
               console.log('LANG_CARDS_AND_PORTRAITS_OK '+width);
