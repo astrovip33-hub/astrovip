@@ -3,7 +3,7 @@ name: Preview AstroVip matching translation portraits
 on:
   push:
     branches:
-      - preview/limbi-portret-hero-20261216
+      - preview/limbi-portret-hero-20261216-v2
 
 permissions:
   contents: read
@@ -105,6 +105,9 @@ jobs:
             await Promise.all(entries.map(async([path])=>{
               const r=await api.get('https://astrovip.ro'+path);assert.ok(r.ok(),path+' '+r.status());assert.match(await r.text(),new RegExp('<html[^>]+lang=["\\\']'+path.slice(1,-1),'i'));
             }));
+            const cssReport=await api.get(origin+'/assets/hero-html-i18n.css?v=20261216-unified-portrait');
+            assert.ok(cssReport.ok(),'Preview portrait stylesheet '+cssReport.status());
+            assert.match(await cssReport.text(),/av-intl-portrait-crop/);
             await Promise.all([360,390,1440].map(async width=>{
               const p=await browser.newPage({viewport:{width,height:740},reducedMotion:'reduce'});
               let r;for(let i=0;i<5;i++){r=await p.goto(origin+'/?verify='+process.env.GITHUB_SHA+'&retry='+i,{waitUntil:'domcontentloaded'});if(r?.ok())break;await new Promise(resolve=>setTimeout(resolve,3000));}
@@ -120,6 +123,7 @@ jobs:
                 await p.locator('#av-home-translations .av-langcard').getByText(label,{exact:true}).click();
                 assert.equal(new URL(p.url()).pathname,path);
                 const image=p.locator('.av-intl-portrait-crop img');
+                await p.waitForLoadState('load',{timeout:15000});
                 await image.waitFor({state:'visible'});
                 assert.equal(await image.getAttribute('src'),original);
                 await image.evaluate(e=>e.decode());
