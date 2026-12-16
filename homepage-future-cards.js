@@ -123,12 +123,8 @@ ${scope} #astrovip-footer #av-home-payment-cta .av-home-paybar-inner {
 /* Let the individual panels float; remove the previous nested gold frames. */
 ${scope} #astrovip-footer.avf-footer {
   border: 0 !important; border-radius: 0 !important; padding: 28px 0 18px !important;
-  background:
-    radial-gradient(ellipse at 10% 12%,#2463a42e,transparent 52%),
-    radial-gradient(ellipse at 90% 60%,#6c4ac826,transparent 50%),
-    linear-gradient(#84bfff05 1px,transparent 1px) 0 0/36px 36px,
-    linear-gradient(90deg,#84bfff05 1px,transparent 1px) 0 0/36px 36px,#040d20 !important;
-  box-shadow: inset 0 1px 0 #a9d8ff3b,0 -15px 40px #3764c515 !important;
+  background: #081626 !important;
+  box-shadow: none !important;
 }
 ${scope} #astrovip-footer.avf-footer .avf-shell {
   box-sizing: border-box !important; width: min(1120px,calc(100% - 32px)) !important; max-width: 1120px !important;
