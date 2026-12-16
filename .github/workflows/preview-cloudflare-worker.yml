@@ -108,10 +108,10 @@ jobs:
               await footer.scrollIntoViewIfNeeded();
               const fade=await footer.evaluate(e=>{
                 const css=getComputedStyle(e);
-                return {background:css.backgroundImage, rain:e.querySelectorAll('[class*="matrix"][class*="rain"]').length, pageRain:getComputedStyle(document.querySelector('#av-matrix-page-rain')).animationName};
+                return {background:css.backgroundImage, color:css.backgroundColor, rain:e.querySelectorAll('[class*="matrix"][class*="rain"]').length, pageRain:getComputedStyle(document.querySelector('#av-matrix-page-rain')).animationName};
               });
               assert.match(fade.background,/radial-gradient/);
-              assert.match(fade.background,/rgb\(2, 6, 17\)/);
+              assert.equal(fade.color,'rgb(8, 22, 38)');
               assert.equal(fade.rain,0);
               assert.equal(fade.pageRain,'av-matrix-menu-flow');
               const rail=footer.locator('.avf-social');
