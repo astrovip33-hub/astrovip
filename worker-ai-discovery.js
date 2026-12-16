@@ -137,11 +137,7 @@ export default {
         if (canonical.ok) {
           const source = await canonical.text();
           const markup = source.match(/<nav aria-label="Navigare principală" class="menu" id="menu">([\s\S]*?)<\/nav>/);
-          const css = source.match(/<style id="av-mobile-menu-layer-fix-20261210">[\s\S]*?<\/style>/);
-          if (markup && css) globalMenu = {
-            markup: markup[1].replace(/<a href="(?:\/|#contact|\/#contact)">[^<]*<\/a>/g, ''),
-            style: css[0]
-          };
+          if (markup) globalMenu = { markup: markup[1].replace(/<a href="(?:\/|#contact|\/#contact)">[^<]*<\/a>/g, '') };
         }
       } catch (error) {
         console.warn('AstroVip canonical navigation unavailable', String(error));
