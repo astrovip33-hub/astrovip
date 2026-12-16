@@ -1,7 +1,7 @@
-name: AstroVip Observator Safir preview
+name: AstroVip Atlas homepage preview
 on:
   push:
-    branches: ['preview/observator-safir-20261216']
+    branches: ['preview/atlas-home-20261216']
 permissions:
   contents: read
 jobs:
@@ -10,7 +10,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
-      PREVIEW_URL: https://astrovip-preview-observator-safir.astrovip33.workers.dev
+      PREVIEW_URL: https://astrovip-preview-atlas-home.astrovip33.workers.dev
     steps:
       - uses: actions/checkout@v4
       - run: |
@@ -24,26 +24,15 @@ jobs:
           python3 scripts/enrich_structured_data.py
           python3 -m pip install --quiet Pillow pillow-avif-plugin
           python3 scripts/build_mobile_hero_clean.py
-          npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
+          npx --yes wrangler@latest deploy --config wrangler.preview-atlas.jsonc
       - run: |
           for i in $(seq 1 36); do
-            if curl -fsS -D /tmp/safir-headers "$PREVIEW_URL/?v=$GITHUB_SHA&try=$i" -o /tmp/safir-preview.html && grep -Fq 'AstroVip gallery design comparison responsive' /tmp/safir-preview.html && grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers; then break; fi
+            if curl -fsS -D /tmp/safir-headers "$PREVIEW_URL/?v=$GITHUB_SHA&try=$i" -o /tmp/safir-preview.html && grep -Fq 'AstroVip Atlas homepage' /tmp/safir-preview.html && grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers; then break; fi
             sleep 5
           done
-          grep -Fq 'AstroVip gallery design comparison responsive' /tmp/safir-preview.html
+          grep -Fq 'AstroVip Atlas homepage' /tmp/safir-preview.html
           grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers
-          node scripts/verify-observator-safir-preview.mjs "$PREVIEW_URL"
-          node scripts/verify-gallery-design-options.mjs "$PREVIEW_URL"
-          python3 - <<'PY'
-          from PIL import Image
-          from statistics import median
-          for width in (360, 390, 1024, 1440):
-              img = Image.open(f'/tmp/safir-cards-{width}.png').convert('RGB')
-              samples = [min(img.getpixel((x, y))) for x in range(img.width//5, 2*img.width//5) for y in range(4, 10)]
-              level = median(samples)
-              print(f'{width}px: pearl top band brightness {level}/255')
-              assert level >= 229, f'{width}px: dark top band still covers the gallery'
-          PY
+          node scripts/verify-atlas-home-preview.mjs "$PREVIEW_URL"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
