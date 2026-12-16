@@ -119,6 +119,27 @@ export default {
 
     const url = requestUrl;
     const isHome = url.pathname === '/' || url.pathname === '';
+    // Single source of navigation: the static Romanian homepage.
+    // Replace only the existing nav contents, not the header, page or controller.
+    const isRomanianInternal = !isHome && !/^\/(?:en|es|it|ar|ru|zh)(?:\/|$)/i.test(url.pathname);
+    let globalMenu = null;
+    if (isRomanianInternal && env.ASSETS) {
+      try {
+        const canonical = await env.ASSETS.fetch(new Request(new URL('/index.html', url.origin)));
+        if (canonical.ok) {
+          const source = await canonical.text();
+          const markup = source.match(/<nav aria-label="Navigare principală" class="menu" id="menu">([\s\S]*?)<\/nav>/);
+          const css = source.match(/<style id="av-mobile-menu-layer-fix-20261210">[\s\S]*?<\/style>/);
+          if (markup && css) globalMenu = {
+            markup: markup[1].replace(/<a href="(?:\/|#contact|\/#contact)">[^<]*<\/a>/g, ''),
+            style: css[0]
+          };
+        }
+      } catch (error) {
+        console.warn('AstroVip canonical navigation unavailable', String(error));
+      }
+    }
+
     let homeAuthorityMobileMounted = false;
     let homeAuthorityDesktopMounted = false;
     const removeMenuItem = {
@@ -160,6 +181,28 @@ export default {
           element.append(CANONICAL_NAP, { html: true });
         }
       });
+
+    if (globalMenu) {
+      rewriter
+        .on('header#av-site-header nav#menu.menu', {
+          element(element) {
+            element.setInnerContent(globalMenu.markup, { html: true });
+            element.setAttribute('data-av-menu-cards', 'prism-20261215-v1');
+          }
+        })
+        .on('header#av-site-header #av-mobile-approved-header', removeMenuItem)
+        .on('head', {
+          element(element) {
+            element.append('<link rel="stylesheet" href="/assets/mobile-menu-pearl-sapphire-20261119.css?v=20261211-royal3d">', {html:true});
+          }
+        })
+        .on('style#av-mobile-menu-layer-fix-20261210', removeMenuItem)
+        .on('body', {
+          element(element) {
+            element.append(globalMenu.style, {html:true});
+          }
+        });
+    }
 
     if (isHome) {
       // The compact mobile group can supply its own higher-priority layered
