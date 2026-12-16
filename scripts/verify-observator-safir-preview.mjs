@@ -18,7 +18,7 @@ for (const width of [360,390,1024,1440]) {
  });
  console.log(width+': '+JSON.stringify(metrics));
  assert.equal(metrics.page[0],metrics.page[1],'page must not scroll horizontally');
- assert.ok(metrics.style.includes('45, 77, 126'),'sapphire gradient not applied');
+ assert.ok(metrics.style.includes('27, 56, 95'),'sapphire gradient not applied');
  assert.ok(metrics.legacy.every(x=>x==='rgba(0, 0, 0, 0)'),'old title and CTA backgrounds must be transparent');
  assert.ok(metrics.hero[3]<(width<500?760:650),'polished hero should be more compact');
  assert.equal(metrics.cardTitle,'Alege analiza ta');
