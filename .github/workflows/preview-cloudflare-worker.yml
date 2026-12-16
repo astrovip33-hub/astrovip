@@ -1,9 +1,9 @@
-name: Preview AstroVip matching translation headers
+name: Preview AstroVip localized Imperial Sapphire menu
 
 on:
   push:
     branches:
-      - preview/limbi-antet-identic-20261216-v2
+      - preview/limbi-meniu-safir-20261216
 
 permissions:
   contents: read
@@ -97,7 +97,7 @@ jobs:
           node --input-type=module <<'JS'
           import assert from 'node:assert/strict';
           import {chromium, request} from 'playwright';
-          const origin='https://astrovip-preview-limbi-antet.astrovip33.workers.dev';
+          const origin='https://astrovip-preview-limbi-meniu.astrovip33.workers.dev';
           const browser=await chromium.launch();
           const api=await request.newContext();
           const entries=[['/en/','English'],['/es/','Español'],['/zh/','中文'],['/it/','Italiano']];
@@ -105,7 +105,7 @@ jobs:
             await Promise.all(entries.map(async([path])=>{
               const r=await api.get('https://astrovip.ro'+path);assert.ok(r.ok(),path+' '+r.status());assert.match(await r.text(),new RegExp('<html[^>]+lang=["\\\']'+path.slice(1,-1),'i'));
             }));
-            const cssReport=await api.get(origin+'/assets/hero-html-i18n.css?v=20261216-unified-header');
+            const cssReport=await api.get(origin+'/assets/hero-html-i18n.css?v=20261216-sapphire-local-menu');
             assert.ok(cssReport.ok(),'Preview portrait stylesheet '+cssReport.status());
             assert.match(await cssReport.text(),/av-intl-portrait-crop/);
             await Promise.all([360,390,1440].map(async width=>{
@@ -141,6 +141,10 @@ jobs:
                 const button=header.locator('#av-intl-hamb');await button.click({timeout:6000});
                 const menu=header.locator('#av-intl-menu.open');assert.ok(await menu.isVisible());
                 assert.equal(await button.getAttribute('aria-expanded'),'true');
+                assert.equal(await menu.locator('.av-imperial-edition').textContent(),'IMPERIAL SAPPHIRE');
+                const art=await menu.locator('a.av-intl-sapphire-card img').evaluateAll(nodes=>nodes.map(e=>[e.getAttribute('src'),e.complete&&e.naturalWidth>0]));
+                assert.ok(art.length>=4&&art.every(([src,ok])=>src.startsWith('/assets/prism-menu-')&&ok),JSON.stringify({width,path,art}));
+                assert.equal(await menu.evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);
                 assert.equal(await menu.locator('a[href="'+path+'"]').first().isVisible(),true);
                 await p.keyboard.press('Escape');assert.equal(await button.getAttribute('aria-expanded'),'false');
                 await p.goBack({waitUntil:'domcontentloaded'});
