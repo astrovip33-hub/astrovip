@@ -3,7 +3,7 @@ name: Preview AstroVip matching translation headers
 on:
   push:
     branches:
-      - preview/limbi-antet-identic-20261216
+      - preview/limbi-antet-identic-20261216-v2
 
 permissions:
   contents: read
@@ -138,8 +138,8 @@ jobs:
                 assert.equal(style.height,width===360?77:width===390?83:75);
                 assert.ok(style.image.includes(width>820?'rgb(6, 69, 174)':'rgb(6, 18, 38)'),JSON.stringify(style));
                 const reject=p.locator('#av-consent-reject');if(await reject.isVisible())await reject.click({timeout:3000});
-                const button=header.locator('#hamb');await button.click({timeout:6000});
-                const menu=header.locator('#menu.open');assert.ok(await menu.isVisible());
+                const button=header.locator('#av-intl-hamb');await button.click({timeout:6000});
+                const menu=header.locator('#av-intl-menu.open');assert.ok(await menu.isVisible());
                 assert.equal(await button.getAttribute('aria-expanded'),'true');
                 assert.equal(await menu.locator('a[href="'+path+'"]').first().isVisible(),true);
                 await p.keyboard.press('Escape');assert.equal(await button.getAttribute('aria-expanded'),'false');
