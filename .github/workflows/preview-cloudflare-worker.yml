@@ -3,7 +3,7 @@ name: Preview AstroVip matching translation portraits
 on:
   push:
     branches:
-      - preview/limbi-portret-hero-20261216-v2
+      - preview/limbi-portret-hero-20261216-v3
 
 permissions:
   contents: read
@@ -120,7 +120,9 @@ jobs:
               assert.deepEqual(geometry,{next:'contact',rows:width<600?2:1,fits:true,overflow:0,footer:true,hero:true});
               const original=await p.locator('#av-orbit-hero .avobs-portrait img').getAttribute('src');
               for(const [path,label] of entries){
-                await p.locator('#av-home-translations .av-langcard').getByText(label,{exact:true}).click();
+                const link=p.locator('#av-home-translations .av-langcard').filter({hasText:label});
+                await link.evaluate(e=>e.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+                await link.click({timeout:6000});
                 assert.equal(new URL(p.url()).pathname,path);
                 const image=p.locator('.av-intl-portrait-crop img');
                 await p.waitForLoadState('load',{timeout:15000});
