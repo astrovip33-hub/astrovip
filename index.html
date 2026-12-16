@@ -1235,31 +1235,36 @@ linear-gradient(180deg,#050806 0,#07110b 48%,#050505 100%);border-top:1px solid 
 
 
 <style id="av-contact-static-styles">#contact.av-contact-hub{scroll-margin-top:76px;padding:28px 16px;border-top:1px solid rgba(105,196,239,.18);background:#03080e;color:#eaf3fc}#contact .av-contact-hub__inner{box-sizing:border-box;width:min(760px,100%);margin:auto;padding:22px;border:1px solid rgba(105,196,239,.42);border-radius:20px;background:linear-gradient(145deg,#0b1b2f,#07101d 72%,#050b13);box-shadow:0 16px 42px rgba(0,0,0,.38)}#contact .av-contact-hub__kicker{margin:0 0 6px;color:#e8cf92;font-size:11px;font-weight:900;letter-spacing:.14em}#contact h2{margin:0;font:700 clamp(25px,5vw,34px)/1.15 Georgia,serif;color:#fff3d1}#contact .av-contact-hub__lead{margin:9px 0 16px;color:#c8d5df;font-size:14px;line-height:1.5}#contact .av-contact-hub__actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#contact .av-contact-hub__actions a{box-sizing:border-box;display:flex;align-items:center;justify-content:center;min-height:48px;padding:11px 10px;border:1px solid rgba(105,196,239,.34);border-radius:12px;background:rgba(255,255,255,.035);color:#eef8ff;text-decoration:none;text-align:center;font:800 13px/1.35 Inter,system-ui,sans-serif;overflow-wrap:anywhere}#contact .av-contact-hub__actions a.av-contact-primary{color:#061421;border-color:transparent;background:linear-gradient(105deg,#fff0b4,#e6c475 60%,#9ed8f5)}#contact .av-contact-hub__meta{margin:14px 0 0;text-align:center;color:#acbdcc;font-size:12px}@media(max-width:600px){#contact.av-contact-hub{padding:20px 12px}#contact .av-contact-hub__inner{padding:16px}#contact .av-contact-hub__actions{grid-template-columns:1fr}}
-/* Homepage: four compact translation links. */
-#av-home-translations{scroll-margin-block-start:92px;padding:18px 16px 20px;background:#081626;color:#f5f0e5}
+/* Homepage: compact language ticker. */
+#av-home-translations{scroll-margin-block-start:92px;padding:14px 16px 16px;background:#081626;color:#f5f0e5}
 #av-home-translations .av-home-translations__inner{width:min(760px,100%);margin:0 auto}
-#av-home-translations h2{margin:0 0 10px;color:#f1d9a6;font:600 clamp(21px,2.4vw,27px)/1.15 Georgia,serif;text-transform:none;text-shadow:none}
-#av-home-translations .av-home-translations__grid{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-#av-home-translations .av-home-translations__grid li{margin:0;padding:0;min-width:0}
-#av-home-translations .av-langcard{scroll-margin-block:94px;--tint:#9eccf6;box-sizing:border-box;min-height:48px;display:grid;grid-template-columns:24px minmax(0,1fr) 12px;gap:8px;align-items:center;padding:8px 10px;border:1px solid #536984;border-inline-start:2px solid var(--tint);border-radius:8px;background:linear-gradient(125deg,#142740,#0d1b32);color:#f5f4f3;text-decoration:none;font:650 13px/1.2 system-ui,sans-serif}
-#av-home-translations .av-langcard--amber{--tint:#e2bf83}#av-home-translations .av-langcard--rose{--tint:#e4a5b1}#av-home-translations .av-langcard--teal{--tint:#99d9c5}
+#av-home-translations .av-langs-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 2px}
+#av-home-translations h2{margin:0;color:#f1d9a6;font:600 clamp(21px,2.4vw,27px)/1.15 Georgia,serif;text-transform:none;text-shadow:none}
+#av-home-translations .av-langs-pause:not([hidden]){display:inline-grid;place-items:center;min-height:44px;padding:0 9px;border:0;background:transparent;color:#e8d5ad;font:600 12px/1 system-ui,sans-serif;cursor:pointer}
+#av-home-translations .av-langs-window{overflow-x:auto;overflow-y:hidden;scroll-behavior:auto;scrollbar-width:thin;scrollbar-color:#546986 transparent;overscroll-behavior-x:contain;padding:5px 3px 6px}
+#av-home-translations[data-ticker] .av-langs-window{scrollbar-width:none}
+#av-home-translations[data-ticker] .av-langs-window::-webkit-scrollbar{display:none}
+#av-home-translations .av-langs-track{display:flex;width:max-content}
+#av-home-translations .av-langs-row{display:flex;flex:none;gap:8px;list-style:none;padding:0 8px 0 0;margin:0}
+#av-home-translations .av-langs-row li{list-style:none;margin:0;padding:0}
+#av-home-translations .av-langcard{--tint:#9eccf6;box-sizing:border-box;width:136px;min-height:46px;display:grid;grid-template-columns:24px minmax(0,1fr) 12px;gap:7px;align-items:center;padding:7px 9px;border:1px solid #536984;border-inline-start:2px solid var(--tint);border-radius:8px;background:linear-gradient(125deg,#142740,#0d1b32);color:#f5f4f3;text-decoration:none;font:650 13px/1.2 system-ui,sans-serif}
+#av-home-translations .av-langcard--amber{--tint:#e2bf83}
+#av-home-translations .av-langcard--rose{--tint:#e4a5b1}
+#av-home-translations .av-langcard--teal{--tint:#99d9c5}
 #av-home-translations .av-langcard img{display:block;width:24px;height:16px;object-fit:cover;border-radius:2px}
 #av-home-translations .av-langcard svg{color:var(--tint)}
-#av-home-translations .av-home-translations__grid{grid-auto-rows:1fr;align-items:stretch}
-#av-home-translations .av-home-translations__grid li{display:flex;align-items:stretch}
-#av-home-translations .av-langcard{width:100%;height:100%;min-width:0;min-height:48px;grid-template-columns:24px minmax(0,1fr) 12px;align-items:center}
 #av-home-translations .av-langcard span{text-align:center;white-space:nowrap;min-width:0}
-
-#av-home-translations .av-langcard:focus-visible{outline:2px solid #ffe6b4;outline-offset:3px}
+#av-home-translations :is(.av-langcard,.av-langs-pause):focus-visible{outline:2px solid #ffe6b4;outline-offset:2px}
 @media(hover:hover){#av-home-translations .av-langcard:hover{border-color:var(--tint);background:#192d48}}
-@media(max-width:600px){#av-home-translations .av-home-translations__grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#av-home-translations .av-langcard{grid-template-columns:18px minmax(0,1fr) 18px;gap:3px;padding:7px 4px;font-size:clamp(10px,3vw,12px)}#av-home-translations .av-langcard img{width:18px;height:12px}#av-home-translations .av-langcard svg{display:none}}
+@media(max-width:600px){#av-home-translations .av-langcard{width:111px;padding:7px 6px;grid-template-columns:19px minmax(0,1fr) 11px;gap:4px}#av-home-translations .av-langcard img{width:19px;height:13px}}
 </style>
 
 
 <section id="av-home-translations" aria-labelledby="av-home-translations-title">
   <div class="av-home-translations__inner">
-    <h2 id="av-home-translations-title">Alege limba</h2>
-    <ul class="av-home-translations__grid">
+    <div class="av-langs-head"><h2 id="av-home-translations-title">Alege limba</h2><button class="av-langs-pause" type="button" aria-controls="av-langs-window" hidden>Pauză</button></div>
+    <div class="av-langs-window" id="av-langs-window"><div class="av-langs-track">
+    <ul class="av-langs-row">
       <li><a class="av-langcard av-langcard--ice" href="/en/" hreflang="en" lang="en"><img src="/assets/flag-us.svg" alt="" width="24" height="16" loading="lazy" decoding="async"><span>English</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4m-6 0h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li><a class="av-langcard av-langcard--amber" href="/es/" hreflang="es" lang="es"><img src="/assets/flag-es.svg" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Español</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4m-6 0h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li><a class="av-langcard av-langcard--rose" href="/zh/" hreflang="zh" lang="zh"><img src="/assets/flag-cn.svg" alt="" width="24" height="16" loading="lazy" decoding="async"><span>中文</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4m-6 0h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
@@ -1267,8 +1272,10 @@ linear-gradient(180deg,#050806 0,#07110b 48%,#050505 100%);border-top:1px solid 
       <li><a class="av-langcard av-langcard--amber" href="/ar/" hreflang="ar" lang="ar"><img src="/assets/flag-sa.svg" alt="" width="24" height="16" loading="lazy" decoding="async"><span dir="rtl">العربية</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4m-6 0h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
       <li><a class="av-langcard av-langcard--ice" href="/ru/" hreflang="ru" lang="ru"><img src="/assets/flag-ru.svg" alt="" width="24" height="16" loading="lazy" decoding="async"><span>Русский</span><svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 12 12 4m-6 0h6v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
     </ul>
+    </div></div>
   </div>
 </section>
+<script defer src="/assets/home-language-ticker-20261216.js"></script>
 <section id="contact" class="av-contact-hub" aria-labelledby="av-contact-title">
   <div class="av-contact-hub__inner">
     <p class="av-contact-hub__kicker">CONTACT ASTROVIP</p>
