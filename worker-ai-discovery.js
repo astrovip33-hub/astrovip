@@ -6,7 +6,7 @@ import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-m
 
 const OBSERVATORY_WITH_MOTTO = OBSERVATORY_HTML.replace('<p class="avobs-subtitle">Analiza mea. <strong>Deciziile tale.</strong></p>', FLOATING_MOTTO_HTML);
 
-const PRIMARY_INTERNAL_NAV = 'header#av-site-header nav#menu.menu,header.top nav[aria-label="Navigare"],header.head nav[aria-label="Navigare"],header.guide-header nav.guide-menu,header.kb-head nav,header.work-forum-header nav.main-nav,header.avx-head nav.avx-links,header.av-top nav.av-mini-nav';
+const PRIMARY_INTERNAL_NAV = ["header#av-site-header nav#menu.menu","header.top nav[aria-label=\"Navigare\"]","header.head nav[aria-label=\"Navigare\"]","header.guide-header nav.guide-menu","header.kb-head nav","header.work-forum-header nav.main-nav","header.avx-head nav.avx-links","header.av-top nav.av-mini-nav"];
 const SHARED_MENU_STYLE = "<style id=\"av-shared-menu-style\">\n  .av-shared-menu{display:inline-flex!important;align-items:center;position:relative;flex:0 0 auto;margin-inline-start:auto}\n  .av-shared-menu>button,.av-shared-menu .av-pro-menu-close{display:grid!important;place-items:center;box-sizing:border-box;min-width:44px;min-height:44px;margin:0;padding:4px 11px;border:1px solid #638db9;border-radius:10px;background:#0b1c35;color:#fff4d8;font:750 13px/1.1 system-ui,sans-serif;cursor:pointer}\n  .av-shared-menu>button span{font-size:20px;line-height:1}\n  .av-shared-menu dialog:not([open]){display:none!important}\n  .av-shared-menu dialog[open]{display:block!important;box-sizing:border-box;position:fixed;inset:auto;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(580px,calc(100% - 20px));max-width:none;max-height:calc(100dvh - 20px);height:auto;margin:0;padding:10px;border:1px solid #8a9fc3;border-radius:17px;background:linear-gradient(145deg,#142c4a,#081527 75%);box-shadow:0 12px 45px #000b;color:#fff4dd;overflow:auto;overscroll-behavior:contain}\n  .av-shared-menu dialog::backdrop{background:#050e1d}\n  .av-shared-menu .av-shared-menu-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:0;padding:0;align-items:stretch}\n  .av-shared-menu .av-pro-menu-head{display:flex!important;grid-column:1/-1;align-items:center;justify-content:space-between;gap:6px;margin:0;padding:0 2px 6px;border:0}\n  .av-shared-menu .av-imperial-brand{display:flex!important;align-items:center;gap:7px;color:#ffe9b7;font:italic 700 25px/1 Georgia,serif}\n  .av-shared-menu .av-imperial-edition{display:none!important}\n  .av-shared-menu .av-pro-menu-close{font-size:20px;line-height:1}\n  .av-shared-menu .av-shared-menu-grid>details{display:block!important;margin:0;min-width:0}\n  .av-shared-menu .av-shared-menu-grid>details[open]{grid-column:1/-1}\n  .av-shared-menu .av-shared-menu-grid>a,.av-shared-menu summary,.av-shared-menu details div>a{box-sizing:border-box;position:relative;isolation:isolate;display:flex!important;align-items:center;min-height:46px;min-width:0;margin:0;padding:7px 9px;border:1px solid #4d719a;border-left:2px solid #8cc8ef;border-radius:7px 13px 7px 13px;background:linear-gradient(140deg,#1d3657,#101e35 73%);color:#fff7e6!important;-webkit-text-fill-color:#fff7e6!important;font:750 clamp(11px,3.2vw,13px)/1.18 system-ui,sans-serif;text-align:left;text-decoration:none!important;overflow-wrap:anywhere;overflow:hidden}\n  .av-shared-menu .av-shared-menu-grid>:nth-child(4n+2),.av-shared-menu .av-shared-menu-grid>:nth-child(4n+3)>summary{border-left-color:#e4c283}\n  .av-shared-menu .av-shared-menu-grid>:nth-child(4n+4),.av-shared-menu .av-shared-menu-grid>:nth-child(4n+5)>summary{border-left-color:#c3a5f2}\n  .av-shared-menu summary{cursor:pointer;justify-content:space-between;gap:6px;list-style:none}\n  .av-shared-menu summary::-webkit-details-marker{display:none}\n  .av-shared-menu summary::after{content:\"+\";color:#86e7c7;font-weight:800;font-size:16px}\n  .av-shared-menu details[open]>summary::after{content:\"−\";color:#ffb4a1}\n  .av-shared-menu details:not([open])>div{display:none!important}\n  .av-shared-menu details[open]>div{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding-top:6px}\n  .av-shared-menu .av-menu-method-art{position:absolute!important;inset:0 0 0 auto;width:54%;height:100%;object-fit:cover;opacity:.5;mask-image:linear-gradient(90deg,transparent 0%,#000 55%);z-index:-1;pointer-events:none}\n  .av-shared-menu :is(a,button,summary):focus-visible{outline:2px solid #fff0ba;outline-offset:1px}\n  .av-shared-menu [aria-current=\"page\"]{border-color:#f0d39a!important}\n  html:has(.av-shared-menu dialog[open]){overflow:hidden}\n  @media(min-width:821px){.av-shared-menu dialog[open]{top:16px;padding:13px}.av-shared-menu .av-shared-menu-grid>a,.av-shared-menu summary,.av-shared-menu details div>a{font-size:13px}}\n  @media(forced-colors:active){.av-shared-menu .av-shared-menu-grid>a,.av-shared-menu summary,.av-shared-menu details div>a,.av-shared-menu button{background:Canvas!important;color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;border-color:ButtonText!important}}\n</style>";
 
 function renderInternalMenu(markup) {
@@ -191,15 +191,16 @@ export default {
 
     if (globalMenu) {
       let menuMounted = false;
+      const replacePrimaryNav = {
+        element(element) {
+          if (menuMounted) { element.remove(); return; }
+          menuMounted = true;
+          element.replace(renderInternalMenu(globalMenu.markup), {html:true});
+        }
+      };
+      for (const selector of PRIMARY_INTERNAL_NAV) rewriter.on(selector, replacePrimaryNav);
       rewriter
         .on('head', { element(element) { element.append(SHARED_MENU_STYLE, {html:true}); } })
-        .on(PRIMARY_INTERNAL_NAV, {
-          element(element) {
-            if (menuMounted) { element.remove(); return; }
-            menuMounted = true;
-            element.replace(renderInternalMenu(globalMenu.markup), {html:true});
-          }
-        })
         .on('header#av-site-header #hamb', removeMenuItem)
         .on('header#av-site-header #av-mobile-approved-header', removeMenuItem)
         .on('header#av-site-header .av-pro-backdrop', removeMenuItem);
