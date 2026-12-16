@@ -286,9 +286,9 @@ html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site
 }
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open{z-index:100!important}
 
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open{background-image:linear-gradient(#071627a0,#071627aa),var(--av-matrix-tile,none),linear-gradient(145deg,#153249,#0b172b)!important;background-size:auto,var(--av-matrix-tile-size,270px 266px),auto!important;background-repeat:no-repeat,repeat,no-repeat!important;animation:av-matrix-menu-panel var(--av-matrix-duration,4s) linear infinite}
-@keyframes av-matrix-menu-panel{from{background-position:center,0 0,center}to{background-position:center,0 266px,center}}
-@media(prefers-reduced-motion:reduce){html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open{animation:none}}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open{background-image:linear-gradient(#071627a0,#071627aa),linear-gradient(145deg,#153249,#0b172b)!important;background-position:center!important;background-size:auto!important;background-repeat:no-repeat!important}
+
+
 @media(forced-colors:active){html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open{background:Canvas!important;animation:none}}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])){height:auto!important;grid-template-rows:44px repeat(7,clamp(44px,6.8dvh,54px))!important;align-items:stretch!important;row-gap:7px!important;column-gap:8px!important}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>details{min-height:0!important}
@@ -310,10 +310,10 @@ html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])) .av-menu-method-card>span{display:block!important;position:relative!important;z-index:2!important;min-width:0!important;max-width:72%!important;color:#fff9ed!important;-webkit-text-fill-color:#fff9ed!important;text-shadow:0 1px 2px #030713,1px 0 3px #030713!important;text-align:left!important}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>details>summary.av-menu-method-card::after{position:relative!important;z-index:2!important;flex:0 0 16px!important;margin-left:auto!important}
 
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]:has(nav#menu.menu.open) .av-pro-backdrop:not([hidden])::before{--av-matrix-mobile-menu:1;content:"";position:absolute;inset:0;pointer-events:none;background:var(--av-matrix-tile,none) 0 0/var(--av-matrix-tile-size,270px 266px);opacity:var(--av-matrix-opacity,.65);animation:av-matrix-menu-flow var(--av-matrix-duration,4s) linear infinite}
-@keyframes av-matrix-menu-flow{to{background-position:0 266px}}
-@media(prefers-reduced-motion:reduce){html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]:has(nav#menu.menu.open) .av-pro-backdrop:not([hidden])::before{animation:none}}
-@media(forced-colors:active){html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]:has(nav#menu.menu.open) .av-pro-backdrop:not([hidden])::before{display:none}}
+
+
+
+
 @media(forced-colors:active){html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]:has(nav#menu.menu.open) .av-pro-backdrop:not([hidden]){background:Canvas!important}}
 
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])) .av-menu-method-card>span{hyphens:none!important;overflow-wrap:normal!important;word-break:normal!important}
