@@ -200,7 +200,9 @@ export default {
             element.replace(renderInternalMenu(globalMenu.markup), {html:true});
           }
         })
-        .on('header#av-site-header :is(#hamb,#av-mobile-approved-header,.av-pro-backdrop)', removeMenuItem);
+        .on('header#av-site-header #hamb', removeMenuItem)
+        .on('header#av-site-header #av-mobile-approved-header', removeMenuItem)
+        .on('header#av-site-header .av-pro-backdrop', removeMenuItem);
     }
 
     if (isHome) {
