@@ -27,12 +27,13 @@ jobs:
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
       - run: |
           for i in $(seq 1 36); do
-            if curl -fsS -D /tmp/safir-headers "$PREVIEW_URL/?v=$GITHUB_SHA&try=$i" -o /tmp/safir-preview.html && grep -Fq 'Clear pearl edge below the sapphire hero' /tmp/safir-preview.html && grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers; then break; fi
+            if curl -fsS -D /tmp/safir-headers "$PREVIEW_URL/?v=$GITHUB_SHA&try=$i" -o /tmp/safir-preview.html && grep -Fq 'AstroVip gallery design comparison' /tmp/safir-preview.html && grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers; then break; fi
             sleep 5
           done
-          grep -Fq 'Clear pearl edge below the sapphire hero' /tmp/safir-preview.html
+          grep -Fq 'AstroVip gallery design comparison' /tmp/safir-preview.html
           grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers
           node scripts/verify-observator-safir-preview.mjs "$PREVIEW_URL"
+          node scripts/verify-gallery-design-options.mjs "$PREVIEW_URL"
           python3 - <<'PY'
           from PIL import Image
           from statistics import median
