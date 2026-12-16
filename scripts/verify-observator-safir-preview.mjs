@@ -7,14 +7,14 @@ for (const width of [360,390,1024,1440]) {
  const p=await browser.newPage({viewport:{width,height:width<500?740:900},hasTouch:width<500,isMobile:width<500,reducedMotion:'reduce'});
  const errs=[]; p.on('pageerror', e=>errs.push(e.message));
  let res;
- for(let i=0;i<5;i++){res=await p.goto(base+'/?v='+process.env.GITHUB_SHA+'&qa='+width+'-'+i);if(res.status()===200&&(await res.text()).includes('--av-pearl-inset:14px'))break;}
+ for(let i=0;i<5;i++){res=await p.goto(base+'/?v='+process.env.GITHUB_SHA+'&qa='+width+'-'+i);if(res.status()===200&&(await res.text()).includes('Clean glossy white'))break;}
  assert.equal(res.status(),200);
  const reject=p.getByRole('button',{name:'Respinge opționale'});
  if(await reject.isVisible()){ await reject.click(); await reject.waitFor({state:'hidden'}); }
  const metrics=await p.evaluate(()=>{
    const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height,r.bottom,r.right].map(Math.round);};
    const selector='#av-ultra-crystal .crgrid > a';
-   return {page:[innerWidth,document.documentElement.scrollWidth,innerHeight], hero:box('#av-orbit-hero'), title:box('.av-orbit-timed-title'), cta:box('.av-orbit-cta'), portrait:box('#av-orbit-hero .avobs-portrait'), fee:box('.av-hero-price-main'), priceText:box('.av-hero-price-main b'), cardTitle:document.querySelector('#av-ultra-crystal-title').textContent, headingInset:box('#av-ultra-crystal-title')[0]-box('#av-ultra-crystal')[0],gridInset:box('#av-ultra-crystal .crgrid')[0]-box('#av-ultra-crystal')[0], palette:getComputedStyle(document.querySelector('#av-ultra-crystal')).backgroundImage, headingColor:getComputedStyle(document.querySelector('#av-ultra-crystal-title')).color, clipping:[...document.querySelectorAll('.av-orbit-timed-title, #av-home-hero-actions, #av-ultra-crystal .crystal strong')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1).map(el=>el.textContent), cards:[...document.querySelectorAll(selector)].filter(a=>a.getBoundingClientRect().width>0).map(a=>a.getAttribute('href')), lang:document.querySelectorAll('#av-home-translations .av-langs-row:not([aria-hidden]) a').length, headers:document.querySelectorAll('header.top').length, view:box('.av-orbit-view'), legacy:['.av-orbit-signature','.av-orbit-copy','#av-home-hero-actions'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor), style:getComputedStyle(document.querySelector('#av-orbit-hero')).backgroundImage};
+   return {page:[innerWidth,document.documentElement.scrollWidth,innerHeight], hero:box('#av-orbit-hero'), title:box('.av-orbit-timed-title'), cta:box('.av-orbit-cta'), portrait:box('#av-orbit-hero .avobs-portrait'), fee:box('.av-hero-price-main'), priceText:box('.av-hero-price-main b'), cardTitle:document.querySelector('#av-ultra-crystal-title').textContent, headingInset:box('#av-ultra-crystal-title')[0]-box('#av-ultra-crystal')[0],gridInset:box('#av-ultra-crystal .crgrid')[0]-box('#av-ultra-crystal')[0], studyBg:getComputedStyle(document.querySelector('[data-av-gloss-study]')).backgroundImage,studyText:getComputedStyle(document.querySelector('[data-av-gloss-study] h3')).color, palette:getComputedStyle(document.querySelector('#av-ultra-crystal')).backgroundImage, headingColor:getComputedStyle(document.querySelector('#av-ultra-crystal-title')).color, clipping:[...document.querySelectorAll('.av-orbit-timed-title, #av-home-hero-actions, #av-ultra-crystal .crystal strong')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1).map(el=>el.textContent), cards:[...document.querySelectorAll(selector)].filter(a=>a.getBoundingClientRect().width>0).map(a=>a.getAttribute('href')), lang:document.querySelectorAll('#av-home-translations .av-langs-row:not([aria-hidden]) a').length, headers:document.querySelectorAll('header.top').length, view:box('.av-orbit-view'), legacy:['.av-orbit-signature','.av-orbit-copy','#av-home-hero-actions'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor), style:getComputedStyle(document.querySelector('#av-orbit-hero')).backgroundImage};
  });
  console.log(width+': '+JSON.stringify(metrics));
  assert.equal(metrics.page[0],metrics.page[1],'page must not scroll horizontally');
@@ -22,7 +22,9 @@ for (const width of [360,390,1024,1440]) {
  assert.ok(metrics.legacy.every(x=>x==='rgba(0, 0, 0, 0)'),'old title and CTA backgrounds must be transparent');
  assert.ok(metrics.hero[3]<(width<500?760:650),'polished hero should be more compact');
  assert.equal(metrics.cardTitle,'Alege analiza ta');
- assert.ok(metrics.palette.includes('255, 253, 250'),'pearl gallery background is active');
+ assert.ok(metrics.palette.includes('255, 255, 255'),'glossy white gallery background is active');
+ assert.ok(metrics.studyBg.includes('255, 255, 255'));
+ assert.equal(metrics.studyText,'rgb(18, 42, 73)');
  if(width<=820)assert.ok(metrics.headingInset>=13&&metrics.gridInset>=13,'pearl gallery needs inner spacing');
  assert.equal(metrics.headingColor,'rgb(18, 42, 73)');
  assert.deepEqual(metrics.clipping,[]);
@@ -40,6 +42,7 @@ for (const width of [360,390,1024,1440]) {
  await p.screenshot({path:'/tmp/safir-hero-'+width+'.png'});
  const cards=p.locator('#av-ultra-crystal'); await cards.scrollIntoViewIfNeeded();
  await cards.screenshot({path:'/tmp/safir-cards-'+width+'.png'});
+ await p.locator('#av-home-example').screenshot({path:'/tmp/safir-study-'+width+'.png'});
  await p.close();
 }
 }finally{await browser.close();}
