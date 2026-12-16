@@ -169,7 +169,7 @@ export default {
       })
       .on('script[src^="/assets/site-editor-runtime.js"]', {
         element(element) {
-          if (isHome) element.setAttribute('src', '/assets/site-editor-runtime.js?v=20261102-single-mobile-slider-v2');
+          if (isHome) element.setAttribute('src', '/assets/site-editor-runtime.js?v=20261216-audit-clean');
         }
       })
       .on('link[href^="/assets/case-studies-mobile-lux-v3-20261014.css"]', {
