@@ -32,9 +32,11 @@ try{
   assert.ok(metrics.cover.includes('infiintare-firma-2016'));
   assert.equal(await p.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
   assert.equal(await p.locator('#bookingForm').count(),1);
-  const details=p.locator('#intrebari-frecvente details').first();
-  await details.locator('summary').click();assert.ok(await details.evaluate(x=>x.open));
   await p.screenshot({path:'/tmp/safir-atlas-full-'+width+'.png',fullPage:true});
+  await p.screenshot({path:'/tmp/safir-atlas-hero-'+width+'.png'});
+  const details=p.locator('#intrebari-frecvente details').first();
+  assert.ok(await details.isVisible(),'FAQ must be visible on all widths');
+  await details.locator('summary').click({timeout:5000});assert.ok(await details.evaluate(x=>x.open));
   assert.deepEqual(errors,[]);
   console.log(width+': '+JSON.stringify(metrics));
   await p.close();
