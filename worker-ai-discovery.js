@@ -59,7 +59,7 @@ const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astr
 export default {
   async fetch(request, env, ctx) {
     const requestUrl = new URL(request.url);
-    const isPreviewHost = requestUrl.hostname === 'astrovip-preview-ux-compact.astrovip33.workers.dev';
+    const isPreviewHost = ['astrovip-preview-ux-compact.astrovip33.workers.dev','astrovip-preview-curatare-audit.astrovip33.workers.dev'].includes(requestUrl.hostname);
     const protectPreview = (response) => {
       if (!isPreviewHost) return response;
       const headers = new Headers(response.headers);
@@ -169,7 +169,7 @@ export default {
       })
       .on('script[src^="/assets/site-editor-runtime.js"]', {
         element(element) {
-          if (isHome) element.setAttribute('src', '/assets/site-editor-runtime.js?v=20261102-single-mobile-slider-v2');
+          if (isHome) element.setAttribute('src', '/assets/site-editor-runtime.js?v=20261216-audit-clean');
         }
       })
       .on('link[href^="/assets/case-studies-mobile-lux-v3-20261014.css"]', {
