@@ -1,17 +1,16 @@
-name: Preview AstroVip on Cloudflare
+name: Preview AstroVip legacy retirement
 
 on:
   push:
-    branches-ignore:
-      - main
-  workflow_dispatch:
+    branches:
+      - preview/cod-curat-20261216
 
 permissions:
   contents: read
 
 jobs:
   preview:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 1997683abefc1f33c4a391c0e09e63dd
@@ -86,93 +85,88 @@ jobs:
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
 
-      - name: Verify preview
-        shell: bash
-        run: |
-          set -euo pipefail
-          URL="https://astrovip-preview-ux-compact.astrovip33.workers.dev/"
-          # A successful response can still contain the preceding deployment briefly.
-          READY=0
-          for ATTEMPT in $(seq 1 12); do
-            STATUS=$(curl -sS -o /tmp/preview.html -w '%{http_code}' "$URL")
-            if [ "$STATUS" = "200" ] &&
-               grep -Fq 'id="av-pro-title"' /tmp/preview.html &&
-               grep -Fq 'ux-refresh-20261008.css?v=20261008-header1' /tmp/preview.html &&
-               grep -Fq 'site-editor-runtime.js' /tmp/preview.html; then
-              READY=1
-              break
-            fi
-            echo "Waiting for current preview: attempt=$ATTEMPT status=$STATUS"
-            sleep 3
-          done
-          test "$READY" = "1"
-          echo "Preview live: $URL"
-
-      - name: Verify approved homepage before production
-        if: startsWith(github.ref, 'refs/heads/fix/home-render-20261012')
+      - name: Verify audit corrections and preserve current layout
+        env:
+          CLOUDFLARE_API_TOKEN: ''
         run: |
           npm install --no-save --ignore-scripts playwright@1.56.0
-          npx playwright install --with-deps chromium
-          node scripts/verify-approved-home.mjs https://astrovip-preview-ux-compact.astrovip33.workers.dev/
-
-      - name: Upload approved homepage verification
-        if: always() && startsWith(github.ref, 'refs/heads/fix/home-render-20261012')
-        uses: actions/upload-artifact@v4
-        with:
-          name: approved-home-verification
-          path: /tmp/approved-home-checks/
-
-      - name: Verify premium site builder
-        shell: bash
-        run: |
-          set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
-
-          EDITOR_STATUS=$(curl -sSL -o /tmp/editor.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor/")
-          echo "EDITOR_STATUS=$EDITOR_STATUS"
-          test "$EDITOR_STATUS" = "200"
-          grep -Fq 'AstroVip Site Builder' /tmp/editor.html
-
-          BUILDER_STATUS=$(curl -sS -o /tmp/site-builder.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/site-builder/")
-          echo "BUILDER_STATUS=$BUILDER_STATUS"
-          test "$BUILDER_STATUS" = "200"
-          grep -Fq 'ASTROVIP SITE BUILDER' /tmp/site-builder.html
-          grep -Fq 'SECTION LIBRARY' /tmp/site-builder.html
-          grep -Fq 'PREFLIGHT' /tmp/site-builder.html
-          grep -Fq '/command-center/editor-original/' /tmp/site-builder.html
-
-          ENGINE_STATUS=$(curl -sS -o /tmp/editor-original.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor-original/")
-          echo "ENGINE_STATUS=$ENGINE_STATUS"
-          test "$ENGINE_STATUS" = "200"
-          grep -Fq 'Editor Vizual AstroVip' /tmp/editor-original.html
-
-          API_STATUS=$(curl -sS -o /tmp/command-api.json -w '%{http_code}' "$BASE/api/command/ping")
-          echo "API_STATUS=$API_STATUS"
-          if [ "$API_STATUS" = "401" ]; then
-            echo "Premium builder routes OK; preview command API has auth configured."
-          elif [ "$API_STATUS" = "503" ] && grep -q 'command_center_token_not_configured' /tmp/command-api.json; then
-            echo "Premium builder routes OK; preview command secret is intentionally not configured."
-          else
-            cat /tmp/command-api.json
-            exit 1
-          fi
-
-      - name: Verify Command Center V11 preview assets
-        shell: bash
-        run: |
-          set -euo pipefail
-          BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
-          curl -fsS --retry 6 --retry-delay 2 "$BASE/command-center/?preview=1&v=$GITHUB_SHA" -o /tmp/marketing-os.html
-          grep -Fq 'v11-unified-20261020' /tmp/marketing-os.html
-          grep -Fq 'id="preview-notice"' /tmp/marketing-os.html
-          if grep -Fq 'id="av-mobile-pay-direct"' /tmp/marketing-os.html; then
-            echo "Homepage payment markup leaked into the admin preview"
-            exit 1
-          fi
-          curl -fsS "$BASE/command-center/v11/app.js?v=$GITHUB_SHA" -o /tmp/marketing-os.js
-          grep -Fq 'const previewOnly=isVisualPreview(location)' /tmp/marketing-os.js
-          curl -fsS "$BASE/command-center/v11/intelligence.js?v=$GITHUB_SHA" -o /tmp/marketing-intelligence.js
-          grep -Fq 'export function isVisualPreview' /tmp/marketing-intelligence.js
-          curl -fsS "$BASE/command-center/v11/os.css?v=$GITHUB_SHA" -o /tmp/marketing-os.css
-          test -s /tmp/marketing-os.css
-          echo "Marketing OS visual preview verified: $BASE/command-center/?preview=1"
+          npx playwright install chromium
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const origin='https://astrovip-preview-cod-curat.astrovip33.workers.dev', live='https://astrovip.ro';
+          const routes=['/','/oferte/','/oferte/#analiza-natal','/oferte/#analiza-sinastrie','/oferte/#analiza-cariera','/oferte/#analiza-afaceri','/instrumente-astrologie/','/forum/','/studii-de-caz/'];
+          const browser=await chromium.launch();
+          const dims=[[360,680],[390,740],[821,900],[1440,900],[1920,1080]];
+          const measure=page=>page.evaluate(()=>{
+            const vis=e=>!!e&&!!e.getBoundingClientRect().width&&!!e.getBoundingClientRect().height&&getComputedStyle(e).visibility!=='hidden';
+            const cards=[...document.querySelectorAll('#av-ultra-crystal .crystal')].filter(vis).map(e=>[e.textContent.trim(),e.getAttribute('href')]);
+            const offers=[...document.querySelectorAll('#oferte .av-offer')].filter(vis).map(e=>e.id);
+            const ctl=document.querySelector('#hamb,.av-shared-menu>button');
+            const portrait=document.querySelector('#av-orbit-hero .avobs-portrait img');
+            const menu=document.querySelector('#menu,.av-shared-menu-grid');
+            const menuLinks=menu?[...menu.querySelectorAll('a[href],summary')].map(e=>[e.getAttribute('href'),e.textContent.trim()]):[];
+            const ids=[...document.querySelectorAll('[id]')].map(e=>e.id);
+            const listCss=[...document.querySelectorAll('link[rel="stylesheet"]')].map(e=>new URL(e.href).pathname);
+            const links=[...document.querySelectorAll('.avtools-card')].map(e=>e.getAttribute('href'));
+            const legacy={};
+            for(const sheet of document.styleSheets){
+              const label=sheet.href?new URL(sheet.href).pathname:sheet.ownerNode?.id||'(inline)';
+              const scan=list=>{for(const r of list){if(r.cssRules)scan(r.cssRules);if(r.selectorText?.includes('#av-mobile-approved-header'))legacy[label]=(legacy[label]||0)+1;}};
+              try{scan(sheet.cssRules);}catch{}
+            }
+            const geom=(sel)=>{const e=document.querySelector(sel);if(!e)return null;const b=e.getBoundingClientRect(),s=getComputedStyle(e);return {rect:[b.width,b.height].map(Math.round),bg:s.backgroundColor,display:s.display};};
+            return {cards,offers,menuLinks,links,legacy,legacyNodes:document.querySelectorAll('#av-mobile-approved-header').length,header:geom('#av-site-header'),cta:document.querySelector('.av-orbit-cta')?.getAttribute('href')??null,
+              overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,portrait:portrait?.getAttribute('src')??null, button:vis(ctl),
+              hero:geom('#av-orbit-hero'),ticker:[...document.querySelectorAll('.avf-social-run:not([aria-hidden]) a')].length,
+              marquee:[...document.scripts].filter(e=>e.src.includes('/home-case-desktop-marquee-20261026.js')).length,
+              duplicateIds:ids.length-new Set(ids).size,titleOver:[...document.querySelectorAll('.avtools-card h2')].filter(e=>e.scrollWidth>e.clientWidth+1).length,
+              pair:listCss.filter(s=>/\/(?:header-first-paint-20261018|ux-refresh-20261008)(?:-home-clean-20261111)?\.css$/.test(s)).length,
+              styles:document.querySelectorAll('style').length};
+          });
+          async function visit(base,route,width,height){
+            const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
+            const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            const u=new URL(route,base);u.searchParams.set('audit',process.env.GITHUB_SHA);
+            const res=await page.goto(u.href,{waitUntil:'domcontentloaded',timeout:18000});
+            assert.ok(res?.ok(),route+' '+base);
+            if(base===origin)assert.match(res.headers()['x-robots-tag'],/noindex/);
+            await page.waitForLoadState('load',{timeout:5000}).catch(()=>{});
+            const reject=page.locator('#av-consent-reject');if(await reject.isVisible())await reject.click({timeout:3000});
+            if(await page.locator('#menu,.av-shared-menu-grid').count())await page.locator('#menu[data-av-accordion-ready="1"],.av-shared-menu-grid[data-av-accordion-ready="1"]').waitFor({state:'attached'});
+            return {page,errors};
+          }
+          try {
+            await Promise.all(dims.map(async([width,height])=>{
+              for(const route of routes){
+                const baseline=await visit(live,route,width,height);
+                const before=await measure(baseline.page);await baseline.page.close();
+                const stage=await visit(origin,route,width,height);
+                const after=await measure(stage.page);
+                for(const key of ['cards','offers','links','cta','portrait','button','hero','header','ticker','menuLinks'])assert.deepEqual(after[key],before[key],route+' '+width+' '+key);
+                assert.equal(after.duplicateIds,0,route);
+                assert.ok(after.overflow<=Math.max(1,before.overflow),route+' '+width+' horizontal '+after.overflow);
+                if(route==='/instrumente-astrologie/'){assert.ok(after.overflow<=1,JSON.stringify({width,before,after}));assert.equal(after.titleOver,0);}
+                if(route==='/'||route.startsWith('/oferte/'))assert.equal(after.marquee,0,route);
+                if(route==='/'||route.startsWith('/oferte/')){
+                  assert.equal(after.legacyNodes,0,route);
+                  const sum=x=>Object.values(x).reduce((a,b)=>a+b,0);
+                  assert.ok(sum(after.legacy)<sum(before.legacy),JSON.stringify({route,width,before:before.legacy,after:after.legacy}));
+                  if(width===1440&&(route==='/'||route==='/oferte/'))console.log('LEGACY_REMAIN '+JSON.stringify({route,before:before.legacy,after:after.legacy}));
+                }
+                if(route.startsWith('/oferte/#'))assert.equal(after.offers.length,1);
+                const b=stage.page.locator('.av-shared-menu>button,#hamb').first();
+                if(await b.isVisible()){
+                  await b.click();
+                  const dlg=stage.page.locator('#av-shared-menu-panel[open],#menu.open').first();
+                  assert.ok(await dlg.isVisible(),route);
+                  const summary=dlg.locator('summary').first();
+                  if(await summary.isVisible()){await summary.click();assert.ok(await summary.evaluate(e=>e.parentElement.open));}
+                }
+                assert.equal(stage.errors.length,0,route+': '+stage.errors.join(' | '));
+                console.log('CLEANUP_OK '+JSON.stringify({route,width,overflow:[before.overflow,after.overflow],marquee:[before.marquee,after.marquee],styles:[before.styles,after.styles],cssPair:[before.pair,after.pair]}));
+                await stage.page.close();
+              }
+            }));
+          } finally {await browser.close();}
+          JS
