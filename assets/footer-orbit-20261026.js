@@ -26,7 +26,8 @@
     const l7x = document.createElement('link');
     l7x.id = 'av-l7x-live-css';
     l7x.rel = 'stylesheet';
-    l7x.href = '/assets/homepage-l7x-preview.css?v=20261026-live1';
+    const currentHeaderPath = location.pathname === '/' || /^\/oferte\/?$/.test(location.pathname);
+    l7x.href = currentHeaderPath ? '/assets/homepage-l7x-current-20261216.css' : '/assets/homepage-l7x-preview.css?v=20261026-live1';
     document.head.appendChild(l7x);
   }
   document.body.classList.add('av-l7x-preview');

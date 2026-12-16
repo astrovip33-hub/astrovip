@@ -151,7 +151,7 @@ jobs:
                 if(route==='/'||route.startsWith('/oferte/')){
                   assert.equal(after.legacyNodes,0,route);
                   const sum=x=>Object.values(x).reduce((a,b)=>a+b,0);
-                  assert.ok(sum(after.legacy)<sum(before.legacy),JSON.stringify({route,width,before:before.legacy,after:after.legacy}));
+                  assert.equal(sum(after.legacy),0,JSON.stringify({route,width,before:before.legacy,after:after.legacy}));
                   if(width===1440&&(route==='/'||route==='/oferte/'))console.log('LEGACY_REMAIN '+JSON.stringify({route,before:before.legacy,after:after.legacy}));
                 }
                 if(route.startsWith('/oferte/#'))assert.equal(after.offers.length,1);
