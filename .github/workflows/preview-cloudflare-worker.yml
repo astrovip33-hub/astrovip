@@ -27,12 +27,22 @@ jobs:
           npx --yes wrangler@latest deploy --config wrangler.preview.jsonc
       - run: |
           for i in $(seq 1 36); do
-            if curl -fsS -D /tmp/safir-headers "$PREVIEW_URL/?v=$GITHUB_SHA&try=$i" -o /tmp/safir-preview.html && grep -Fq 'White highlights across the homepage' /tmp/safir-preview.html && grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers; then break; fi
+            if curl -fsS -D /tmp/safir-headers "$PREVIEW_URL/?v=$GITHUB_SHA&try=$i" -o /tmp/safir-preview.html && grep -Fq 'Clear pearl edge below the sapphire hero' /tmp/safir-preview.html && grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers; then break; fi
             sleep 5
           done
-          grep -Fq 'White highlights across the homepage' /tmp/safir-preview.html
+          grep -Fq 'Clear pearl edge below the sapphire hero' /tmp/safir-preview.html
           grep -Eiq '^x-robots-tag:.*noindex' /tmp/safir-headers
           node scripts/verify-observator-safir-preview.mjs "$PREVIEW_URL"
+          python3 - <<'PY'
+          from PIL import Image
+          from statistics import median
+          for width in (360, 390, 1024, 1440):
+              img = Image.open(f'/tmp/safir-cards-{width}.png').convert('RGB')
+              samples = [min(img.getpixel((x, y))) for x in range(img.width//5, 2*img.width//5) for y in range(4, 10)]
+              level = median(samples)
+              print(f'{width}px: pearl top band brightness {level}/255')
+              assert level >= 229, f'{width}px: dark top band still covers the gallery'
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

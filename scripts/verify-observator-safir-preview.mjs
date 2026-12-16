@@ -7,7 +7,7 @@ for (const width of [360,390,1024,1440]) {
  const p=await browser.newPage({viewport:{width,height:width<500?740:900},hasTouch:width<500,isMobile:width<500,reducedMotion:'reduce'});
  const errs=[]; p.on('pageerror', e=>errs.push(e.message));
  let res;
- for(let i=0;i<5;i++){res=await p.goto(base+'/?v='+process.env.GITHUB_SHA+'&qa='+width+'-'+i);if(res.status()===200&&(await res.text()).includes('White highlights across the homepage'))break;}
+ for(let i=0;i<5;i++){res=await p.goto(base+'/?v='+process.env.GITHUB_SHA+'&qa='+width+'-'+i);if(res.status()===200&&(await res.text()).includes('Clear pearl edge below the sapphire hero'))break;}
  assert.equal(res.status(),200);
  const reject=p.getByRole('button',{name:'Respinge opționale'});
  if(await reject.isVisible()){ await reject.click(); await reject.waitFor({state:'hidden'}); }
