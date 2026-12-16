@@ -14,13 +14,17 @@ for (const width of [360,390,1024,1440]) {
  const metrics=await p.evaluate(()=>{
    const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height,r.bottom,r.right].map(Math.round);};
    const selector='#av-ultra-crystal .crgrid > a';
-   return {page:[innerWidth,document.documentElement.scrollWidth,innerHeight], hero:box('#av-orbit-hero'), title:box('.av-orbit-timed-title'), cta:box('.av-orbit-cta'), portrait:box('#av-orbit-hero .avobs-portrait'), cards:[...document.querySelectorAll(selector)].filter(a=>a.getBoundingClientRect().width>0).map(a=>a.getAttribute('href')), lang:document.querySelectorAll('#av-home-translations .av-langs-row:not([aria-hidden]) a').length, headers:document.querySelectorAll('header.top').length, view:box('.av-orbit-view'), legacy:['.av-orbit-signature','.av-orbit-copy','#av-home-hero-actions'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor), style:getComputedStyle(document.querySelector('#av-orbit-hero')).backgroundImage};
+   return {page:[innerWidth,document.documentElement.scrollWidth,innerHeight], hero:box('#av-orbit-hero'), title:box('.av-orbit-timed-title'), cta:box('.av-orbit-cta'), portrait:box('#av-orbit-hero .avobs-portrait'), fee:box('.av-hero-price-main'), priceText:box('.av-hero-price-main b'), cardTitle:document.querySelector('#av-ultra-crystal-title').textContent, clipping:[...document.querySelectorAll('.av-orbit-timed-title, #av-home-hero-actions, #av-ultra-crystal .crystal strong')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+1).map(el=>el.textContent), cards:[...document.querySelectorAll(selector)].filter(a=>a.getBoundingClientRect().width>0).map(a=>a.getAttribute('href')), lang:document.querySelectorAll('#av-home-translations .av-langs-row:not([aria-hidden]) a').length, headers:document.querySelectorAll('header.top').length, view:box('.av-orbit-view'), legacy:['.av-orbit-signature','.av-orbit-copy','#av-home-hero-actions'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor), style:getComputedStyle(document.querySelector('#av-orbit-hero')).backgroundImage};
  });
  console.log(width+': '+JSON.stringify(metrics));
  assert.equal(metrics.page[0],metrics.page[1],'page must not scroll horizontally');
  assert.ok(metrics.style.includes('45, 77, 126'),'sapphire gradient not applied');
  assert.ok(metrics.legacy.every(x=>x==='rgba(0, 0, 0, 0)'),'old title and CTA backgrounds must be transparent');
  assert.ok(metrics.hero[3]<(width<500?760:650),'polished hero should be more compact');
+ assert.equal(metrics.cardTitle,'Alege analiza ta');
+ assert.deepEqual(metrics.clipping,[]);
+ assert.ok(metrics.priceText[5]<width);
+ if(width>=1040)assert.ok(metrics.fee[0]>metrics.cta[5],'fee must align beside booking on wide desktop');
  assert.ok(metrics.cta[4]<metrics.page[2],'book button must be visible in first screen');
  assert.ok(metrics.portrait[2]>=120,'keep portrait intact and legible');
  assert.ok(metrics.title[5]<=width+1 && metrics.title[0]>=0);
