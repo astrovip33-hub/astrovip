@@ -169,6 +169,7 @@ export default {
           el.append(CASE_NAV_V8,{html:true});
         }})
         .on('#astrovip-footer .avf-shell',{element(el){el.append(PAYMENT_CTA,{html:true})}})
+        .on('.av-atlas-booking-action',{element(el){el.append('<a class="av-atlas-direct-pay" href="'+PAYMENT_URL+'">Plată directă cu cardul <span aria-hidden="true">↗</span></a>',{html:true})}})
         .on('head',{element(el){el.append(HOMEPAGE_CRITICAL+BRAND_HEADING_STYLE+PAYMENT_FOOTER_STYLE,{html:true})}})
         .on('body',{element(el){el.append('<script src="/assets/page-overrides-runtime.js?v=20261019-ssr3" defer></script><script src="/assets/vendor/astronomy-engine-2.1.19.min.js"></script><script src="/assets/home-planetary-strip-live.js?v=20261215-hero-chromatic"></script>'+PLANETARY_HOURS_SCRIPT,{html:true})}})
         .on('script[src^="/assets/ux-refresh-20261008.js"]',{element(el){el.setAttribute('src','/assets/ux-refresh-20261008.js?v=20261215-menu-compact')}})

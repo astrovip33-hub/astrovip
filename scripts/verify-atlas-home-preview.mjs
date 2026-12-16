@@ -31,9 +31,15 @@ try{
   assert.equal(metrics.contact,4);
   assert.ok(metrics.cover.includes('infiintare-firma-2016'));
   assert.equal(await p.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
-  assert.ok(await p.locator('.av-atlas-booking a').isVisible());
-  assert.equal(await p.locator('.av-atlas-booking a').getAttribute('href'),'/booking/');
+  assert.ok(await p.locator('.av-atlas-booking a[href="/booking/"]').isVisible());
+  assert.ok(await p.locator('.av-atlas-booking .av-atlas-direct-pay').isVisible());
+  assert.match(await p.locator('.av-atlas-direct-pay').getAttribute('href'),/^https:\/\/buy\.stripe\.com\//);
+  assert.ok(await p.locator('#av-home-reviews a').isVisible());
+  assert.ok(!(await p.locator('#av-home-payment-cta').isVisible()));
   assert.equal(await p.locator('#bookingForm').count(),1);
+  await p.locator('#av-home-reviews').scrollIntoViewIfNeeded();
+  await p.locator('#contact').scrollIntoViewIfNeeded();
+  await p.evaluate(()=>scrollTo(0,0));
   await p.screenshot({path:'/tmp/safir-atlas-full-'+width+'.png',fullPage:true});
   await p.screenshot({path:'/tmp/safir-atlas-hero-'+width+'.png'});
   const details=p.locator('#intrebari-frecvente details').first();

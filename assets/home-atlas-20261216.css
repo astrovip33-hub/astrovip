@@ -217,3 +217,27 @@ body.av-atlas-home :is(main,#contact,#av-home-translations) :is(a,button,summary
  html body.av-atlas-home #contact.av-contact-hub .av-contact-hub__inner{grid-template-columns:minmax(0,1fr)!important}
  html body.av-atlas-home #contact.av-contact-hub .av-contact-hub__actions{grid-column:1;grid-row:auto}
 }
+
+/* Atlas keeps both booking routes together; the same checkout stays in place. */
+html body.av-atlas-home #av-home-payment-cta.av-home-paybar{display:none!important}
+html body.av-atlas-home .av-mobile-sticky[aria-label="Acțiuni rapide AstroVip"]{display:none!important}
+html body.av-atlas-home #top #cine-analizeaza-harta :is(.av-trust-path,.av-atlas-evidence,.av-atlas-evidence-side,#av-home-reviews){
+ content-visibility:visible!important;contain-intrinsic-size:none!important;min-height:0!important;
+}
+html body.av-atlas-home #top #cine-analizeaza-harta #av-home-reviews{
+ display:block!important;visibility:visible!important;opacity:1!important;transform:none!important;height:auto!important;max-height:none!important;
+}
+html body.av-atlas-home #top :is(.av-atlas-section-head,.av-atlas-reading) h2{
+ background:transparent!important;box-shadow:none!important;border:0!important;
+}
+html body.av-atlas-home #top .av-atlas-booking-action a.av-atlas-direct-pay{
+ background:none!important;color:var(--atlas-metal)!important;box-shadow:none!important;padding:0!important;
+ text-decoration:underline!important;text-underline-offset:4px;
+}
+html body.av-atlas-home #contact#contact.av-contact-hub .av-contact-hub__inner{
+ padding:clamp(12px,2.1vw,25px)!important;
+}
+@media(max-width:820px){
+ html.av-ultra-home-production body.av-atlas-home main#top{background:#0b1528!important}
+ html body.av-atlas-home #top #cine-analizeaza-harta .av-atlas-evidence-side{grid-auto-rows:auto!important;align-content:start!important}
+}
