@@ -7,7 +7,7 @@ for (const width of [360,390,1024,1440]) {
  const p=await browser.newPage({viewport:{width,height:width<500?740:900},hasTouch:width<500,isMobile:width<500,reducedMotion:'reduce'});
  const errs=[]; p.on('pageerror', e=>errs.push(e.message));
  let res;
- for(let i=0;i<5;i++){res=await p.goto(base+'/?v='+process.env.GITHUB_SHA+'&qa='+width+'-'+i);if(res.status()===200)break;}
+ for(let i=0;i<5;i++){res=await p.goto(base+'/?v='+process.env.GITHUB_SHA+'&qa='+width+'-'+i);if(res.status()===200&&(await res.text()).includes('#345d90'))break;}
  assert.equal(res.status(),200);
  const reject=p.getByRole('button',{name:'Respinge opționale'});
  if(await reject.isVisible()){ await reject.click(); await reject.waitFor({state:'hidden'}); }
@@ -18,7 +18,7 @@ for (const width of [360,390,1024,1440]) {
  });
  console.log(width+': '+JSON.stringify(metrics));
  assert.equal(metrics.page[0],metrics.page[1],'page must not scroll horizontally');
- assert.ok(metrics.style.includes('27, 56, 95'),'sapphire gradient not applied');
+ assert.ok(metrics.style.includes('52, 93, 144'),'sapphire gradient not applied');
  assert.ok(metrics.legacy.every(x=>x==='rgba(0, 0, 0, 0)'),'old title and CTA backgrounds must be transparent');
  assert.ok(metrics.hero[3]<(width<500?760:650),'polished hero should be more compact');
  assert.equal(metrics.cardTitle,'Alege analiza ta');
