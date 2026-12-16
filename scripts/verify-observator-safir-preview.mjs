@@ -1,0 +1,34 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+const base=process.argv[2]; 
+const browser=await chromium.launch();
+try {
+for (const width of [360,390,1024,1440]) {
+ const p=await browser.newPage({viewport:{width,height:width<500?740:900},hasTouch:width<500,isMobile:width<500,reducedMotion:'reduce'});
+ const errs=[]; p.on('pageerror', e=>errs.push(e.message));
+ let res;
+ for(let i=0;i<5;i++){res=await p.goto(base+'/?v='+process.env.GITHUB_SHA+'&qa='+width+'-'+i);if(res.status()===200)break;}
+ assert.equal(res.status(),200);
+ const metrics=await p.evaluate(()=>{
+   const box=s=>{const r=document.querySelector(s).getBoundingClientRect();return [r.x,r.y,r.width,r.height,r.bottom,r.right].map(Math.round);};
+   const selector='#av-ultra-crystal .crgrid > a';
+   return {page:[innerWidth,document.documentElement.scrollWidth,innerHeight], hero:box('#av-orbit-hero'), title:box('.av-orbit-timed-title'), cta:box('.av-orbit-cta'), portrait:box('#av-orbit-hero .avobs-portrait'), cards:[...document.querySelectorAll(selector)].filter(a=>a.getBoundingClientRect().width>0).map(a=>a.getAttribute('href')), lang:document.querySelectorAll('#av-home-translations .av-langs-row:not([aria-hidden]) a').length, headers:document.querySelectorAll('header.top').length, view:box('.av-orbit-view'), style:getComputedStyle(document.querySelector('#av-orbit-hero')).backgroundImage};
+ });
+ console.log(width+': '+JSON.stringify(metrics));
+ assert.equal(metrics.page[0],metrics.page[1],'page must not scroll horizontally');
+ assert.ok(metrics.style.includes('45, 77, 126'),'sapphire gradient not applied');
+ assert.ok(metrics.cta[4]<metrics.page[2],'book button must be visible in first screen');
+ assert.ok(metrics.portrait[2]>=120,'keep portrait intact and legible');
+ assert.ok(metrics.title[5]<=width+1 && metrics.title[0]>=0);
+ assert.equal(metrics.cards.length,width<500?4:9);
+ assert.equal(metrics.cards[0],'/oferte/#analiza-natal');
+ assert.equal(metrics.lang,6);
+ assert.equal(metrics.headers,1);
+ assert.equal(await p.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
+ assert.deepEqual(errs,[]);
+ await p.screenshot({path:'/tmp/safir-hero-'+width+'.png'});
+ const cards=p.locator('#av-ultra-crystal'); await cards.scrollIntoViewIfNeeded();
+ await cards.screenshot({path:'/tmp/safir-cards-'+width+'.png'});
+ await p.close();
+}
+}finally{await browser.close();}
