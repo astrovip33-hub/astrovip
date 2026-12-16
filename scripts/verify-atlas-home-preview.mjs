@@ -31,6 +31,8 @@ try{
   assert.equal(metrics.contact,4);
   assert.ok(metrics.cover.includes('infiintare-firma-2016'));
   assert.equal(await p.locator('.av-orbit-cta').getAttribute('href'),'/booking/');
+  assert.ok(await p.locator('.av-atlas-booking a').isVisible());
+  assert.equal(await p.locator('.av-atlas-booking a').getAttribute('href'),'/booking/');
   assert.equal(await p.locator('#bookingForm').count(),1);
   await p.screenshot({path:'/tmp/safir-atlas-full-'+width+'.png',fullPage:true});
   await p.screenshot({path:'/tmp/safir-atlas-hero-'+width+'.png'});

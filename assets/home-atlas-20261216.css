@@ -134,15 +134,21 @@ html body.av-atlas-home #top #cine-analizeaza-harta .av-trust-next{
  margin-top:17px!important;padding:9px 0!important;border:0!important;background:none!important;box-shadow:none!important;
 }
 /* Booking and the utility sections form the closing chapter. */
-html body.av-atlas-home #top #programari{
- background:linear-gradient(110deg,#142b47,#0c192e)!important;border-block:1px solid var(--atlas-rule)!important;
- padding:clamp(22px,4.5vw,60px) 0!important;
+
+html body.av-atlas-home #top>.av-atlas-booking{
+ display:block!important;width:100%!important;max-width:none!important;margin:0!important;
+ background:linear-gradient(112deg,#183653,#11253d 60%,#122840)!important;border-block:1px solid var(--atlas-rule)!important;
+ padding:clamp(20px,3.8vw,48px) 0!important;box-shadow:none!important;border-radius:0!important;height:auto!important;
 }
-html body.av-atlas-home #top #programari>.wrap{width:var(--atlas-width)!important}
-html body.av-atlas-home #top #programari .av-checkout-head{padding-inline:0!important}
-html body.av-atlas-home #top #programari .av-checkout-head h2{
- color:var(--atlas-light)!important;font:500 clamp(27px,4vw,50px)/1.03 Georgia,serif!important;text-shadow:none!important;
+.av-atlas-booking-inner{width:var(--atlas-width);margin:auto;display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 36px}
+body.av-atlas-home #top .av-atlas-booking-inner h2{
+ color:var(--atlas-light)!important;font:500 clamp(31px,4.2vw,53px)/1.01 Georgia,serif!important;letter-spacing:-.035em!important;margin:0!important;text-shadow:none!important;
 }
+.av-atlas-booking-inner p:not(.av-atlas-index){color:var(--atlas-soft);font:500 14px/1.45 system-ui,sans-serif;margin:7px 0 0}
+.av-atlas-booking-action{display:grid;gap:6px;justify-items:start}
+.av-atlas-booking-action strong{color:var(--atlas-light);font-size:23px}
+.av-atlas-booking-action a{display:inline-flex;min-height:44px;align-items:center;gap:14px;background:#eddbc0;color:#142741!important;border-radius:6px;padding:8px 13px;font:700 14px/1.3 system-ui,sans-serif}
+.av-atlas-booking-action a:hover{background:#ffecd0}
 html body.av-atlas-home #top .av-atlas-reading{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,5vw,76px)}
 html body.av-atlas-home #top .av-atlas-reading>section{
  width:100%!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;
