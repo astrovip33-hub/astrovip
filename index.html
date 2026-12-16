@@ -1039,7 +1039,7 @@ html body #top #av-ultra-crystal[data-av-safir-cards] .av-home-all-offers{backgr
 /* Pearl gallery: contrast with the surrounding sapphire homepage. */
 html body #top #av-ultra-crystal[data-av-safir-cards][data-av-pearl-gallery]{
   margin-block:clamp(16px,2.4vw,36px);
-  padding:clamp(18px,3vw,39px) clamp(14px,3vw,43px)!important;
+  padding:clamp(18px,3vw,39px) clamp(13px,3vw,43px);
   border:1px solid #d5c6a9;
   border-radius:clamp(15px,2vw,26px);
   color:#112947;
@@ -1051,6 +1051,11 @@ html body #top #av-ultra-crystal[data-av-safir-cards][data-av-pearl-gallery] .av
 html body #top #av-ultra-crystal[data-av-safir-cards][data-av-pearl-gallery] .av-home-choice-lead{color:#34445c!important}
 html body #top #av-ultra-crystal[data-av-pearl-gallery] .av-home-all-offers{background:#152e50!important;color:#fff0d2!important;border-color:#927541!important;box-shadow:none}
 html body #top #av-ultra-crystal[data-av-pearl-gallery] .crgrid>.crystal:focus-visible{outline:2px solid #354d73!important;outline-offset:3px}
+@media(max-width:820px){
+  html body #top #av-ultra-crystal[data-av-pearl-gallery] {--av-pearl-inset:14px}
+  html body #top #av-ultra-crystal[data-av-pearl-gallery] > :is(h2,.av-home-eyebrow,.av-home-choice-lead,.av-home-all-offers) {margin-inline:var(--av-pearl-inset)!important}
+  html body #top #av-ultra-crystal[data-av-pearl-gallery] > .crgrid {width:calc(100% - var(--av-pearl-inset)*2)!important;max-width:none!important;margin-inline:var(--av-pearl-inset)!important}
+}
 </style>
 </head>
 <body class="av-ux-refresh av-motion-live"><div id="av-consent" class="av-consent" role="dialog" aria-modal="true" aria-labelledby="av-consent-title"><div class="av-consent__inner"><h2 class="av-consent__title" id="av-consent-title">Confidențialitate și cookie-uri</h2><p class="av-consent__text">Folosim stocarea strict necesară pentru funcționarea site-ului. Cu acordul tău, putem permite măsurarea audienței și servicii Google de publicitate/personalizare. Poți refuza opționalele fără să pierzi accesul la site. <a href="/politica-cookie/">Detalii</a>.</p><div class="av-consent__prefs" id="av-consent-prefs" hidden><label class="av-consent__row"><span><strong>Necesare</strong><small>Securitate și funcționare de bază. Mereu active.</small></span><input class="av-consent__switch" type="checkbox" checked disabled aria-label="Cookie-uri necesare active"></label><label class="av-consent__row"><span><strong>Analiză</strong><small>Măsurarea traficului și performanței.</small></span><input class="av-consent__switch" id="av-consent-analytics" type="checkbox"></label><label class="av-consent__row"><span><strong>Publicitate și personalizare</strong><small>Google Ads, date pentru reclame și personalizare, dacă vor fi activate.</small></span><input class="av-consent__switch" id="av-consent-ads" type="checkbox"></label><button type="button" id="av-consent-save">Salvează selecția</button></div><div class="av-consent__actions"><button class="av-consent__reject" type="button" id="av-consent-reject">Respinge opționale</button><button type="button" id="av-consent-custom">Personalizează</button><button class="av-consent__accept" type="button" id="av-consent-accept">Acceptă toate</button></div></div></div><a class="skip-link" href="#top">Sari la conținut</a>
