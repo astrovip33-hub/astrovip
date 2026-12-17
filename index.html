@@ -1886,6 +1886,17 @@ html.av-ultra-home-production body.av-ux-refresh header#av-site-header.top[data-
 }
 }
 </style>
+<style id="av-submenu-full-width-20261217">
+@media(max-width:820px){
+html body header#av-site-header.top nav#menu#menu#menu.menu.open>details[open]{grid-column:1/-1!important;width:100%!important;max-width:none!important;min-width:0!important;align-self:stretch!important;justify-self:stretch!important}
+html body header#av-site-header.top nav#menu#menu#menu.menu.open details[open]>div{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-auto-rows:auto!important;align-content:start!important;justify-items:stretch!important;width:100%!important;max-width:none!important;min-width:0!important;height:auto!important;min-height:0!important;gap:8px!important;box-sizing:border-box!important}
+html body header#av-site-header.top nav#menu#menu#menu.menu.open details[open]>div>a{grid-column:1/-1!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;justify-self:stretch!important;white-space:normal!important}
+html body header#av-site-header.top nav#menu#menu#menu.menu.open details:not([open])>div{display:none!important}
+}
+</style>
+<script id="av-submenu-single-open-20261217">
+document.addEventListener('toggle',function(e){var d=e.target;if(!(d instanceof HTMLDetailsElement)||!d.open||!window.matchMedia('(max-width:820px)').matches||!d.matches('#menu.open > details'))return;Array.from(d.parentElement.children).forEach(function(s){if(s!==d&&s instanceof HTMLDetailsElement&&s.open)s.open=false;});},true);
+</script>
 </body>
 </html>
 
