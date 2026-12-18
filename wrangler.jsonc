@@ -15,7 +15,30 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
-    "run_worker_first": true
+    "run_worker_first": [
+      "/*",
+      "!/assets/booking-bridge-20261007.js",
+      "!/assets/ux-refresh-20261008.js",
+      "!/assets/page-editor-runtime.js",
+      "!/assets/astrovip-design-system-v11.css",
+      "!/assets/premium-v11/main.js",
+      "!/sw.js",
+      "!/assets/knowledge-premium.css",
+      "!/assets/academy-neon.css",
+      "!/assets/consent-v2.js",
+      "!/assets/consent-v2.css",
+      "!/assets/premium-v11/chunks/*.js",
+      "!/assets/astrovip-hero-current.mp4",
+      "!/assets/1000049884-lcp.webp",
+      "!/assets/hero-final-static.webp",
+      "!/assets/hero-vivid-desktop.avif",
+      "!/assets/hero-vivid-mobile.avif",
+      "!/assets/astrovip-hero-lux-clean-20260922.webp",
+      "!/assets/astrovip-hero-lux-clean-20260922-640.webp",
+      "!/assets/astrovip-hero-lux-clean-20260922-960.webp",
+      "!/assets/astrovip-hero-desktop-final-20261002.avif",
+      "!/assets/astrovip-hero-premium-mobile-20261001.webp"
+    ]
   },
   "vars": {
     "GSC_SITE_URL": "sc-domain:astrovip.ro",
