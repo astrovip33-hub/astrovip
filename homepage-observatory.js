@@ -290,25 +290,43 @@ html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site
 
 
 @media(forced-colors:active){html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open{background:Canvas!important;animation:none}}
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])){height:auto!important;grid-template-rows:44px repeat(7,clamp(44px,6.8dvh,54px))!important;align-items:stretch!important;row-gap:7px!important;column-gap:8px!important}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])){height:auto!important;grid-template-rows:44px repeat(7,minmax(52px,auto))!important;align-items:stretch!important;row-gap:7px!important;column-gap:8px!important}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>details{min-height:0!important}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open :is(a,summary)[data-av-menu-topic]{--av-cell-hue:#76d5ff}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open :is(a,summary):is([data-av-menu-topic="loto"],[data-av-menu-topic="tarife"],[data-av-menu-topic="horoscop"]){--av-cell-hue:#f8cc84}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open :is(a,summary):is([data-av-menu-topic="astrologie"],[data-av-menu-topic="laborator"],[data-av-menu-topic="resurse"]){--av-cell-hue:#c7a6ff}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open :is(a,summary):is([data-av-menu-topic="sport"],[data-av-menu-topic="numerologie"],[data-av-menu-topic="midpoint"]){--av-cell-hue:#71efdc}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open :is(a,summary):is([data-av-menu-topic="contact"],[data-av-menu-topic="despre"]){--av-cell-hue:#f4afd3}
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>a.av-menu-method-card,html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>details>summary.av-menu-method-card{
-  --av-holographic-cell:1;--av-jewel-menu:1;align-self:stretch!important;min-height:44px!important;height:100%!important;
-  padding:5px 7px!important;justify-content:space-between!important;gap:3px!important;text-align:left!important;
-  border-radius:7px 15px 7px 15px!important;border:1px solid color-mix(in srgb,var(--av-cell-hue,#76d5ff) 56%,#15243d)!important;border-top-color:var(--av-cell-hue,#76d5ff)!important;border-left:2px solid var(--av-cell-hue,#76d5ff)!important;
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>a.av-menu-method-card,html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>details>summary.av-menu-method-card,html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>a.av-menu-method-card,html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>details>summary.av-menu-method-card{
+  --av-holographic-cell:1;--av-jewel-menu:1;--av-menu-separated-art:1;
+  box-sizing:border-box!important;display:grid!important;grid-template-columns:clamp(34px,10vw,43px) minmax(0,1fr)!important;align-items:center!important;align-self:stretch!important;
+  min-width:0!important;min-height:52px!important;height:auto!important;padding:7px 8px!important;column-gap:9px!important;row-gap:0!important;text-align:left!important;
+  border-radius:12px!important;border:1px solid color-mix(in srgb,var(--av-cell-hue,#76d5ff) 46%,#263d5e)!important;
   color:#fff9ed!important;-webkit-text-fill-color:#fff9ed!important;
-  background:linear-gradient(90deg,#080f22 0%,#101b31f5 36%,#1025359c 72%,#09142448 100%),linear-gradient(137deg,#111d39 22%,color-mix(in srgb,var(--av-cell-hue,#76d5ff) 60%,#12264a) 81%,#142642 100%)!important;
-  box-shadow:inset 0 1px 0 #e7f2ff24,inset 0 -7px 12px #080f2570,0 2px 6px #03081666!important;isolation:isolate!important;overflow:hidden!important;
+  background:linear-gradient(145deg,#244568,#111f36 60%,#0b172b)!important;
+  box-shadow:inset 0 1px 0 #e7f2ff24,0 3px 8px #03081666!important;isolation:isolate!important;overflow:hidden!important;
 }
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])) .av-menu-method-card::before{content:""!important;display:block!important;position:absolute!important;inset:2px 4px auto auto!important;width:44%!important;height:13px!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent 9%,var(--av-cell-hue,#76d5ff) 10%,var(--av-cell-hue,#76d5ff) 94%,transparent 95%) right top/67% 1px no-repeat,linear-gradient(143deg,transparent 41%,var(--av-cell-hue,#76d5ff) 47%,transparent 54%) right 2px/45% 11px no-repeat!important;opacity:.72!important;pointer-events:none!important;z-index:2!important}
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])) .av-menu-method-card>.av-menu-method-art{position:absolute!important;inset:0 0 0 auto!important;width:58%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;opacity:.64!important;mask-image:linear-gradient(to right,transparent,#000 45%)!important;pointer-events:none!important;z-index:0!important}
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])) .av-menu-method-card>span{display:block!important;position:relative!important;z-index:2!important;min-width:0!important;max-width:72%!important;color:#fff9ed!important;-webkit-text-fill-color:#fff9ed!important;text-shadow:0 1px 2px #030713,1px 0 3px #030713!important;text-align:left!important}
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>details>summary.av-menu-method-card::after{position:relative!important;z-index:2!important;flex:0 0 16px!important;margin-left:auto!important}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>details>summary.av-menu-method-card,html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open]))>details>summary.av-menu-method-card{grid-template-columns:clamp(34px,10vw,43px) minmax(0,1fr) 15px!important;column-gap:8px!important}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>a.av-menu-method-card::before,html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>details>summary.av-menu-method-card::before{content:none!important;display:none!important}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open .av-menu-method-card>.av-menu-method-art{
+  display:block!important;position:static!important;inset:auto!important;grid-column:1;grid-row:1;
+  box-sizing:border-box!important;width:100%!important;height:34px!important;max-width:100%!important;max-height:none!important;
+  margin:0!important;object-fit:contain!important;object-position:center!important;opacity:1!important;mask-image:none!important;
+  padding:2px!important;border:1px solid color-mix(in srgb,var(--av-cell-hue,#76d5ff) 60%,#263d5e)!important;border-radius:8px!important;
+  background:#07162e!important;box-shadow:0 0 8px #7bbcff20!important;pointer-events:none!important;z-index:auto!important;
+}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open .av-menu-method-card>span{
+  display:block!important;position:static!important;grid-column:2;grid-row:1;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;color:#fff9ed!important;-webkit-text-fill-color:#fff9ed!important;text-shadow:none!important;
+  text-align:left!important;font-size:clamp(11.5px,3.35vw,13.5px)!important;font-weight:720!important;line-height:1.24!important;letter-spacing:0!important;
+  white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important;hyphens:none!important;
+}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>details>summary.av-menu-method-card::after{
+  position:static!important;grid-column:3;grid-row:1;justify-self:center!important;align-self:center!important;width:15px!important;height:19px!important;
+  margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#8cffb8!important;-webkit-text-fill-color:#8cffb8!important;font-size:19px!important;
+}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open>details[open]>summary.av-menu-method-card::after{color:#ff9797!important;-webkit-text-fill-color:#ff9797!important}
+
 
 
 
@@ -316,9 +334,9 @@ html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site
 
 @media(forced-colors:active){html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]:has(nav#menu.menu.open) .av-pro-backdrop:not([hidden]){background:Canvas!important}}
 
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])) .av-menu-method-card>span{hyphens:none!important;overflow-wrap:normal!important;word-break:normal!important}
+
 @media(min-height:550px) and (forced-colors:none){
-html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])){--av-mobile-fit-footer:1;grid-template-rows:44px repeat(7,minmax(44px,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 190px) / 7)))!important}
+html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] nav#menu#menu#menu.menu.open:not(:has(>details[open])){--av-mobile-fit-footer:1;grid-template-rows:44px repeat(7,minmax(max(52px,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 190px) / 7)),auto))!important}
 html.av-ultra-home-production body.av-ux-refresh:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"]:has(nav#menu.menu.open):not(:has(nav#menu.menu.open>details[open])) .av-pro-backdrop:not([hidden])::after{
   --av-mobile-astral-compass:1;--av-menu-footer-strip:1;content:""!important;display:block!important;position:absolute!important;pointer-events:none!important;
   left:50%!important;transform:translateX(-50%)!important;bottom:calc(env(safe-area-inset-bottom,0px) + 13px)!important;
