@@ -140,7 +140,7 @@ html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[da
 /* Future alloy wordmark and three precision menu strokes. */
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header.top[data-av-portal="reference-v2"] a.brand.av-brand-premium .av-header-wordmark{
  font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-style:normal!important;font-weight:840!important;letter-spacing:-.072em!important;
- color:#ffe89a!important;background:linear-gradient(95deg,#ffe89a 0%,#e0bd54 48%,#f3d577 70%,#78c9ef 87%,#c6f1ff 100%)!important;
+ color:#ffe89a!important;background:linear-gradient(100deg,#ffe89a 0%,#e3bd54 15%,#a7def3 34%,#f5d477 52%,#82c8f0 72%,#ffe89a 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent!important;
  text-transform:none!important;text-shadow:none!important;filter:drop-shadow(0 1px 0 #957240) drop-shadow(0 0 6px #f6dbab30)!important;
 }
