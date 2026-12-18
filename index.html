@@ -1358,12 +1358,12 @@ if(launcher){
     document.head.appendChild(s);
   });
   const start=async()=>{
-    if(started)return;
+    if(started||!document.querySelector('.av-planet-hero-strip [data-planet-ticker][data-include-angles]'))return;
     started=true;
     try{
-      await load("/assets/vendor/astronomy-engine-2.1.19.min.js");
+      if(!window.Astronomy)await load("/assets/vendor/astronomy-engine-2.1.19.min.js");
       await load("/assets/koch-houses.js?v=20260927-koch1");
-      await load("/assets/planetary-hero-bucharest-live.js?v=20260927-ascmc1");
+      await load("/assets/planetary-hero-bucharest-live.js?v=20261218-snapshot");
     }catch(e){}
   };
   if(document.readyState==="complete")setTimeout(start,0);
