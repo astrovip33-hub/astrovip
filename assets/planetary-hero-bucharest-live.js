@@ -83,7 +83,7 @@
       '</div>';
       el.setAttribute('tabindex','0');
       el.setAttribute('aria-label','Pozițiile planetelor, Ascendentul și Mijlocul Cerului pentru București');
-      el.setAttribute('title','ASC și MC live · Koch · București 44.4268° N, 26.1025° E');
+      el.setAttribute('title','ASC și MC la accesare · Koch · București 44.4268° N, 26.1025° E');
       const first=el.querySelector('.planet-sequence');
       if(first){
         const width=first.getBoundingClientRect().width;
@@ -97,8 +97,7 @@
     const ready=()=>{
       if(window.Astronomy&&window.AstroVipKoch){
         render();
-        setInterval(()=>{if(!document.hidden)render();},60000);
-        document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
+        // Snapshot calculated once per page visit; no periodic recalculation.
       }else if(tries++<80){
         setTimeout(ready,150);
       }
