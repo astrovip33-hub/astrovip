@@ -5,6 +5,7 @@ import { OBSERVATORY_HTML, OBSERVATORY_PORTAL_ART, OBSERVATORY_STYLE } from './h
 import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 
 const ROYAL_BRAND_ART = '<img src="/assets/astrovip-neural-9000.webp" width="720" height="240" alt="AstroVip" class="av-royal-brand-img" decoding="async">';
+const QUANTUM_HEADER_ART = ROYAL_BRAND_ART.replace('/assets/astrovip-neural-9000.webp', '/assets/astrovip-quantum-violet.webp');
 const ROYAL_BRAND_STYLE = `<style id="av-royal-brand-global">
 /* Clean, frameless header branding; keep the header background, layout and menu cards. */
 html body header#av-site-header#av-site-header :is(a.brand.av-brand-premium,.av-header-lockup,.av-header-wordmark,.av-header-descriptor),
@@ -42,6 +43,40 @@ html body .av-royal-booking-brand{display:inline-flex!important;align-items:cent
  html body header .av-shared-menu{align-self:center!important;margin-block:0!important}
  html body header#av-site-header#av-site-header a.brand.av-brand-premium .av-header-lockup{justify-content:center!important;gap:0!important}
  html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb){align-self:center!important;margin-block:0!important}
+}
+
+/* Quantum Violet: approved header concept, without altering Hero or open menu. */
+html body header#av-site-header#av-site-header.top,
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"],
+html body header:has(a[data-av-royal-brand]):not(#astrovip-footer){
+ background:linear-gradient(90deg,#941cff,#5d49f4 39%,#00e9ff 78%) bottom/100% 2px no-repeat,radial-gradient(ellipse at 48% 67%,#36129d 0%,transparent 55%),linear-gradient(108deg,#10042e 0%,#1a0758 43%,#060b62 100%)!important;
+ border-bottom:0!important;box-shadow:none!important;
+}
+html body header#av-site-header#av-site-header>.avobs-portal-vector{display:none!important}
+html body header#av-site-header#av-site-header>.wrap.nav.av-header-row{background:transparent!important;box-shadow:none!important}
+html body header#av-site-header#av-site-header .av-header-descriptor{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:system-ui,-apple-system,"Segoe UI",sans-serif!important;font-weight:500!important;letter-spacing:.085em!important;text-transform:uppercase!important;text-shadow:none!important;
+}
+@media(min-width:821px){
+ html body header#av-site-header#av-site-header .av-header-row>.av-header-descriptor{font-size:clamp(12px,1.35vw,23px)!important;letter-spacing:.09em!important;max-width:56vw!important}
+}
+html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb) .hamb-lines .hamb-line,
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines .hamb-line{
+ background:#f7f5ff!important;box-shadow:none!important;
+}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb[aria-expanded="false"] .hamb-lines .hamb-line{
+ width:27px!important;max-width:27px!important;left:0!important;
+}
+html body header .av-shared-menu>button{color:#f7f5ff!important}
+@media(max-width:820px){
+ html body header#av-site-header#av-site-header .av-header-descriptor{display:none!important;visibility:hidden!important}
+}
+@media(forced-colors:active){
+ html body header#av-site-header#av-site-header.top,
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"],
+ html body header:has(a[data-av-royal-brand]):not(#astrovip-footer){background:Canvas!important;border-bottom:1px solid CanvasText!important}
+ html body header#av-site-header#av-site-header .av-header-descriptor{color:CanvasText!important;-webkit-text-fill-color:CanvasText!important}
+ html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb) .hamb-lines .hamb-line{background:ButtonText!important}
 }
 
 </style>`;
@@ -231,7 +266,7 @@ export default {
     // One static, cacheable approved signature across Romanian and translated headers.
     const mountRoyalBrand = { element(element) {
       element.setAttribute('data-av-royal-brand', '1');
-      element.setInnerContent(ROYAL_BRAND_ART, {html:true});
+      element.setInnerContent(QUANTUM_HEADER_ART, {html:true});
     } };
     rewriter.on('head', {element(element) {element.append(ROYAL_BRAND_STYLE, {html:true});}});
     rewriter.on('header .av-header-wordmark', mountRoyalBrand);
@@ -239,9 +274,12 @@ export default {
       'header a.brand[href="/"]:not(.av-brand-premium)',
       'header a.guide-brand[href="/"]', 'header a.kb-brand[href="/"]',
       'header a.av-brand[href="/"]', 'header a.avx-brand[href="/"]',
-      'header a.logo[href="/"]', 'footer a.footer-brand[href="/"]',
-      'footer a.footer-logo[href="/"]'
+      'header a.logo[href="/"]'
     ]) rewriter.on(selector, mountRoyalBrand);
+    for (const selector of ['footer a.footer-brand[href="/"]','footer a.footer-logo[href="/"]']) rewriter.on(selector, { element(element) {
+      element.setAttribute('data-av-royal-brand','1');
+      element.setInnerContent(ROYAL_BRAND_ART,{html:true});
+    } });
     rewriter.on('footer#astrovip-footer .avf-shell', {element(element) {
       element.prepend('<a class="av-royal-footer-brand" href="/" aria-label="AstroVip – Acasă">' + ROYAL_BRAND_ART + '</a>', {html:true});
     }});
