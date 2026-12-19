@@ -4,8 +4,8 @@ import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
 import { OBSERVATORY_HTML, OBSERVATORY_STYLE } from './homepage-observatory.js';
 import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 
-const ROYAL_BRAND_ART = '<img src="/assets/astrovip-neural-9000.webp" width="720" height="240" alt="AstroVip" class="av-royal-brand-img" decoding="async">';
-const SAPPHIRE_HEADER_ART = '<span class="av-sapphire-wordmark">AstroVip</span>';
+const ROYAL_BRAND_ART = '<span class="av-unified-sapphire-logo" role="img" aria-label="AstroVip">AstroVip</span>';
+const SAPPHIRE_HEADER_ART = ROYAL_BRAND_ART;
 const ROYAL_BRAND_STYLE = `<style id="av-royal-brand-global">
 /* Clean, frameless header branding; keep the header background, layout and menu cards. */
 html body header#av-site-header#av-site-header :is(a.brand.av-brand-premium,.av-header-lockup,.av-header-wordmark,.av-header-descriptor),
@@ -27,16 +27,18 @@ html body header .av-shared-menu>button:focus-visible,
 html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb):focus-visible{
  outline:2px solid #f5d992!important;outline-offset:3px!important;
 }
-html body .av-royal-brand-img{display:block!important;box-sizing:border-box!important;width:clamp(150px,16vw,188px)!important;height:auto!important;max-width:100%!important;max-height:62px!important;object-fit:contain!important;object-position:left center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;opacity:1!important;visibility:visible!important;filter:none!important;flex:0 1 auto!important;vertical-align:middle!important}
-html body header .av-header-wordmark[data-av-royal-brand]{display:block!important;max-width:100%!important;line-height:1!important;letter-spacing:normal!important;transform:none!important}
+/* Same cropped artwork used in the approved home header, with no rectangular tile. */
+html body .av-unified-sapphire-logo{box-sizing:border-box!important;display:inline-block!important;position:relative!important;flex:0 0 auto!important;width:clamp(130px,13vw,165px)!important;max-width:100%!important;height:auto!important;aspect-ratio:130/42!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;line-height:1!important;font-size:0!important;color:transparent!important;background:url('/assets/astrovip-sapphire-minimal-20261219.webp') 7.407% 25.18%/307.692% auto no-repeat!important;clip-path:polygon(13% 5%,100% 5%,100% 98%,1% 98%,1% 55%,6% 31%);mask-image:linear-gradient(90deg,transparent 0%,#000 7%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0%,#000 19%,#000 79%,transparent 100%);mask-composite:intersect;mix-blend-mode:lighten;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;vertical-align:middle!important}
+html body header .av-header-wordmark[data-av-royal-brand]{display:block!important;max-width:100%!important;line-height:1!important;letter-spacing:normal!important;transform:none!important;background:transparent!important}
 html body header a[data-av-royal-brand]{display:flex!important;align-items:center!important;min-width:0!important;flex-shrink:1!important}
+html body header a[data-av-royal-brand]::before,html body header a[data-av-royal-brand]::after{content:none!important;display:none!important}
 html body .av-royal-footer-brand{display:flex!important;justify-content:center!important;align-items:center!important;margin:0 auto 10px!important;width:fit-content!important;max-width:100%!important}
-html body .av-royal-footer-brand .av-royal-brand-img{width:156px!important;max-height:52px!important;object-position:center!important}
+html body .av-royal-footer-brand .av-unified-sapphire-logo{width:156px!important}
 html body .av-royal-booking-brand{display:inline-flex!important;align-items:center!important;gap:8px;flex-wrap:wrap;font-size:12px!important}
-@media(max-width:820px){html body .av-royal-brand-img{width:clamp(124px,46vw,180px)!important;max-height:60px!important}html body .av-royal-footer-brand .av-royal-brand-img{width:144px!important;max-height:48px!important}}
+@media(max-width:820px){html body .av-unified-sapphire-logo{width:130px!important}html body .av-royal-footer-brand .av-unified-sapphire-logo{width:144px!important}}
+@media(forced-colors:active){html body .av-unified-sapphire-logo{background:none!important;color:LinkText!important;font:bold 24px/1.1 Georgia,serif!important;clip-path:none!important;mask-image:none!important;mix-blend-mode:normal!important;width:auto!important;aspect-ratio:auto!important}}
 /* Mobile header: a ~15% smaller signature, vertically centered on the menu control. */
 @media(max-width:820px){
- html body header .av-royal-brand-img{width:clamp(108px,39vw,154px)!important;max-height:52px!important;object-position:left center!important}
  html body header#av-site-header#av-site-header .av-header-row{align-items:center!important}
  html body header#av-site-header#av-site-header a.brand.av-brand-premium,
  html body header a[data-av-royal-brand],
@@ -334,7 +336,7 @@ export default {
       'header a.brand[href="/"]:not(.av-brand-premium)',
       'header a.guide-brand[href="/"]', 'header a.kb-brand[href="/"]',
       'header a.av-brand[href="/"]', 'header a.avx-brand[href="/"]',
-      'header a.logo[href="/"]'
+      'header a.logo[href="/"]', 'header a.brand:not(.av-brand-premium)[href="/en/"]', 'header a.brand:not(.av-brand-premium)[href="/es/"]', 'header a.brand:not(.av-brand-premium)[href="/it/"]', 'header a.brand:not(.av-brand-premium)[href="/ar/"]', 'header a.brand:not(.av-brand-premium)[href="/ru/"]', 'header a.brand:not(.av-brand-premium)[href="/zh/"]'
     ]) rewriter.on(selector, mountRoyalBrand);
     for (const selector of ['footer a.footer-brand[href="/"]','footer a.footer-logo[href="/"]']) rewriter.on(selector, { element(element) {
       element.setAttribute('data-av-royal-brand','1');
