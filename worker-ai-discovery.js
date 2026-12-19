@@ -4,6 +4,17 @@ import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
 import { OBSERVATORY_HTML, OBSERVATORY_PORTAL_ART, OBSERVATORY_STYLE } from './homepage-observatory.js';
 import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 
+const ROYAL_BRAND_ART = '<img src="/assets/astrovip-royal-signature.webp" width="540" height="180" alt="AstroVip" class="av-royal-brand-img" decoding="async">';
+const ROYAL_BRAND_STYLE = `<style id="av-royal-brand-global">
+html body .av-royal-brand-img{display:block!important;box-sizing:border-box!important;width:clamp(150px,16vw,188px)!important;height:auto!important;max-width:100%!important;max-height:62px!important;object-fit:contain!important;object-position:left center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;filter:drop-shadow(0 1px 3px #01081777)!important;flex:0 1 auto!important;vertical-align:middle!important}
+html body header .av-header-wordmark[data-av-royal-brand]{display:block!important;max-width:100%!important;line-height:1!important;letter-spacing:normal!important;transform:none!important}
+html body header a[data-av-royal-brand]{display:flex!important;align-items:center!important;min-width:0!important;flex-shrink:1!important}
+html body .av-royal-footer-brand{display:flex!important;justify-content:center!important;align-items:center!important;margin:0 auto 10px!important;width:fit-content!important;max-width:100%!important}
+html body .av-royal-footer-brand .av-royal-brand-img{width:156px!important;max-height:52px!important;object-position:center!important}
+html body .av-royal-booking-brand{display:inline-flex!important;align-items:center!important;gap:8px;flex-wrap:wrap;font-size:12px!important}
+@media(max-width:820px){html body .av-royal-brand-img{width:clamp(124px,46vw,180px)!important;max-height:60px!important}html body .av-royal-footer-brand .av-royal-brand-img{width:144px!important;max-height:48px!important}}
+</style>`;
+
 const OBSERVATORY_WITH_MOTTO = OBSERVATORY_HTML.replace('<p class="avobs-subtitle">Analiza mea. <strong>Deciziile tale.</strong></p>', FLOATING_MOTTO_HTML);
 
 const PRIMARY_INTERNAL_NAV = ["header#av-site-header nav#menu.menu","header.top nav[aria-label=\"Navigare\"]","header.head nav[aria-label=\"Navigare\"]","header.guide-header nav.guide-menu","header.kb-head nav","header.work-forum-header nav.main-nav","header.avx-head nav.avx-links","header.av-top nav.av-mini-nav"];
@@ -185,6 +196,30 @@ export default {
           element.append(CANONICAL_NAP, { html: true });
         }
       });
+
+    // One static, cacheable approved signature across Romanian and translated headers.
+    const mountRoyalBrand = { element(element) {
+      element.setAttribute('data-av-royal-brand', '1');
+      element.setInnerContent(ROYAL_BRAND_ART, {html:true});
+    } };
+    rewriter.on('head', {element(element) {element.append(ROYAL_BRAND_STYLE, {html:true});}});
+    rewriter.on('header .av-header-wordmark', mountRoyalBrand);
+    for (const selector of [
+      'header a.brand[href="/"]:not(.av-brand-premium)',
+      'header a.guide-brand[href="/"]', 'header a.kb-brand[href="/"]',
+      'header a.av-brand[href="/"]', 'header a.avx-brand[href="/"]',
+      'header a.logo[href="/"]', 'footer a.footer-brand[href="/"]',
+      'footer a.footer-logo[href="/"]'
+    ]) rewriter.on(selector, mountRoyalBrand);
+    rewriter.on('footer#astrovip-footer .avf-shell', {element(element) {
+      element.prepend('<a class="av-royal-footer-brand" href="/" aria-label="AstroVip – Acasă">' + ROYAL_BRAND_ART + '</a>', {html:true});
+    }});
+    if (url.pathname === '/booking/' || url.pathname === '/booking') {
+      rewriter.on('main.shell .top .brand', {element(element) {
+        element.setAttribute('class', 'brand av-royal-booking-brand');
+        element.setInnerContent(ROYAL_BRAND_ART + '<span>PREMIUM BOOKING</span>', {html:true});
+      }});
+    }
 
     if (globalMenu) {
       let menuMounted = false;
