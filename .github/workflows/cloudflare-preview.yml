@@ -89,3 +89,8 @@ jobs:
             *) echo "::error::Unexpected preview redirect location: $LOCATION"; exit 1 ;;
           esac
           echo "Preview noindex and /programare/ redirect verified."
+          BODY=$(mktemp)
+          curl -fsS --retry 4 --retry-delay 2 -H 'Cache-Control: no-cache' "$BASE/?av_holo_verify=2300" -o "$BODY"
+          grep -q 'av-holo-2300-preview' "$BODY"
+          grep -q 'class="av-holo-2300"' "$BODY"
+          echo "Holographic Hero 2300 markup verified on preview origin."
