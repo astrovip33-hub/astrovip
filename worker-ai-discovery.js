@@ -33,6 +33,17 @@ html body .av-royal-footer-brand{display:flex!important;justify-content:center!i
 html body .av-royal-footer-brand .av-royal-brand-img{width:156px!important;max-height:52px!important;object-position:center!important}
 html body .av-royal-booking-brand{display:inline-flex!important;align-items:center!important;gap:8px;flex-wrap:wrap;font-size:12px!important}
 @media(max-width:820px){html body .av-royal-brand-img{width:clamp(124px,46vw,180px)!important;max-height:60px!important}html body .av-royal-footer-brand .av-royal-brand-img{width:144px!important;max-height:48px!important}}
+/* Mobile header: a ~15% smaller signature, vertically centered on the menu control. */
+@media(max-width:820px){
+ html body header .av-royal-brand-img{width:clamp(108px,39vw,154px)!important;max-height:52px!important;object-position:left center!important}
+ html body header#av-site-header#av-site-header .av-header-row{align-items:center!important}
+ html body header#av-site-header#av-site-header a.brand.av-brand-premium,
+ html body header a[data-av-royal-brand],
+ html body header .av-shared-menu{align-self:center!important;margin-block:0!important}
+ html body header#av-site-header#av-site-header a.brand.av-brand-premium .av-header-lockup{justify-content:center!important;gap:0!important}
+ html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb){align-self:center!important;margin-block:0!important}
+}
+
 </style>`;
 
 const OBSERVATORY_WITH_MOTTO = OBSERVATORY_HTML.replace('<p class="avobs-subtitle">Analiza mea. <strong>Deciziile tale.</strong></p>', FLOATING_MOTTO_HTML);
