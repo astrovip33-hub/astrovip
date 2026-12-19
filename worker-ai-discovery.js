@@ -4,7 +4,7 @@ import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
 import { OBSERVATORY_HTML, OBSERVATORY_PORTAL_ART, OBSERVATORY_STYLE } from './homepage-observatory.js';
 import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 
-const ROYAL_BRAND_ART = '<img src="/assets/astrovip-celestial-6000.webp" width="720" height="240" alt="AstroVip" class="av-royal-brand-img" decoding="async">';
+const ROYAL_BRAND_ART = '<img src="/assets/astrovip-neural-9000.webp" width="720" height="240" alt="AstroVip" class="av-royal-brand-img" decoding="async">';
 const ROYAL_BRAND_STYLE = `<style id="av-royal-brand-global">
 /* Clean, frameless header branding; keep the header background, layout and menu cards. */
 html body header#av-site-header#av-site-header :is(a.brand.av-brand-premium,.av-header-lockup,.av-header-wordmark,.av-header-descriptor),
