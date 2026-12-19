@@ -4,8 +4,17 @@ import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
 import { OBSERVATORY_HTML, OBSERVATORY_PORTAL_ART, OBSERVATORY_STYLE } from './homepage-observatory.js';
 import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 
-const ROYAL_BRAND_ART = '<img src="/assets/astrovip-royal-signature.webp" width="540" height="180" alt="AstroVip" class="av-royal-brand-img" decoding="async">';
+const ROYAL_BRAND_ART = '<span class="av-royal-satin-art"><img src="/assets/astrovip-royal-signature.webp" width="540" height="180" alt="AstroVip" class="av-royal-brand-img" decoding="async"></span>';
 const ROYAL_BRAND_STYLE = `<style id="av-royal-brand-global">
+/* Satin Gold 2300: preserve the approved orbital wordmark silhouette, remove gloss. */
+html body .av-royal-satin-art{display:inline-grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:center!important;flex:0 1 auto!important;min-width:0!important;max-width:100%!important;line-height:0!important;vertical-align:middle!important;background:none!important;border:0!important;box-shadow:none!important}
+html body .av-royal-satin-art>.av-royal-brand-img{grid-area:1/1!important;filter:sepia(.25) saturate(.82) brightness(.93) contrast(.86)!important}
+@supports ((mask-image:url("/assets/astrovip-royal-signature.webp")) or (-webkit-mask-image:url("/assets/astrovip-royal-signature.webp"))){
+ html body .av-royal-satin-art>.av-royal-brand-img{opacity:0!important}
+ html body .av-royal-satin-art::after{content:"";display:block!important;grid-area:1/1!important;align-self:stretch!important;justify-self:stretch!important;background:linear-gradient(145deg,#efd18c 0%,#dfbd72 48%,#cda651 100%)!important;mask:url("/assets/astrovip-royal-signature.webp") center/contain no-repeat!important;-webkit-mask:url("/assets/astrovip-royal-signature.webp") center/contain no-repeat!important;pointer-events:none!important;filter:none!important;transform:none!important;animation:none!important}
+}
+@media(forced-colors:active){html body .av-royal-satin-art>.av-royal-brand-img{opacity:1!important;filter:none!important}html body .av-royal-satin-art::after{display:none!important}}
+
 /* Clean, frameless header branding; keep the header background, layout and menu cards. */
 html body header#av-site-header#av-site-header :is(a.brand.av-brand-premium,.av-header-lockup,.av-header-wordmark,.av-header-descriptor),
 html body header a[data-av-royal-brand]{
