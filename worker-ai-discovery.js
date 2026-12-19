@@ -116,6 +116,18 @@ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-sit
  html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines .hamb-line,
  html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb[aria-expanded="false"] .hamb-lines .hamb-line:nth-child(n){width:29px!important}
 }
+
+/* Move the approved blue-gold ribbon from the logo edge into the free space. */
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::before{clip-path:polygon(80px 0,100% 0,100% 100%,0 100%,0 58px,9px 45px,21px 34px,34px 22px,58px 10px)!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-sapphire-center-ribbon{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:92px!important;height:66px!important;display:block!important;pointer-events:none!important;z-index:0!important;background:url('/assets/astrovip-sapphire-minimal-20261219.webp') left -14px/516px 172px no-repeat!important;clip-path:polygon(0 0,80px 0,58px 10px,34px 22px,21px 34px,9px 45px,0 58px)!important;mask-image:linear-gradient(112deg,transparent 0%,#000 15%,#000 77%,transparent 100%)!important;opacity:.92!important}
+@media(max-width:650px){
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::before{inset:0 auto 0 0!important;width:46%!important;background-size:400px 133.33px!important;background-position:left -10px!important;mask-image:linear-gradient(90deg,#000 86%,transparent)!important;clip-path:polygon(64px 0,100% 0,100% 100%,0 100%,0 46px,7px 35px,16px 27px,27px 17px,45px 8px)!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::after{display:block!important;inset:0 0 0 auto!important;width:106px!important;background-size:400px 133.33px!important;background-position:right -10px!important;mask-image:linear-gradient(90deg,transparent,#000 48%),radial-gradient(ellipse 27px 26px at calc(100% - 25px) 57%,transparent 80%,#000 100%)!important;mask-composite:intersect!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-sapphire-center-ribbon{left:55%!important;width:78px!important;height:59px!important;opacity:.86!important;transform:translate(-50%,-50%) scale(.8)!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>a.brand.av-brand-premium{left:5%!important;top:50%!important;width:37%!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>.nav-actions{top:56%!important}
+}
+@media(forced-colors:active){html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-sapphire-center-ribbon{display:none!important}}
 @media(forced-colors:active){
  html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::before,
  html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::after{display:none!important}
@@ -366,7 +378,7 @@ export default {
         .on('nav#menu > details > summary', setPrismCard)
         .on('nav#menu', { element(element) { element.setAttribute('data-av-menu-cards', 'prism-20261215-v1'); } })
         .on('head', { element(element) { element.append(PRISM_MENU_STYLE + OBSERVATORY_STYLE + FLOATING_MOTTO_STYLE + ORBIT_HERO_STYLE + SAPPHIRE_PREVIEW_STYLE, {html:true}); } })
-        .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend(OBSERVATORY_PORTAL_ART, {html:true}); } })
+        .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend(OBSERVATORY_PORTAL_ART + '<span class="av-sapphire-center-ribbon" aria-hidden="true"></span>', {html:true}); } })
         .on('header#av-site-header button#hamb', { element(element) { element.removeAttribute('style'); } })
         .on('#astrovip-hero', { element(element) { element.setAttribute('data-av-orbit','safir-2300-v1'); element.removeAttribute('aria-labelledby'); element.setAttribute('aria-label','AstroVip — astrologie și numerologie premium'); element.prepend(ORBIT_HERO_HTML, {html:true}); } })
         .on('#astrovip-hero > .av-observatory-inner', { element(element) { element.remove(); } })
