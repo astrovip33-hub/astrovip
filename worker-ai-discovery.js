@@ -105,6 +105,21 @@ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-sit
  html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>a.brand.av-brand-premium{left:5%!important;width:32%!important;top:66%!important;height:44px!important}
  html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>.nav-actions{right:max(0px,calc(6.2% - 22px))!important;top:66%!important}
 }
+
+/* Functional futuristic menu mark: cover the smaller mark baked into the approved banner. */
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>.nav-actions{width:54px!important;height:54px!important;right:5px!important;top:56%!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb{box-sizing:border-box!important;width:54px!important;height:54px!important;min-width:54px!important;min-height:54px!important;border:1.5px solid #e8c77d!important;border-radius:50%!important;background:radial-gradient(ellipse at 38% 24%,#174c76,#07192f 58%,#041022)!important;box-shadow:0 0 11px #63caff55,inset 0 0 7px #9edfff33!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines{display:flex!important;position:relative!important;inset:auto!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:31px!important;min-width:31px!important;height:auto!important;min-height:0!important;flex:0 0 auto!important;transform:none!important;margin:0!important;padding:0!important;opacity:1!important;overflow:visible!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines .hamb-line,
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb[aria-expanded="false"] .hamb-lines .hamb-line:nth-child(n){display:block!important;position:relative!important;inset:auto!important;width:31px!important;max-width:none!important;height:4.5px!important;min-height:4.5px!important;flex:0 0 4.5px!important;margin:0!important;padding:0!important;border-radius:4px!important;border:0!important;transform:none!important;opacity:1!important;background:linear-gradient(180deg,#fff,#e4f4ff 58%,#a7d8f6)!important;box-shadow:0 1px 5px #8cd8ff65!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb:focus-visible{outline:2px solid #ffdfa0!important;outline-offset:2px!important}
+@media(max-width:650px){
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>.nav-actions{width:49px!important;height:49px!important;right:max(3px,calc(6.2% - 24.5px))!important;top:min(66%,calc(100% - 25px))!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb{width:49px!important;height:49px!important;min-width:49px!important;min-height:49px!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines{width:29px!important;min-width:29px!important;gap:4.5px!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb .hamb-lines .hamb-line,
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb[aria-expanded="false"] .hamb-lines .hamb-line:nth-child(n){width:29px!important}
+}
 @media(forced-colors:active){
  html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::before,
  html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::after{display:none!important}
@@ -356,6 +371,7 @@ export default {
         .on('nav#menu', { element(element) { element.setAttribute('data-av-menu-cards', 'prism-20261215-v1'); } })
         .on('head', { element(element) { element.append(PRISM_MENU_STYLE + OBSERVATORY_STYLE + FLOATING_MOTTO_STYLE + ORBIT_HERO_STYLE + SAPPHIRE_PREVIEW_STYLE, {html:true}); } })
         .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend(OBSERVATORY_PORTAL_ART, {html:true}); } })
+        .on('header#av-site-header button#hamb', { element(element) { element.removeAttribute('style'); } })
         .on('#astrovip-hero', { element(element) { element.setAttribute('data-av-orbit','safir-2300-v1'); element.removeAttribute('aria-labelledby'); element.setAttribute('aria-label','AstroVip — astrologie și numerologie premium'); element.prepend(ORBIT_HERO_HTML, {html:true}); } })
         .on('#astrovip-hero > .av-observatory-inner', { element(element) { element.remove(); } })
         .on('#astrovip-hero picture source[media="(max-width: 820px)"]', { element(element) { element.remove(); } })
