@@ -6,6 +6,26 @@ import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-m
 
 const ROYAL_BRAND_ART = '<img src="/assets/astrovip-royal-signature.webp" width="540" height="180" alt="AstroVip" class="av-royal-brand-img" decoding="async">';
 const ROYAL_BRAND_STYLE = `<style id="av-royal-brand-global">
+/* Clean, frameless header branding; keep the header background, layout and menu cards. */
+html body header#av-site-header#av-site-header :is(a.brand.av-brand-premium,.av-header-lockup,.av-header-wordmark,.av-header-descriptor),
+html body header a[data-av-royal-brand]{
+ border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;
+}
+html body header#av-site-header#av-site-header .av-header-descriptor{text-shadow:none!important;filter:none!important}
+html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb),
+html body header .av-shared-menu>button{
+ border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;
+}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb::before,
+html body header#av-site-header#av-site-header button#av-intl-hamb.hamb::before{
+ border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body header#av-site-header#av-site-header a.brand.av-brand-premium:focus-visible,
+html body header a[data-av-royal-brand]:focus-visible,
+html body header .av-shared-menu>button:focus-visible,
+html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb):focus-visible{
+ outline:2px solid #f5d992!important;outline-offset:3px!important;
+}
 html body .av-royal-brand-img{display:block!important;box-sizing:border-box!important;width:clamp(150px,16vw,188px)!important;height:auto!important;max-width:100%!important;max-height:62px!important;object-fit:contain!important;object-position:left center!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;filter:drop-shadow(0 1px 3px #01081777)!important;flex:0 1 auto!important;vertical-align:middle!important}
 html body header .av-header-wordmark[data-av-royal-brand]{display:block!important;max-width:100%!important;line-height:1!important;letter-spacing:normal!important;transform:none!important}
 html body header a[data-av-royal-brand]{display:flex!important;align-items:center!important;min-width:0!important;flex-shrink:1!important}
