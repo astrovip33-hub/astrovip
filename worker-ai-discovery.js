@@ -5,7 +5,7 @@ import { OBSERVATORY_HTML, OBSERVATORY_PORTAL_ART, OBSERVATORY_STYLE } from './h
 import { FLOATING_MOTTO_HTML, FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 
 const ROYAL_BRAND_ART = '<img src="/assets/astrovip-neural-9000.webp" width="720" height="240" alt="AstroVip" class="av-royal-brand-img" decoding="async">';
-const QUANTUM_HEADER_ART = ROYAL_BRAND_ART.replace('/assets/astrovip-neural-9000.webp', '/assets/astrovip-quantum-violet.webp');
+const SAPPHIRE_HEADER_ART = '<span class="av-sapphire-wordmark">AstroVip</span>';
 const ROYAL_BRAND_STYLE = `<style id="av-royal-brand-global">
 /* Clean, frameless header branding; keep the header background, layout and menu cards. */
 html body header#av-site-header#av-site-header :is(a.brand.av-brand-premium,.av-header-lockup,.av-header-wordmark,.av-header-descriptor),
@@ -45,11 +45,11 @@ html body .av-royal-booking-brand{display:inline-flex!important;align-items:cent
  html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb){align-self:center!important;margin-block:0!important}
 }
 
-/* Quantum Violet: approved header concept, without altering Hero or open menu. */
+/* Sapphire / gold: header only, footer, Hero and open menu unchanged. */
 html body header#av-site-header#av-site-header.top,
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"],
 html body header:has(a[data-av-royal-brand]):not(#astrovip-footer){
- background:linear-gradient(90deg,#941cff,#5d49f4 39%,#00e9ff 78%) bottom/100% 2px no-repeat,radial-gradient(ellipse at 48% 67%,#36129d 0%,transparent 55%),linear-gradient(108deg,#10042e 0%,#1a0758 43%,#060b62 100%)!important;
+ background:linear-gradient(90deg,#76c6ff,#e9bf62 50%,#76c6ff) bottom/100% 1px no-repeat,radial-gradient(ellipse at 48% 0%,#075baf 0%,transparent 67%),linear-gradient(108deg,#020f27,#082c58 43%,#03142f)!important;
  border-bottom:0!important;box-shadow:none!important;
 }
 html body header#av-site-header#av-site-header>.avobs-portal-vector{display:none!important}
@@ -79,6 +79,39 @@ html body header .av-shared-menu>button{color:#f7f5ff!important}
  html body header#av-site-header#av-site-header :is(button#hamb.hamb,button#av-intl-hamb.hamb) .hamb-lines .hamb-line{background:ButtonText!important}
 }
 
+</style>`;
+
+
+const SAPPHIRE_PREVIEW_STYLE = `<style id="av-sapphire-minimal-20261219">
+html body header#av-site-header#av-site-header .av-header-descriptor{display:none!important;visibility:hidden!important}
+html body header .av-sapphire-wordmark{display:inline-block!important;font:italic 700 clamp(26px,4vw,36px)/1.08 Georgia,serif!important;letter-spacing:-.025em!important;color:#ffe0a2!important;-webkit-text-fill-color:transparent!important;background:linear-gradient(180deg,#fff8d8 7%,#f8d78a 36%,#b8781c 70%,#ffe39a 95%)!important;background-clip:text!important;-webkit-background-clip:text!important;text-shadow:none!important;white-space:nowrap!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]{--av-banner-height:74px;isolation:isolate!important;height:auto!important;min-height:var(--av-banner-height)!important;background:linear-gradient(90deg,#e1bc6c,#7edfff 25%,#ffe6a0 50%,#74d6ff 78%,#ebbf66) bottom/100% 2px no-repeat,radial-gradient(ellipse at 50% 0%,#0753a3,transparent 58%),linear-gradient(90deg,#051530,#05234b 50%,#04142e)!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.avobs-portal-vector{display:none!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.wrap.nav.av-header-row{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;box-sizing:border-box!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;height:var(--av-banner-height)!important;min-height:var(--av-banner-height)!important;background:transparent!important;isolation:isolate!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::before,
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::after{content:""!important;display:block!important;position:absolute!important;inset:0 auto 0 0!important;width:250px!important;height:100%!important;z-index:-1!important;pointer-events:none!important;background:url('/assets/astrovip-sapphire-minimal-20261219.webp') left -14px/516px 172px no-repeat!important;mask-image:linear-gradient(90deg,#000 76%,transparent)!important;opacity:1!important;transform:none!important;border:0!important;box-shadow:none!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::after{inset:0 0 0 auto!important;width:175px!important;background-position:right -14px!important;mask-image:linear-gradient(90deg,transparent,#000 40%)!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>a.brand.av-brand-premium{position:absolute!important;left:22px!important;top:50%!important;transform:translateY(-50%)!important;width:180px!important;min-width:0!important;height:54px!important;max-height:none!important;margin:0!important;padding:0!important;z-index:2!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>a.brand .av-header-lockup{opacity:0!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>.nav-actions{position:absolute!important;display:flex!important;right:9px!important;top:56%!important;transform:translateY(-50%)!important;height:44px!important;width:44px!important;margin:0!important;padding:0!important;z-index:3!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb{display:flex!important;align-items:center!important;justify-content:center!important;position:relative!important;width:44px!important;height:44px!important;min-width:44px!important;margin:0!important;padding:0!important;transform:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb :is(.hamb-lines,.hamb-line){opacity:0!important}
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb::before,
+html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb::after{content:none!important;display:none!important}
+@media(max-width:650px){
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]{--av-banner-height:clamp(64px,16.75vw,94px)}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::before{inset:0!important;width:100%!important;background-size:100% 200%!important;background-position:center top!important;mask-image:none!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::after{display:none!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>a.brand.av-brand-premium{left:5%!important;width:32%!important;top:66%!important;height:44px!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>.nav-actions{right:max(0px,calc(6.2% - 22px))!important;top:66%!important}
+}
+@media(forced-colors:active){
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::before,
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row::after{display:none!important}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]>.av-header-row>a.brand .av-header-lockup,
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb :is(.hamb-lines,.hamb-line){opacity:1!important}
+ html body header .av-sapphire-wordmark{background:none!important;color:LinkText!important;-webkit-text-fill-color:LinkText!important}
+}
 </style>`;
 
 const OBSERVATORY_WITH_MOTTO = OBSERVATORY_HTML.replace('<p class="avobs-subtitle">Analiza mea. <strong>Deciziile tale.</strong></p>', FLOATING_MOTTO_HTML);
@@ -266,9 +299,9 @@ export default {
     // One static, cacheable approved signature across Romanian and translated headers.
     const mountRoyalBrand = { element(element) {
       element.setAttribute('data-av-royal-brand', '1');
-      element.setInnerContent(QUANTUM_HEADER_ART, {html:true});
+      element.setInnerContent(SAPPHIRE_HEADER_ART, {html:true});
     } };
-    rewriter.on('head', {element(element) {element.append(ROYAL_BRAND_STYLE, {html:true});}});
+    rewriter.on('head', {element(element) {element.append(ROYAL_BRAND_STYLE + (isHome ? '' : SAPPHIRE_PREVIEW_STYLE), {html:true});}});
     rewriter.on('header .av-header-wordmark', mountRoyalBrand);
     for (const selector of [
       'header a.brand[href="/"]:not(.av-brand-premium)',
@@ -321,7 +354,7 @@ export default {
         .on('nav#menu > a:not(.av-menu-booking)', setPrismCard)
         .on('nav#menu > details > summary', setPrismCard)
         .on('nav#menu', { element(element) { element.setAttribute('data-av-menu-cards', 'prism-20261215-v1'); } })
-        .on('head', { element(element) { element.append(PRISM_MENU_STYLE + OBSERVATORY_STYLE + FLOATING_MOTTO_STYLE + ORBIT_HERO_STYLE, {html:true}); } })
+        .on('head', { element(element) { element.append(PRISM_MENU_STYLE + OBSERVATORY_STYLE + FLOATING_MOTTO_STYLE + ORBIT_HERO_STYLE + SAPPHIRE_PREVIEW_STYLE, {html:true}); } })
         .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend(OBSERVATORY_PORTAL_ART, {html:true}); } })
         .on('#astrovip-hero', { element(element) { element.setAttribute('data-av-orbit','safir-2300-v1'); element.removeAttribute('aria-labelledby'); element.setAttribute('aria-label','AstroVip — astrologie și numerologie premium'); element.prepend(ORBIT_HERO_HTML, {html:true}); } })
         .on('#astrovip-hero > .av-observatory-inner', { element(element) { element.remove(); } })
