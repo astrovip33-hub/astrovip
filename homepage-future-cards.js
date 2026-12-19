@@ -283,4 +283,53 @@ ${scope} :is(#av-ultra-crystal .crystal,.av-ref-service-cards>a,.avc-card,.av-ex
   ${cards} :is(h2,h3,strong,b,p,small), ${scope} #astrovip-footer .avf-links a { color: CanvasText !important; -webkit-text-fill-color: CanvasText !important; }
   ${scope} #astrovip-footer .avf-links a::before { background: CanvasText !important; filter: none !important; }
 }
+
+/* Future 2300 — approved compact 3-by-3 homepage service navigation.
+   The final scoped rule also supersedes legacy four-card mobile visibility rules. */
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-template-rows:none!important;grid-auto-rows:1fr!important;gap:10px!important;width:100%!important;max-width:none!important;margin:18px auto!important;align-items:stretch!important;box-sizing:border-box!important;overflow:visible!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n){
+ --glow:#f4d18c;box-sizing:border-box!important;display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;isolation:isolate!important;
+ grid-template-columns:minmax(0,1fr)!important;grid-template-rows:30px 28px 15px!important;justify-items:center!important;align-items:center!important;align-content:center!important;gap:0!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;min-height:94px!important;max-height:none!important;aspect-ratio:auto!important;padding:10px 3px 8px!important;margin:0!important;
+ background:linear-gradient(135deg,#d9efff20 0%,transparent 25%,transparent 71%,#bce3ff12 72%,transparent 74%),linear-gradient(145deg,#2c537c,#142c4c 30%,#061628 63%,#17334e)!important;
+ border:1px solid #6ca9dba0!important;border-radius:13px 3px 13px 3px!important;box-shadow:0 6px 12px -5px #000,inset 0 0 15px #8bd1ff16,0 0 8px #48b6ff22!important;
+ color:#f4faff!important;text-align:center!important;text-decoration:none!important;overflow:hidden!important;transform:none!important;transition:transform .2s,box-shadow .2s!important;
+}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(1){--glow:#f4d18c!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(2){--glow:#e689c6!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(3){--glow:#83baff!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(4){--glow:#e1c16d!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(5){--glow:#6bdfda!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(6){--glow:#a5a2ff!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(7){--glow:#93d0ff!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(8){--glow:#b9a2ff!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(9){--glow:#87e8bd!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n)::before{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;inset:0 auto auto 8%!important;width:70%!important;height:2px!important;opacity:1!important;border:0!important;border-radius:0!important;background:linear-gradient(90deg,transparent,#a4e7ff 35%,#f2d89b 70%,transparent)!important;box-shadow:0 0 8px #54c9ff!important;mask-image:none!important;transform:none!important;z-index:0!important;pointer-events:none!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n)::after{content:""!important;display:block!important;visibility:visible!important;position:absolute!important;inset:auto 4px 5px auto!important;width:11px!important;height:11px!important;opacity:.7!important;border:0!important;border-bottom:1px solid #75b8e4!important;border-right:1px solid #75b8e4!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;z-index:0!important;pointer-events:none!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n) > .gem{
+ display:grid!important;visibility:visible!important;opacity:1!important;position:relative!important;inset:auto!important;grid-row:1!important;grid-column:1!important;place-items:center!important;z-index:1!important;
+ width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important;max-width:30px!important;max-height:30px!important;box-sizing:border-box!important;margin:0!important;padding:0!important;transform:none!important;border-radius:50%!important;border:1px solid var(--glow)!important;
+ background:radial-gradient(circle,#213c5c,#041222 75%)!important;box-shadow:0 0 8px var(--glow),inset 0 0 7px #62b9ff40!important;
+ color:#f4faff!important;-webkit-text-fill-color:#f4faff!important;text-shadow:0 0 5px var(--glow)!important;font:400 20px/1 Georgia,serif!important;letter-spacing:0!important;
+}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n) > .gem::before,${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n) > .gem::after,${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n) > strong::before,${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n) > strong::after{content:none!important;display:none!important}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n) > strong{
+ display:block!important;visibility:visible!important;opacity:1!important;position:static!important;grid-row:2!important;grid-column:1!important;align-self:center!important;justify-self:center!important;z-index:1!important;margin:0!important;padding:0!important;min-width:0!important;max-width:100%!important;width:auto!important;
+ font:650 11px/1.15 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#f4faff!important;-webkit-text-fill-color:#f4faff!important;text-shadow:none!important;white-space:normal!important;text-align:center!important;overflow-wrap:normal!important;word-break:normal!important;transform:none!important
+}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n) > small{
+ display:block!important;visibility:visible!important;opacity:1!important;position:static!important;grid-row:3!important;grid-column:1!important;align-self:center!important;justify-self:center!important;z-index:1!important;margin:0!important;padding:0!important;font:750 11px/1.15 system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#ffe1a1!important;-webkit-text-fill-color:#ffe1a1!important;white-space:nowrap!important;text-align:center!important;transform:none!important
+}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid>a.crystal:nth-child(n+8)>small{font-size:10px!important;font-weight:600!important;color:#a8e8ff!important;-webkit-text-fill-color:#a8e8ff!important}
+@media(min-width:650px){
+ ${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid{gap:13px!important}
+ ${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n){grid-template-rows:38px 28px 18px!important;min-height:108px!important;padding:12px 7px 10px!important}
+ ${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n)>.gem{width:37px!important;height:37px!important;min-width:37px!important;min-height:37px!important;max-width:37px!important;max-height:37px!important;font-size:25px!important}
+ ${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n)>strong{font-size:14px!important}
+ ${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n)>small{font-size:13px!important}
+}
+@media(hover:hover) and (pointer:fine){${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n):hover{transform:translateY(-4px)!important;box-shadow:0 12px 18px -8px #000,0 0 15px #62d6ff80!important}}
+${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n):focus-visible{outline:2px solid #b7e5ff!important;outline-offset:3px!important}
+@media(prefers-reduced-motion:reduce){${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n),${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n):hover{transform:none!important;transition:none!important}}
+@media(forced-colors:active){${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n){background:Canvas!important;box-shadow:none!important;border:1px solid CanvasText!important}${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n) > :is(.gem,strong,small){color:CanvasText!important;-webkit-text-fill-color:CanvasText!important;box-shadow:none!important;text-shadow:none!important}${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n)>.gem{background:Canvas!important;border-color:CanvasText!important}${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n)::before,${scope} #top #av-ultra-crystal#av-ultra-crystal#av-ultra-crystal#av-ultra-crystal > .crgrid > a.crystal:nth-child(n)::after{display:none!important}}
 </style>`;
