@@ -451,8 +451,33 @@ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avt
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-track {
     gap:12px!important;
   }
+}
+/* Mobile micro-episodes: half the previous width, full portrait with accessible controls. */
+@media(max-width:540px){
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card.avtv-feature {
-    flex:0 0 max(126px,calc((100% - 50px)/2))!important;
+    flex:0 0 max(66px,calc((100% - 50px)/4))!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-copy {
+    padding:4px 3px!important;gap:3px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-feature-meta {
+    display:grid!important;grid-template-columns:1fr 1fr!important;gap:1px!important;
+    font-size:9px!important;line-height:1.15!important;padding:0 0 3px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature-meta time {
+    grid-row:2!important;grid-column:1/-1!important;text-align:center!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature-meta span:last-child {
+    text-align:right!important;grid-row:1!important;grid-column:2!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions .avtv-secondary {
+    font-size:10px!important;min-height:44px!important;padding:2px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions > button.avtv-play.avtv-watch {
+    width:100%!important;min-width:44px!important;height:44px!important;
   }
 }
 </style>`;
