@@ -56,3 +56,59 @@ try {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));
 }
+
+// Temporary live diagnostics on the approved AstroVip public homepage. No writes or clicks.
+const mobileBrowser = await chromium.launch({ headless: true });
+try {
+  for (const slow of [false, true]) {
+    const context = await mobileBrowser.newContext({
+      viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true,
+      deviceScaleFactor: 2, serviceWorkers: 'block'
+    });
+    try {
+      const probe = await context.newPage();
+      await probe.addInitScript(() => {
+        const nodeKey = el => {
+          if (!el) return null;
+          if (el.id) return '#' + el.id;
+          const cls = (typeof el.className === 'string' ? el.className : el.getAttribute?.('class') || '').trim().split(/\s+/).slice(0, 3).join('.');
+          return el.tagName + (cls ? '.' + cls : '');
+        };
+        const report = window.__avPerfProbe = { shifts: [], lcp: [], paints: [] };
+        for (const type of ['layout-shift', 'largest-contentful-paint', 'paint']) {
+          try {
+            new PerformanceObserver(list => {
+              for (const e of list.getEntries()) {
+                if (type === 'layout-shift' && !e.hadRecentInput) {
+                  report.shifts.push({ t: Math.round(e.startTime), value: e.value, nodes: (e.sources || []).map(s => ({ node: nodeKey(s.node), parent: nodeKey(s.node?.parentElement), old: [s.previousRect.x,s.previousRect.y,s.previousRect.width,s.previousRect.height], next: [s.currentRect.x,s.currentRect.y,s.currentRect.width,s.currentRect.height] })) });
+                } else if (type === 'largest-contentful-paint') {
+                  report.lcp.push({ t: Math.round(e.startTime), render: Math.round(e.renderTime), load: Math.round(e.loadTime), size: e.size, node: nodeKey(e.element), parent: nodeKey(e.element?.parentElement), url: e.url ? new URL(e.url).pathname : '' });
+                } else if (type === 'paint') {
+                  report.paints.push({ name:e.name, t:Math.round(e.startTime) });
+                }
+              }
+            }).observe({ type, buffered: true });
+          } catch {}
+        }
+      });
+      const cdp = await context.newCDPSession(probe);
+      if (slow) {
+        await cdp.send('Network.enable');
+        await cdp.send('Network.emulateNetworkConditions', { offline:false, latency:150, downloadThroughput:200000, uploadThroughput:100000, connectionType:'cellular4g' });
+        await cdp.send('Emulation.setCPUThrottlingRate', { rate:4 });
+      }
+      const response = await probe.goto('https://astrovip.ro/', { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await probe.waitForTimeout(9000);
+      const measured = await probe.evaluate(() => {
+        const nav = performance.getEntriesByType('navigation')[0];
+        const resources = performance.getEntriesByType('resource').filter(e => new URL(e.name).origin === location.origin)
+          .map(e => ({ p:new URL(e.name).pathname, type:e.initiatorType, start:Math.round(e.startTime), end:Math.round(e.responseEnd), bytes:e.transferSize }))
+          .sort((a,b) => b.bytes-a.bytes).slice(0, 18);
+        return {...window.__avPerfProbe, viewport:[innerWidth,innerHeight], navigation:{redirects:nav.redirectCount, responseStart:Math.round(nav.responseStart), domInteractive:Math.round(nav.domInteractive), transfer:nav.transferSize}, resources};
+      });
+      console.log('ASTROVIP_MOBILE_DIAG ' + JSON.stringify({slow, status:response?.status(), ...measured}));
+    } catch (e) {
+      console.log('ASTROVIP_MOBILE_DIAG_ERROR ' + String(e));
+    } finally { await context.close(); }
+  }
+} finally { await mobileBrowser.close(); }
