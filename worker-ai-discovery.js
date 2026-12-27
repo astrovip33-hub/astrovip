@@ -301,8 +301,6 @@ const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* Astr
   html.av-ultra-home-production body #top .av-trust-path .av-conv-studies {margin-block:2px!important}
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] {padding-block:12px!important}
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-track {gap:14px!important}
-  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-art {aspect-ratio:9/16!important;height:auto!important}
-  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-art img {object-fit:contain!important}
   /* Shared guide templates: preserve sidebar, article text, calculators and charts. */
   html body.guide-page main .guide-hero {padding-block:34px 28px!important}
   html body.guide-page main .guide-wrap.guide-breadcrumbs {padding-block:10px 4px!important}
@@ -509,6 +507,119 @@ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avt
   }
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature-meta > span:last-child {
     align-self:center!important;
+  }
+}
+/* Square episode tiles; captions below rather than tall portrait cards. */
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card.avtv-feature {
+  border:0!important;background:transparent!important;box-shadow:none!important;
+  border-radius:11px!important;overflow:visible!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-art {
+  box-sizing:border-box!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+  border:1px solid #FFCA42!important;border-radius:11px!important;background:#0b1c32!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-art img {
+  object-fit:cover!important;object-position:center 19%!important;transform:none!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-copy {
+  background:transparent!important;border:0!important;box-shadow:none!important;padding:4px 2px!important;
+}
+@media(min-width:541px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-copy {
+    padding:5px 3px!important;
+  }
+}
+@media(max-width:540px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-copy {
+    padding:4px 1px 0!important;height:27px!important;min-height:27px!important;gap:0!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-feature-meta {
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+    padding:0!important;margin:0!important;border:0!important;gap:1px!important;
+    font-size:9px!important;line-height:1.15!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature-meta > span:first-child {
+    position:absolute!important;z-index:3!important;left:4px!important;top:4px!important;
+    width:17px!important;height:17px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions {
+    display:block!important;width:0!important;height:0!important;padding:0!important;margin:0!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions > button.avtv-play.avtv-watch {
+    position:absolute!important;z-index:4!important;inset:auto 0 27px auto!important;
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+    display:grid!important;place-items:end!important;padding:3px!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions > button.avtv-play.avtv-watch span {
+    width:25px!important;height:22px!important;font-size:12px!important;border-radius:6px!important;
+    box-shadow:0 2px 6px #0009!important;
+  }
+}
+/* The rest of the same scroll track must fit the height of the square video tiles,
+   otherwise offscreen editorial cards reserve a large empty area under the videos. */
+@media(max-width:540px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:not(.avtv-feature) {
+    display:grid!important;grid-template-columns:68px minmax(0,1fr)!important;align-items:stretch!important;
+    min-height:94px!important;height:100px!important;flex:0 0 max(155px,calc((100% - 12px)/2))!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:not(.avtv-feature) .avtv-art {
+    width:68px!important;height:68px!important;align-self:start!important;border-bottom:0!important;
+    border-radius:9px!important;aspect-ratio:1/1!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:not(.avtv-feature) .avtv-copy {
+    min-height:0!important;padding:4px 5px!important;gap:3px!important;justify-content:space-between!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:not(.avtv-feature) .avtv-category {
+    display:none!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:not(.avtv-feature) .avtv-copy h3 {
+    font-size:11px!important;line-height:1.15!important;min-height:0!important;margin:0!important;
+    display:-webkit-box!important;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:not(.avtv-feature) .avtv-read {
+    font-size:10px!important;min-height:44px!important;width:100%!important;padding:3px!important;
+  }
+}
+/* Editorial title: retain the existing slider controls, with a tighter responsive header. */
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-head {
+  margin-bottom:8px!important;gap:6px!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-kicker {
+  letter-spacing:.10em!important;font-weight:800!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-title h2 {
+  margin:2px 0 3px!important;font-size:clamp(23px,2.1vw,30px)!important;
+}
+@media(max-width:540px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-head {
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;
+    gap:2px 7px!important;margin-bottom:6px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-title {display:contents!important}
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-kicker,
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-title h2 {grid-column:1/-1!important}
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-title p {
+    grid-column:1!important;line-height:1.3!important;font-size:10.5px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-nav {
+    grid-column:2!important;gap:3px!important;margin:0!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-nav button {
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  }
+}
+/* A miniature cinema clapperboard beside the editorial series title. */
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-title h2 {
+  display:flex!important;align-items:center!important;gap:7px!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-title .avtv-clapper {
+  width:30px!important;height:30px!important;flex:0 0 30px!important;
+  display:block!important;overflow:visible!important;filter:drop-shadow(0 1px 3px #ffca4233);
+}
+@media(max-width:540px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-title .avtv-clapper {
+    width:25px!important;height:25px!important;flex-basis:25px!important;
   }
 }
 </style>`;
