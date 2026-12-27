@@ -300,7 +300,7 @@ const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* Astr
   html.av-ultra-home-production body #top #av-home-example[data-av-study-layout="editorial"] h3 {font-size:clamp(23px,2.4vw,32px)!important}
   html.av-ultra-home-production body #top .av-trust-path .av-conv-studies {margin-block:2px!important}
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] {padding-block:12px!important}
-  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-track {gap:8px!important}
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-track {gap:14px!important}
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-art {aspect-ratio:9/16!important;height:auto!important}
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-art img {object-fit:contain!important}
   /* Shared guide templates: preserve sidebar, article text, calculators and charts. */
@@ -420,6 +420,39 @@ html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-fo
   html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-image img {
     box-sizing:border-box!important;width:204px!important;height:68px!important;max-width:100%!important;max-height:68px!important;
     object-fit:contain!important;background:#081626!important;border:1px solid rgba(255,202,66,.28)!important;border-radius:6px!important;
+  }
+}
+/* AstroVip TV: compact video cards, generous visual separation; preserve all visual treatments and controls. */
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-track {
+  gap:14px!important;
+}
+/* Only the video episodes are reduced; the remaining chronology cards keep their existing sizes. */
+@media(min-width:1180px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card.avtv-feature {
+    flex:0 0 calc((100% - 88px)/7)!important;
+  }
+}
+@media(min-width:821px) and (max-width:1050px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card.avtv-feature {
+    flex:0 0 calc((100% - 64px)/5)!important;
+  }
+}
+@media(min-width:1051px) and (max-width:1179px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card.avtv-feature {
+    flex:0 0 calc((100% - 74px)/6)!important;
+  }
+}
+@media(min-width:541px) and (max-width:820px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card.avtv-feature {
+    flex:0 0 calc((100% - 46px)/3.45)!important;
+  }
+}
+@media(max-width:540px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-track {
+    gap:12px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card.avtv-feature {
+    flex:0 0 max(126px,calc((100% - 50px)/2))!important;
   }
 }
 </style>`;
