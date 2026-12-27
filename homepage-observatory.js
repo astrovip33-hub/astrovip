@@ -53,7 +53,7 @@ export const OBSERVATORY_HTML = `<div id="av-observatory-mobile" data-design="ob
       </g>
     </svg>
     ${ring2300}
-    <div class="avobs-portrait"><img src="${picture}" width="1536" height="609" alt="Cătălin Smaranda, AstroVip" fetchpriority="high" decoding="async"></div>
+    <div class="avobs-portrait"><picture><source media="(max-width: 820px)" srcset="/assets/astrovip-hero-orbit-mobile-20261227.webp" type="image/webp" width="1024" height="406"><img src="${picture}" width="1536" height="609" alt="Cătălin Smaranda, AstroVip" fetchpriority="high" decoding="async"></picture></div>
   </div>
   <h2 class="avobs-title">Timing-ul <span>contează.</span></h2>
   <p class="avobs-subtitle">Analiza mea. <strong>Deciziile tale.</strong></p>

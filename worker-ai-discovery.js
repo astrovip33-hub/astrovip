@@ -475,12 +475,15 @@ export default {
         .on('header#av-site-header button#hamb', { element(element) { element.removeAttribute('style'); } })
         .on('#astrovip-hero', { element(element) { element.setAttribute('data-av-orbit','safir-2300-v1'); element.removeAttribute('aria-labelledby'); element.setAttribute('aria-label','AstroVip — astrologie și numerologie premium'); element.prepend(ORBIT_HERO_HTML, {html:true}); } })
         .on('#astrovip-hero > .av-observatory-inner', { element(element) { element.remove(); } })
-        .on('#astrovip-hero picture source[media="(max-width: 820px)"]', { element(element) { element.remove(); } })
+        .on('#astrovip-hero picture source[srcset*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
-        // Orbit hero uses the same sized portrait on mobile and desktop.
-        // Preload only that actual LCP candidate; injected legacy V11 hints compete for bandwidth.
+        // Preload exactly the responsive orbit image selected by the picture element.
+        // Legacy V11 hints compete for bandwidth; retain the full-size desktop source.
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-no-baked-buttons-20261111-optimized.webp"]', {
-          element(element) { element.removeAttribute('media'); }
+          element(element) {
+            element.setAttribute('media','(min-width: 821px)');
+            element.after('<link rel="preload" as="image" href="/assets/astrovip-hero-orbit-mobile-20261227.webp" media="(max-width: 820px)" type="image/webp" fetchpriority="high">', {html:true});
+          }
         })
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-premium-mobile-20261001.webp"]', removeMenuItem)
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-desktop-final-20261002.avif"]', removeMenuItem)
