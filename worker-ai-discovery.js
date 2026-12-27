@@ -262,7 +262,6 @@ const HOME_AUTHORITY_STYLE = `<style id="av-home-local-authority-style">.av-home
 const HOME_AUTHORITY_MOBILE = `<div class="av-home-local-authority av-home-local-authority--mobile"><strong>Cătălin Smaranda · Astrolog București</strong> · Bulevardul Unirii 33 · Consultații 1:1 premium · 5,0/5 din 32 recenzii · <a href="/despre-astrovip/">Despre AstroVip</a></div>`;
 const HOME_AUTHORITY_DESKTOP = `<div class="av-home-local-authority av-home-local-authority--desktop"><strong>Cătălin Smaranda · Astrolog București</strong> · Bulevardul Unirii 33 · Consultații 1:1 premium · 5,0/5 din 32 recenzii · <a href="/despre-astrovip/">Despre AstroVip</a></div>`;
 const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* AstroVip desktop density: retain content, image proportions and all touch/mobile styles. */
-.avf-assurance-desktop-label{display:none}
 
 @media (min-width: 821px) {
   /* Shared contact, consultation and footer rhythm. */
@@ -283,13 +282,6 @@ const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* Astr
   html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-column--booking::after {content:none!important;display:none!important;background:none!important}
   html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-column--booking {min-height:0!important;justify-content:flex-start!important;gap:8px!important}
   html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-column--booking .avf-actions {margin-top:8px!important}
-  html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-assurance {display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;gap:10px 24px!important;padding:0!important;margin:8px auto!important;content-visibility:visible!important;contain-intrinsic-size:none!important}
-  html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card {display:block!important;flex:0 1 auto!important;min-width:0!important;min-height:0!important;height:auto!important;width:auto!important;padding:0!important;margin:0!important;position:relative!important;border:0!important;border-radius:0!important;background:transparent!important;background-image:none!important;box-shadow:none!important;content-visibility:visible!important;contain-intrinsic-size:none!important}
-  html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card::before,
-  html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card::after {content:none!important;display:none!important}
-  html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-assurance-card a.avf-assurance-image {display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex:0 1 auto!important;width:auto!important;min-height:44px!important;height:auto!important;padding:4px 8px!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;color:inherit!important;opacity:1!important;visibility:visible!important;text-decoration:underline;text-underline-offset:3px}
-  html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-assurance-image img {display:block!important;width:76px!important;height:28px!important;max-width:76px!important;object-fit:contain!important;opacity:1!important;visibility:visible!important}
-  html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-assurance-image .avf-assurance-desktop-label {display:inline!important;font-size:12px!important;font-weight:650!important;line-height:1.35!important}
   html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-main {align-items:start!important}
   html:is(.av-ultra-home-production.av-future-cards,:root) body:not(.guide-page) footer#astrovip-footer.avf-footer .avf-column--booking {align-self:stretch!important;justify-content:center!important}
   /* Homepage: a consistent section rhythm instead of large blank gutters. */
@@ -363,6 +355,58 @@ const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* Astr
 
   html body main > .kb-wrap:has(> .grid > .card) {width:min(1280px,calc(100% - 48px))!important;max-width:1280px!important}
   html body main > .kb-wrap > .grid:has(> .card) {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+/* Clean lower homepage: no ornamental orbital lines in the language and contact sections. */
+html.av-ultra-home-production.av-future-cards body:not(.guide-page) section#av-home-translations,
+html.av-ultra-home-production.av-future-cards body:not(.guide-page) section#contact.av-contact-hub {
+  background:#081626!important;background-image:none!important;
+  position:relative!important;z-index:1!important;isolation:isolate!important;
+}
+html.av-ultra-home-production.av-future-cards body:not(.guide-page) section:is(#av-home-translations,#contact)::before,
+html.av-ultra-home-production.av-future-cards body:not(.guide-page) section:is(#av-home-translations,#contact)::after {
+  content:none!important;display:none!important;background:none!important;
+}
+/* Equal, compact legal cards across all shared footers. Retain the original marks and links. */
+html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance {
+  box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;justify-content:center!important;gap:10px!important;
+  width:min(520px,calc(100% - 24px))!important;max-width:520px!important;padding:0!important;
+  margin:12px auto!important;content-visibility:visible!important;contain-intrinsic-size:none!important;
+}
+html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card {
+  box-sizing:border-box!important;display:block!important;min-width:0!important;width:100%!important;
+  height:auto!important;min-height:0!important;padding:0!important;margin:0!important;border:0!important;
+  border-radius:12px!important;background:transparent!important;box-shadow:none!important;
+  content-visibility:visible!important;contain-intrinsic-size:none!important;overflow:visible!important;
+}
+html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card::before,
+html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card::after {
+  content:none!important;display:none!important;
+}
+html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-card a.avf-assurance-image {
+  box-sizing:border-box!important;display:grid!important;grid-template-rows:40px 32px!important;
+  place-items:center!important;gap:5px!important;width:100%!important;height:94px!important;aspect-ratio:auto!important;
+  min-height:94px!important;max-height:none!important;margin:0!important;padding:8px 10px!important;
+  border:1px solid rgba(255,202,66,.5)!important;border-radius:12px!important;
+  background:linear-gradient(145deg,#142c47,#091728)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+  text-decoration:none!important;overflow:hidden!important;opacity:1!important;visibility:visible!important;
+}
+html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-card a.avf-assurance-image:is(:hover,:focus-visible) {
+  border-color:#FFCA42!important;outline:2px solid #FFCA42;outline-offset:2px;
+}
+html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-image img {
+  display:block!important;width:100%!important;height:40px!important;max-width:176px!important;max-height:40px!important;
+  object-fit:contain!important;object-position:center!important;margin:0!important;padding:0!important;
+  border:0!important;border-radius:4px!important;box-shadow:none!important;transform:none!important;opacity:1!important;visibility:visible!important;
+}
+html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-image .avf-assurance-desktop-label {
+  display:grid!important;place-items:center!important;text-align:center!important;min-width:0!important;width:100%!important;
+  color:#FFCA42!important;font:750 13px/1.2 Inter,system-ui,sans-serif!important;white-space:normal!important;text-decoration:none!important;
+}
+@media(max-width:600px){
+  html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance {gap:8px!important;width:calc(100% - 16px)!important}
+  html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-card a.avf-assurance-image {padding:8px 7px!important}
+  html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-image .avf-assurance-desktop-label {font-size:11.5px!important}
 }
 </style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
