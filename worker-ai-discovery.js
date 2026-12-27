@@ -1,3 +1,4 @@
+import { normalizeGold, normalizeGoldAttribute, GOLD_RELEASE } from './sapphire-gold-palette.js';
 import { ORBIT_HERO_HTML, ORBIT_HERO_STYLE } from './homepage-observatory-orbit.js';
 import app from './worker-home-ultra.js';
 import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
@@ -324,6 +325,15 @@ export default {
     }
     const contentType = response.headers.get('content-type') || '';
 
+    // Normalize same-origin UI styles at the source, without rewriting scripts, images, or data.
+    if (request.method !== 'HEAD' && response.ok && contentType.includes('text/css') && !response.headers.get('content-range')) {
+      const original = await response.text();
+      const headers = new Headers(response.headers);
+      headers.delete('content-length'); headers.delete('content-encoding'); headers.delete('etag');
+      headers.set('x-astrovip-palette', GOLD_RELEASE);
+      return protectPreview(new Response(normalizeGold(original), {status: response.status, headers}));
+    }
+
     if (
       request.method === 'HEAD' ||
       !response.ok ||
@@ -484,6 +494,37 @@ export default {
     }
 
     const transformed = rewriter.transform(response);
-    return protectPreview(transformed);
+    // Run after the existing component renderer, so older injected styles cannot restore a different gold.
+    // Text may have multiple chunks; combine each style element before normalizing its CSS.
+    let styleBuffer = '';
+    const palette = new HTMLRewriter()
+      .on('style', { element(){ styleBuffer = ''; }, text(chunk) {
+        styleBuffer += chunk.text;
+        if (chunk.lastInTextNode) {chunk.replace(normalizeGold(styleBuffer), {html:true}); styleBuffer = '';}
+        else chunk.remove();
+      } })
+      .on('[style]', {element(el) {el.setAttribute('style', normalizeGold(el.getAttribute('style') || '', true));}})
+      .on('link[rel=stylesheet][href]', {element(el) {
+        const href = el.getAttribute('href');
+        if (!href || el.getAttribute('integrity')) return;
+        try {
+          const cssUrl = new URL(href, requestUrl);
+          if (cssUrl.origin !== requestUrl.origin) return;
+          cssUrl.searchParams.set('av-gold', GOLD_RELEASE);
+          el.setAttribute('href', cssUrl.pathname + cssUrl.search + cssUrl.hash);
+        } catch { /* Leave unusual links intact. */ }
+      } });
+    for (const attr of ['fill','stroke','stop-color','flood-color']) {
+      for (const root of ['[data-av-royal-brand]', '.av-royal-footer-brand', '#av-orbit-hero']) {
+        palette.on(`${root} svg [${attr}]`, {element(el) {
+          const color = el.getAttribute(attr); if(color) el.setAttribute(attr, normalizeGoldAttribute(color));
+        }});
+      }
+    }
+    const gold = palette.transform(transformed);
+    const goldHeaders = new Headers(gold.headers);
+    goldHeaders.set('x-astrovip-palette', GOLD_RELEASE);
+    goldHeaders.delete('content-length'); goldHeaders.delete('etag');
+    return protectPreview(new Response(gold.body, { status:gold.status, statusText:gold.statusText, headers:goldHeaders }));
   }
 };
