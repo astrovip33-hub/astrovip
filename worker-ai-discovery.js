@@ -470,14 +470,27 @@ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avt
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature-meta span:last-child {
     text-align:right!important;grid-row:1!important;grid-column:2!important;
   }
-  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions {
-    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;
-  }
+}
+/* Mobile micro-episodes: unclutter card footer, preserve study link in playback dialog. */
+@media(max-width:540px){
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions .avtv-secondary {
-    font-size:10px!important;min-height:44px!important;padding:2px!important;
+    display:none!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions {
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;place-items:center!important;gap:0!important;
   }
   html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions > button.avtv-play.avtv-watch {
-    width:100%!important;min-width:44px!important;height:44px!important;
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+    background:transparent!important;border:0!important;box-shadow:none!important;
+    border-radius:9px!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions > button.avtv-play.avtv-watch span {
+    display:grid!important;place-items:center!important;width:32px!important;height:30px!important;
+    background:#FF0000!important;border:1px solid #ff4141!important;border-radius:8px!important;
+    box-shadow:0 2px 6px #0006!important;font-size:15px!important;transform:none!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-actions > button.avtv-play.avtv-watch:hover span {
+    background:#e60000!important;
   }
 }
 </style>`;
