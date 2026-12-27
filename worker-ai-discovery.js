@@ -622,6 +622,85 @@ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avt
     width:25px!important;height:25px!important;flex-basis:25px!important;
   }
 }
+/* Uniform AstroVip TV event plaques, modelled on the ANPC / ethical-code badges. */
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)) {
+ display:flex!important;flex-direction:column!important;align-self:flex-start!important;justify-content:flex-start!important;gap:6px!important;
+ height:auto!important;min-height:0!important;overflow:visible!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)) .avtv-art {
+ box-sizing:border-box!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;flex:none!important;
+ border:1px solid #FFCA42!important;border-radius:11px!important;align-self:stretch!important;background:#081626!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)) .avtv-copy {
+ display:block!important;box-sizing:border-box!important;width:100%!important;height:auto!important;min-height:0!important;flex:none!important;
+ padding:0!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card .avtv-copy a.avtv-event-card:is(.avtv-secondary,.avtv-read) {
+ box-sizing:border-box!important;display:grid!important;grid-template-rows:auto minmax(0,1fr)!important;align-items:center!important;justify-items:center!important;
+ width:100%!important;height:76px!important;min-height:76px!important;max-height:none!important;margin:0!important;padding:7px 5px!important;gap:4px!important;
+ border:1px solid rgba(255,202,66,.5)!important;border-radius:10px!important;
+ background:linear-gradient(145deg,#142c47,#091728)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07)!important;
+ text-align:center!important;text-decoration:none!important;letter-spacing:0!important;overflow:hidden!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-event-card:is(.avtv-secondary,.avtv-read):is(:hover,:focus-visible) {
+ border-color:#FFCA42!important;outline:2px solid #FFCA42;outline-offset:1px;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-event-card .avtv-event-date {
+ display:block!important;white-space:nowrap!important;color:#FFFF00!important;-webkit-text-fill-color:#FFFF00!important;
+ font:750 11px/1.2 system-ui,sans-serif!important;font-variant-numeric:tabular-nums!important;
+ width:100%!important;border-bottom:1px solid #FFCA4240;padding:0 0 4px!important;margin:0!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-event-card .avtv-event-name {
+ display:block!important;min-width:0!important;width:100%!important;color:#fff4db!important;-webkit-text-fill-color:#fff4db!important;
+ font:750 13px/1.15 system-ui,sans-serif!important;overflow-wrap:normal!important;hyphens:auto!important;white-space:normal!important;
+ margin:0!important;padding:0!important;align-self:center!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card .avtv-index {
+ position:absolute!important;z-index:3!important;left:5px!important;top:5px!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-art > button.avtv-play.avtv-watch {
+ position:absolute!important;z-index:4!important;inset:auto 0 0 auto!important;transform:none!important;
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ display:grid!important;place-items:end!important;padding:3px!important;margin:0!important;border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-art > button.avtv-play.avtv-watch span {
+ display:grid!important;place-items:center!important;width:30px!important;height:26px!important;border-radius:6px!important;
+ background:#FF0000!important;border:1px solid #ff4141!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+ font-size:12px!important;line-height:1!important;box-shadow:0 2px 6px #0009!important;
+}
+@media(min-width:1180px){
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)){flex:0 0 calc((100% - 88px)/7)!important}
+}
+@media(min-width:1051px) and (max-width:1179px){
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)){flex:0 0 calc((100% - 74px)/6)!important}
+}
+@media(min-width:821px) and (max-width:1050px){
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)){flex:0 0 calc((100% - 64px)/5)!important}
+}
+@media(min-width:541px) and (max-width:820px){
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)){flex:0 0 calc((100% - 46px)/3.45)!important}
+}
+@media(max-width:540px){
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)){
+  flex:0 0 max(66px,calc((100% - 50px)/4))!important;gap:5px!important;
+ }
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card .avtv-copy a.avtv-event-card:is(.avtv-secondary,.avtv-read){
+  height:79px!important;min-height:79px!important;padding:5px 3px!important;gap:3px!important;border-radius:8px!important;
+ }
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-event-card .avtv-event-date{
+  font-size:9px!important;padding-bottom:3px!important;
+ }
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-event-card .avtv-event-name{
+  font-size:10px!important;line-height:1.13!important;overflow-wrap:anywhere!important;
+ }
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card .avtv-index{
+  width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;left:4px!important;top:4px!important;
+ }
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-art > button.avtv-play.avtv-watch span{width:25px!important;height:22px!important}
+}
+@media(max-width:375px){
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card .avtv-copy a.avtv-event-card:is(.avtv-secondary,.avtv-read){padding-inline:1px!important}
+}
 </style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
