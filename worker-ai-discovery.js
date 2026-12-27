@@ -477,6 +477,13 @@ export default {
         .on('#astrovip-hero > .av-observatory-inner', { element(element) { element.remove(); } })
         .on('#astrovip-hero picture source[media="(max-width: 820px)"]', { element(element) { element.remove(); } })
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
+        // Orbit hero uses the same sized portrait on mobile and desktop.
+        // Preload only that actual LCP candidate; injected legacy V11 hints compete for bandwidth.
+        .on('link[rel="preload"][as="image"][href*="astrovip-hero-no-baked-buttons-20261111-optimized.webp"]', {
+          element(element) { element.removeAttribute('media'); }
+        })
+        .on('link[rel="preload"][as="image"][href*="astrovip-hero-premium-mobile-20261001.webp"]', removeMenuItem)
+        .on('link[rel="preload"][as="image"][href*="astrovip-hero-desktop-final-20261002.avif"]', removeMenuItem)
         .on('.avm-hero-copy', {
           element(element) {
             if (homeAuthorityMobileMounted) return;
