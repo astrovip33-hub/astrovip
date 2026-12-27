@@ -408,6 +408,20 @@ html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-fo
   html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-card a.avf-assurance-image {padding:8px 7px!important}
   html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-image .avf-assurance-desktop-label {font-size:11.5px!important}
 }
+/* Desktop badges: uniform visible image plates, fixed baseline and equal card dimensions. */
+@media(min-width:821px){
+  html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance {
+    width:min(520px,calc(100% - 24px))!important;max-width:520px!important;
+  }
+  html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-card a.avf-assurance-image {
+    grid-template-rows:68px 22px!important;height:112px!important;min-height:112px!important;
+    padding:8px 10px!important;gap:4px!important;
+  }
+  html:is(.av-ultra-home-production.av-future-cards,:root) body footer#astrovip-footer.avf-footer .avf-assurance-image img {
+    box-sizing:border-box!important;width:204px!important;height:68px!important;max-width:100%!important;max-height:68px!important;
+    object-fit:contain!important;background:#081626!important;border:1px solid rgba(255,202,66,.28)!important;border-radius:6px!important;
+  }
+}
 </style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
