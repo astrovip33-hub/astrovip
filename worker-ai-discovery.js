@@ -261,6 +261,80 @@ const CANONICAL_NAP_STYLE = `<style id="av-canonical-nap-style">.av-canonical-na
 const HOME_AUTHORITY_STYLE = `<style id="av-home-local-authority-style">.av-home-local-authority{box-sizing:border-box;width:min(1120px,calc(100% - 28px));margin:10px auto 16px;padding:9px 14px;border:1px solid rgba(231,198,106,.28);border-radius:12px;background:linear-gradient(180deg,rgba(8,17,13,.92),rgba(3,8,6,.96));color:#d8dfda;text-align:center;font:700 12px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}.av-home-local-authority strong{color:#f1d983}.av-home-local-authority a{color:#9cf4b7!important;font-weight:850;text-decoration:none}.av-home-local-authority a:hover{text-decoration:underline;text-underline-offset:3px}.av-home-local-authority--mobile{display:none}@media(max-width:820px){.av-home-local-authority--desktop{display:none!important}.av-home-local-authority--mobile{display:block!important;width:calc(100% - 24px);margin:9px 12px 13px;padding:9px 11px;font-size:11px;line-height:1.5;border-radius:11px}}</style>`;
 const HOME_AUTHORITY_MOBILE = `<div class="av-home-local-authority av-home-local-authority--mobile"><strong>Cătălin Smaranda · Astrolog București</strong> · Bulevardul Unirii 33 · Consultații 1:1 premium · 5,0/5 din 32 recenzii · <a href="/despre-astrovip/">Despre AstroVip</a></div>`;
 const HOME_AUTHORITY_DESKTOP = `<div class="av-home-local-authority av-home-local-authority--desktop"><strong>Cătălin Smaranda · Astrolog București</strong> · Bulevardul Unirii 33 · Consultații 1:1 premium · 5,0/5 din 32 recenzii · <a href="/despre-astrovip/">Despre AstroVip</a></div>`;
+const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* AstroVip desktop density: retain content, image proportions and all touch/mobile styles. */
+@media (min-width: 821px) {
+  /* Shared contact, consultation and footer rhythm. */
+  html body #contact, html body #av-home-translations {padding-block:26px!important}
+  html body #contact .av-contact-hub__inner {padding:16px 20px!important}
+  html body .av-contextual-consultation {margin-block:12px!important;padding-block:12px!important}
+  html body #astrovip-footer {padding-block:14px 12px!important}
+  html body #astrovip-footer .avf-shell {width:min(1280px,calc(100% - 48px))!important;max-width:1280px!important}
+  html body #astrovip-footer .avf-main {gap:12px!important;margin-bottom:10px!important}
+  html body #astrovip-footer .avf-column {padding-block:12px!important}
+  html body #astrovip-footer .avf-social {margin-block:4px!important}
+  html body #astrovip-footer .avf-tools {padding-block:10px!important}
+  html body #astrovip-footer .avf-legal {margin-top:8px!important;padding-block:8px!important}
+  html body #astrovip-footer .avf-assurance {margin-block:10px!important}
+  html body #astrovip-footer .av-canonical-nap {padding-block:12px!important;margin-top:8px!important}
+  /* Homepage: a consistent section rhythm instead of large blank gutters. */
+  html.av-ultra-home-production body #top > :is(#av-ultra-crystal,#cine-analizeaza-harta,#intrebari-frecvente,#av-explore-home,#av-home-payment-cta) {padding-block:16px!important}
+  html.av-ultra-home-production body #top #av-orbit-hero {padding-block:10px 12px!important}
+  html.av-ultra-home-production body #top #av-orbit-hero .av-orbit-layout {row-gap:4px!important}
+  html.av-ultra-home-production body #top #av-orbit-hero .av-home-hero-actions {padding-block:8px!important;gap:8px!important}
+  html.av-ultra-home-production body #top .av-trust-path,
+  html.av-ultra-home-production body #top :is(#intrebari-frecvente,#av-explore-home) .av-explore-inner {width:min(1240px,calc(100% - 48px))!important;max-width:1240px!important}
+  html.av-ultra-home-production body #top .av-trust-path {padding:16px!important;gap:10px!important;align-items:start}
+  html.av-ultra-home-production body #top .av-trust-path .av-trust-proof {gap:8px!important}
+  /* This editorial review card contains a short link, not the old full review widget.
+     The old 540px intrinsic placeholder was reserving a tall empty area off-screen. */
+  html.av-ultra-home-production body #top .av-trust-proof article#av-home-reviews {content-visibility:visible!important;contain-intrinsic-size:none!important;min-height:0!important;height:auto!important;padding:10px 14px!important}
+  html.av-ultra-home-production body #top .av-trust-proof article#av-home-example[data-av-study-layout="editorial"] {padding:14px!important;gap:16px!important}
+  html.av-ultra-home-production body #top #av-home-example[data-av-study-layout="editorial"] h3 {font-size:clamp(23px,2.4vw,32px)!important}
+  html.av-ultra-home-production body #top .av-trust-path .av-conv-studies {margin-block:2px!important}
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] {padding-block:12px!important}
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-track {gap:8px!important}
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-art {aspect-ratio:9/16!important;height:auto!important}
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature .avtv-art img {object-fit:contain!important}
+  /* Shared guide templates: preserve sidebar, article text, calculators and charts. */
+  html body.guide-page main .guide-hero {padding-block:34px 28px!important}
+  html body.guide-page main .guide-wrap.guide-breadcrumbs {padding-block:10px 4px!important}
+  html body.guide-page main .guide-wrap.guide-main {padding-block:14px 32px!important;width:min(1240px,calc(100% - 48px))!important;max-width:1240px!important}
+  html body.guide-page main .guide-layout {gap:16px!important}
+  html body.guide-page main .guide-content > section {padding:18px 22px!important;margin-bottom:12px!important}
+  html body.guide-page main .guide-content > .guide-author {margin-top:16px!important;padding-block:16px!important}
+  html body.guide-page main .guide-aside {gap:10px!important}
+  html body.guide-page .guide-footer {padding-block:16px!important}
+  /* Offers: retain every price, feature, and full-size booking button. */
+  html body.av-offers-dedicated main #oferte {padding-block:24px!important}
+  html body.av-offers-dedicated main #oferte .av-offers-head {margin-bottom:12px!important}
+  html body.av-offers-dedicated main #oferte .av-offers-grid {gap:10px!important}
+  html body.av-offers-dedicated main #oferte .av-offer {padding:13px!important}
+  html body.av-offers-dedicated main #oferte .av-offer .av-sapphire-features {padding-top:8px!important;gap:5px!important}
+  html body.av-offers-dedicated main #oferte .av-offer .av-sapphire-pay-note {padding-top:8px!important}
+  html body.av-offers-dedicated main #oferte .av-offers-note {margin-block:10px!important}
+  /* Knowledge-base and case-study index: use the space available rather than large gutters. */
+  html body main > .kb-hero {padding-block:18px 12px!important}
+  html body main > .kb-wrap {margin-block:14px!important}
+  html body main > .kb-wrap > .note {margin-block:14px!important;padding:14px!important}
+  html body main > .kb-wrap > .bar {margin-block:12px!important}
+  html body main > .kb-wrap > .grid {padding-bottom:20px!important;margin-bottom:18px!important;gap:12px!important}
+  html body main > .kb-wrap > .grid > .card > .copy {padding:13px!important}
+  html body main > .kb-wrap > section {margin-block:12px!important;padding-block:16px!important}
+  html body main > #studii-de-caz-home {padding-block:16px!important}
+  html body main > #studii-de-caz-home .av-case-showcase-frame {padding:14px!important}
+  html body main > #studii-de-caz-home .av-case-showcase-grid {gap:12px!important}
+  html body main > #studii-de-caz-home .av-case-showcase-copy {padding:12px!important}
+  html body .kb-foot {padding-block:16px!important}
+}
+@media (min-width: 1180px) {
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card {flex:0 0 calc((100% - 40px)/6)!important}
+  html.av-ultra-home-production body #top .av-trust-proof article#av-home-example[data-av-study-layout="editorial"] {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important}
+  html.av-ultra-home-production body #top .av-trust-path {grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  html.av-ultra-home-production body #top #av-home-example .av-home-study-cover {max-width:440px!important}
+  html body main > .kb-wrap:has(> .grid > .card) {width:min(1280px,calc(100% - 48px))!important;max-width:1280px!important}
+  html body main > .kb-wrap > .grid:has(> .card) {grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+</style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
 
@@ -531,6 +605,8 @@ export default {
         }});
       }
     }
+    // Final desktop-only density layer follows every existing style injected into head.
+    palette.on('head', {element(el) {el.append(DESKTOP_COMPACT_STYLE, {html:true});}});
     const gold = palette.transform(transformed);
     const goldHeaders = new Headers(gold.headers);
     goldHeaders.set('x-astrovip-palette', GOLD_RELEASE);
