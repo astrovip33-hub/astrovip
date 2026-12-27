@@ -262,6 +262,8 @@ const HOME_AUTHORITY_STYLE = `<style id="av-home-local-authority-style">.av-home
 const HOME_AUTHORITY_MOBILE = `<div class="av-home-local-authority av-home-local-authority--mobile"><strong>Cătălin Smaranda · Astrolog București</strong> · Bulevardul Unirii 33 · Consultații 1:1 premium · 5,0/5 din 32 recenzii · <a href="/despre-astrovip/">Despre AstroVip</a></div>`;
 const HOME_AUTHORITY_DESKTOP = `<div class="av-home-local-authority av-home-local-authority--desktop"><strong>Cătălin Smaranda · Astrolog București</strong> · Bulevardul Unirii 33 · Consultații 1:1 premium · 5,0/5 din 32 recenzii · <a href="/despre-astrovip/">Despre AstroVip</a></div>`;
 const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* AstroVip desktop density: retain content, image proportions and all touch/mobile styles. */
+.avf-assurance-desktop-label{display:none}
+
 @media (min-width: 821px) {
   /* Shared contact, consultation and footer rhythm. */
   html body #contact, html body #av-home-translations {padding-block:26px!important}
@@ -276,6 +278,18 @@ const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* Astr
   html body #astrovip-footer .avf-legal {margin-top:8px!important;padding-block:8px!important}
   html body #astrovip-footer .avf-assurance {margin-block:10px!important}
   html body #astrovip-footer .av-canonical-nap {padding-block:12px!important;margin-top:8px!important}
+  /* Remove decorative footer artwork while preserving every link and official badge. */
+  html body footer#astrovip-footer.avf-footer .avf-column--booking::before,
+  html body footer#astrovip-footer.avf-footer .avf-column--booking::after {content:none!important;display:none!important;background:none!important}
+  html body footer#astrovip-footer.avf-footer .avf-column--booking {min-height:0!important;justify-content:center!important;gap:8px!important}
+  html body footer#astrovip-footer.avf-footer .avf-column--booking .avf-actions {margin-top:8px!important}
+  html body footer#astrovip-footer.avf-footer .avf-assurance {display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:none!important;gap:10px 24px!important;padding:0!important;margin:8px auto!important;content-visibility:visible!important;contain-intrinsic-size:none!important}
+  html body footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card {display:block!important;flex:0 1 auto!important;min-width:0!important;min-height:0!important;height:auto!important;width:auto!important;padding:0!important;margin:0!important;position:relative!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;content-visibility:visible!important;contain-intrinsic-size:none!important}
+  html body footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card::before,
+  html body footer#astrovip-footer.avf-footer .avf-assurance section.avf-assurance-card::after {content:none!important;display:none!important}
+  html body footer#astrovip-footer.avf-footer .avf-assurance-card a.avf-assurance-image {display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;flex:0 1 auto!important;width:auto!important;min-height:44px!important;height:auto!important;padding:4px 8px!important;margin:0!important;border:0!important;background:none!important;box-shadow:none!important;color:inherit!important;opacity:1!important;visibility:visible!important;text-decoration:underline;text-underline-offset:3px}
+  html body footer#astrovip-footer.avf-footer .avf-assurance-image img {display:block!important;width:76px!important;height:28px!important;max-width:76px!important;object-fit:contain!important;opacity:1!important;visibility:visible!important}
+  html body footer#astrovip-footer.avf-footer .avf-assurance-image .avf-assurance-desktop-label {display:inline!important;font-size:12px!important;font-weight:650!important;line-height:1.35!important}
   /* Homepage: a consistent section rhythm instead of large blank gutters. */
   html.av-ultra-home-production body #top > :is(#av-ultra-crystal,#cine-analizeaza-harta,#intrebari-frecvente,#av-explore-home,#av-home-payment-cta) {padding-block:16px!important}
   html.av-ultra-home-production body #top #av-orbit-hero {padding-block:10px 12px!important}
@@ -498,6 +512,13 @@ export default {
     } };
     rewriter.on('head', {element(element) {element.append(ROYAL_BRAND_STYLE + UPRIGHT_LOGO_STYLE + HOLOGRAPHIC_EXPLORE_STYLE + SPECTACULAR_MOBILE_MENU_STYLE + (isHome ? '' : SAPPHIRE_PREVIEW_STYLE), {html:true});}});
     rewriter.on('header .av-header-wordmark', mountRoyalBrand);
+    // Keep official legal badges and accessible links, but provide visible compact text on desktop.
+    rewriter.on('footer#astrovip-footer .avf-assurance-card a.avf-assurance-image', {element(el) {
+      const href = el.getAttribute('href') || '';
+      const label = href === 'https://www.aar.org.ro/codul-etic/' ? 'Codul etic al astrologului' : href === 'https://reclamatiisal.anpc.ro/' ? 'ANPC · SAL' : '';
+      if (label) el.append('<span class="avf-assurance-desktop-label">'+label+'</span>', {html:true});
+    }});
+
     for (const [href,glyph,label,tone] of [["/harta-mea/","☸","Hartă natală<small>Gratuită</small>","#73dfff"],["/horoscop-azi/","☉","Horoscop azi","#ffdb85"],["/astrologie-predictiva/","◷","Previziuni","#aeacff"],["/sinastrie/","♡","Sinastrie","#ff9bd0"],["/astrocartografie-local-space/","⌖","Relocare","#6af5de"],["/numerologie/","№","Numerologie","#ffd591"]]) {
       rewriter.on('footer#astrovip-footer section[aria-labelledby="avf-explore-title"] > nav.avf-links > a[href="' + href + '"]', {element(element) {
         element.setAttribute('style',(element.getAttribute('style')||'')+';--av-holo-tone:'+tone);
