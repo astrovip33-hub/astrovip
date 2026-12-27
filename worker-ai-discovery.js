@@ -312,6 +312,15 @@ const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* Astr
   html body.av-offers-dedicated main #oferte .av-offer .av-sapphire-features {padding-top:8px!important;gap:5px!important}
   html body.av-offers-dedicated main #oferte .av-offer .av-sapphire-pay-note {padding-top:8px!important}
   html body.av-offers-dedicated main #oferte .av-offers-note {margin-block:10px!important}
+  /* Beat older route-specific density declarations without touching the mobile cascade. */
+  html body.av-offers-dedicated main#top section#oferte {padding-top:24px!important;padding-bottom:24px!important}
+  html.av-ultra-home-production body footer#astrovip-footer.avf-footer {padding-top:14px!important;padding-bottom:12px!important}
+  html body main > div.kb-wrap > div.grid:has(> a.card) {padding-bottom:20px!important;margin-bottom:18px!important}
+  html body main > #studii-de-caz-home .av-case-showcase-head {margin-bottom:12px!important}
+  html body main > #studii-de-caz-home .av-case-showcase-head > :is(h2,p) {margin-block:4px 8px!important;line-height:1.24!important}
+  html body main > #studii-de-caz-home .av-case-showcase-copy > :is(h3,p) {margin-block:4px 8px!important;line-height:1.45!important}
+  html body main > #studii-de-caz-home .av-case-showcase-copy h3 {line-height:1.25!important}
+  html.av-ultra-home-production body #top .av-trust-path .av-conv-studies {grid-column:1/-1!important}
   /* Knowledge-base and case-study index: use the space available rather than large gutters. */
   html body main > .kb-hero {padding-block:18px 12px!important}
   html body main > .kb-wrap {margin-block:14px!important}
@@ -331,6 +340,11 @@ const DESKTOP_COMPACT_STYLE = `<style id="av-desktop-compact-20261227">\n/* Astr
   html.av-ultra-home-production body #top .av-trust-proof article#av-home-example[data-av-study-layout="editorial"] {grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)!important}
   html.av-ultra-home-production body #top .av-trust-path {grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
   html.av-ultra-home-production body #top #av-home-example .av-home-study-cover {max-width:440px!important}
+  html.av-ultra-home-production body #top .av-trust-proof article#av-home-example[data-av-study-layout="editorial"] {grid-template-columns:minmax(0,440px) minmax(0,1fr)!important}
+  html.av-ultra-home-production body #top #av-home-example[data-av-study-layout="editorial"] > .av-study-editorial-copy {max-width:62ch!important}
+  html.av-ultra-home-production body #top .av-trust-path .av-trust-next {grid-column:1!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+  html.av-ultra-home-production body #top .av-trust-path .av-medical-home {grid-column:2!important;width:100%!important;max-width:none!important;margin:0!important;align-self:start!important}
+
   html body main > .kb-wrap:has(> .grid > .card) {width:min(1280px,calc(100% - 48px))!important;max-width:1280px!important}
   html body main > .kb-wrap > .grid:has(> .card) {grid-template-columns:repeat(4,minmax(0,1fr))!important}
 }
