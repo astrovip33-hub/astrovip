@@ -493,6 +493,24 @@ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avt
     background:#e60000!important;
   }
 }
+/* Red Ferrari rings on the episode and study sequence numbers, not on the dates. */
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature-meta > span:first-child,
+html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card .avtv-index {
+  box-sizing:border-box!important;display:inline-grid!important;place-items:center!important;
+  width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;
+  padding:0!important;border:1.5px solid #FF0000!important;border-radius:50%!important;
+  color:#FFFF00!important;-webkit-text-fill-color:#FFFF00!important;
+  background:#0b1c32!important;font-weight:850!important;line-height:1!important;
+}
+@media(max-width:540px){
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature-meta > span:first-child {
+    width:17px!important;height:17px!important;min-width:17px!important;min-height:17px!important;
+    justify-self:start!important;align-self:center!important;
+  }
+  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-feature-meta > span:last-child {
+    align-self:center!important;
+  }
+}
 </style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
