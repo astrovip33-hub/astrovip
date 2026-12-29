@@ -921,9 +921,18 @@ html.av-ultra-home-production body main#top:has(> #astrovip-hero #av-orbit-hero)
 }
 @media(min-width:821px) and (forced-colors:active){#av-site-header#av-site-header#av-site-header .av-header-row>a.brand.av-brand-premium .av-unified-sapphire-logo{transform:none!important}}
 @media(max-width:820px){
-/* The Worker paints a second, independent raster wordmark over the header.
-   Keep the real linked logo only, so the old art cannot cover language flags. */
-#av-site-header#av-site-header#av-site-header:has(#av-header-languages)>.av-sapphire-logo-art{display:none!important;visibility:hidden!important;opacity:0!important}
+/* Keep the visible sapphire wordmark, but fit its actual artwork within the
+   dedicated link slot. The underlying anchor stays the sole interactive logo. */
+#av-site-header#av-site-header#av-site-header:has(#av-header-languages)>.av-sapphire-logo-art{display:block!important;visibility:visible!important;opacity:1!important;transform:translate(-14px,-2px) scale(.82) skewX(10deg)!important;transform-origin:left center!important;pointer-events:none!important}
+}
+@media(max-width:350px){
+#av-site-header#av-site-header#av-site-header:has(#av-header-languages)>.av-sapphire-logo-art{transform:translate(-12px,-2px) scale(.75) skewX(10deg)!important}
+}
+@media(min-width:651px) and (max-width:820px){
+#av-site-header#av-site-header#av-site-header:has(#av-header-languages)>.av-sapphire-logo-art{transform:translate(-17px,-2px) scale(.82) skewX(10deg)!important}
+}
+@media(max-width:820px){
+#av-site-header#av-site-header#av-site-header .av-header-row>a.brand.av-brand-premium .av-header-lockup{opacity:0!important}
 #av-site-header#av-site-header#av-site-header .av-header-row>a.brand.av-brand-premium:has(.av-unified-sapphire-logo){overflow:hidden!important;isolation:isolate!important}
 #av-site-header#av-site-header#av-site-header .av-header-row>a.brand.av-brand-premium .av-unified-sapphire-logo{display:inline-block!important;visibility:visible!important;opacity:1!important;position:relative!important;left:0!important;top:0!important}
 }
