@@ -938,7 +938,7 @@ export default {
       })
       .on('script[src^="/assets/footer-orbit-20261026.js"]', {
         element(element) {
-          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261229-legal-uniform');
+          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261229-rome-koch-a11y');
         }
       })
       .on('script[src^="/assets/site-editor-runtime.js"]', {

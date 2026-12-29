@@ -95,18 +95,69 @@ jobs:
           READY=0
           for ATTEMPT in $(seq 1 12); do
             STATUS=$(curl -sS -o /tmp/preview.html -w '%{http_code}' "$URL")
-            if [ "$STATUS" = "200" ] &&
-               grep -Fq 'id="av-pro-title"' /tmp/preview.html &&
-               grep -Fq 'ux-refresh-20261008.css?v=20261008-header1' /tmp/preview.html &&
-               grep -Fq 'site-editor-runtime.js' /tmp/preview.html; then
-              READY=1
-              break
+            if [ "$STATUS" = "200" ]; then
+              if [[ "$GITHUB_REF" == refs/heads/perf/astrovip-* ]]; then
+                if grep -Fq 'id="astrovip-hero"' /tmp/preview.html &&
+                   grep -Fq 'id="av-chrono-ticker"' /tmp/preview.html &&
+                   grep -Fq '20261229-reflow' /tmp/preview.html &&
+                   grep -Fq '20261229-rome-koch-a11y' /tmp/preview.html; then
+                  READY=1
+                  break
+                fi
+              elif grep -Fq 'id="av-pro-title"' /tmp/preview.html &&
+                   grep -Fq 'ux-refresh-20261008.css?v=20261008-header1' /tmp/preview.html &&
+                   grep -Fq 'site-editor-runtime.js' /tmp/preview.html; then
+                READY=1
+                break
+              fi
             fi
             echo "Waiting for current preview: attempt=$ATTEMPT status=$STATUS"
             sleep 3
           done
           test "$READY" = "1"
           echo "Preview live: $URL"
+
+      - name: Compare mobile and desktop Lighthouse in production and isolated preview
+        if: startsWith(github.ref, 'refs/heads/perf/astrovip-')
+        shell: bash
+        run: |
+          set -euo pipefail
+          PREVIEW="https://astrovip-preview-ux-compact.astrovip33.workers.dev/"
+          curl -fsS "$PREVIEW" -o /tmp/av-perf-preview.html
+          grep -Fq '20261229-reflow' /tmp/av-perf-preview.html
+          grep -Fq '20261229-rome-koch-a11y' /tmp/av-perf-preview.html
+          CHROME_BIN=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          "$CHROME_BIN" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/av-perf-preview" about:blank >/tmp/av-perf-chrome.log 2>&1 &
+          for attempt in $(seq 1 30); do
+            curl -fsS --max-time 1 http://127.0.0.1:9222/json/version && break
+            sleep 1
+          done
+          for site in production preview; do
+            URL="$PREVIEW"
+            if [ "$site" = production ]; then URL="https://astrovip.ro/"; fi
+            for device in mobile desktop; do
+              FLAGS="--form-factor=mobile"
+              if [ "$device" = desktop ]; then FLAGS="--preset=desktop"; fi
+              npx --yes lighthouse@12 "$URL" --port=9222 --output=json --output-path="/tmp/av-perf-$site-$device.json" $FLAGS --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo
+            done
+          done
+          node <<'NODE'
+          const fs=require('fs');
+          for(const site of ['production','preview'])for(const device of ['mobile','desktop']){
+            const r=JSON.parse(fs.readFileSync('/tmp/av-perf-'+site+'-'+device+'.json','utf8'));
+            const cats=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score==null?null:Math.round(v.score*100)]));
+            const ids=['largest-contentful-paint','total-blocking-time','cumulative-layout-shift','aria-required-children','target-size','link-in-text-block','identical-links-same-purpose'];
+            console.log('AV_PERF '+site+' '+device+' '+JSON.stringify({scores:cats,audits:Object.fromEntries(ids.filter(k=>r.audits[k]).map(k=>[k,{score:r.audits[k].score,value:r.audits[k].displayValue}]))}));
+          }
+          NODE
+
+      - name: Save mobile and desktop comparison
+        if: always() && startsWith(github.ref, 'refs/heads/perf/astrovip-')
+        uses: actions/upload-artifact@v4
+        with:
+          name: astrovip-performance-comparison
+          path: /tmp/av-perf-*.json
+          if-no-files-found: warn
 
       - name: Verify approved homepage before production
         if: startsWith(github.ref, 'refs/heads/fix/home-render-20261012')
@@ -176,45 +227,3 @@ jobs:
           curl -fsS "$BASE/command-center/v11/os.css?v=$GITHUB_SHA" -o /tmp/marketing-os.css
           test -s /tmp/marketing-os.css
           echo "Marketing OS visual preview verified: $BASE/command-center/?preview=1"
-
-      - name: Compare mobile and desktop Lighthouse in production and isolated preview
-        if: startsWith(github.ref, 'refs/heads/perf/astrovip-')
-        shell: bash
-        run: |
-          set -euo pipefail
-          PREVIEW="https://astrovip-preview-ux-compact.astrovip33.workers.dev/"
-          curl -fsS "$PREVIEW" -o /tmp/av-perf-preview.html
-          grep -Fq '20261229-reflow' /tmp/av-perf-preview.html
-          grep -Fq '20261229-rome-koch-a11y' /tmp/av-perf-preview.html
-          CHROME_BIN=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
-          "$CHROME_BIN" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/av-perf-preview" about:blank >/tmp/av-perf-chrome.log 2>&1 &
-          for attempt in $(seq 1 30); do
-            curl -fsS --max-time 1 http://127.0.0.1:9222/json/version && break
-            sleep 1
-          done
-          for site in production preview; do
-            URL="$PREVIEW"
-            if [ "$site" = production ]; then URL="https://astrovip.ro/"; fi
-            for device in mobile desktop; do
-              FLAGS="--form-factor=mobile"
-              if [ "$device" = desktop ]; then FLAGS="--preset=desktop"; fi
-              npx --yes lighthouse@12 "$URL" --port=9222 --output=json --output-path="/tmp/av-perf-$site-$device.json" $FLAGS --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo
-            done
-          done
-          node <<'NODE'
-          const fs=require('fs');
-          for(const site of ['production','preview'])for(const device of ['mobile','desktop']){
-            const r=JSON.parse(fs.readFileSync('/tmp/av-perf-'+site+'-'+device+'.json','utf8'));
-            const cats=Object.fromEntries(Object.entries(r.categories).map(([k,v])=>[k,v.score==null?null:Math.round(v.score*100)]));
-            const ids=['largest-contentful-paint','total-blocking-time','cumulative-layout-shift','aria-required-children','target-size','link-in-text-block','identical-links-same-purpose'];
-            console.log('AV_PERF '+site+' '+device+' '+JSON.stringify({scores:cats,audits:Object.fromEntries(ids.filter(k=>r.audits[k]).map(k=>[k,{score:r.audits[k].score,value:r.audits[k].displayValue}]))}));
-          }
-          NODE
-
-      - name: Save mobile and desktop comparison
-        if: always() && startsWith(github.ref, 'refs/heads/perf/astrovip-')
-        uses: actions/upload-artifact@v4
-        with:
-          name: astrovip-performance-comparison
-          path: /tmp/av-perf-*.json
-          if-no-files-found: warn
