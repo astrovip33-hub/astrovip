@@ -934,7 +934,7 @@ export default {
       })
       .on('script[src^="/assets/footer-orbit-20261026.js"]', {
         element(element) {
-          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261229-legal-bottom');
+          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261229-legal-uniform');
         }
       })
       .on('script[src^="/assets/site-editor-runtime.js"]', {
