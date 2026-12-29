@@ -123,15 +123,26 @@ jobs:
         run: |
           set -euo pipefail
           PREVIEW="https://astrovip-preview-ux-compact.astrovip33.workers.dev/"
-          curl -fsS "$PREVIEW" -o /tmp/av-perf-preview.html
-          grep -Fq '20261229-reflow' /tmp/av-perf-preview.html
-          grep -Fq '20261229-rome-koch-a11y' /tmp/av-perf-preview.html
-          CHROME_BIN=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser)
+          # Verify preview already waited for both version markers; reuse that response.
+          test -s /tmp/preview.html
+          grep -Fq '20261229-reflow' /tmp/preview.html
+          grep -Fq '20261229-rome-koch-a11y' /tmp/preview.html
+          echo "Verified preview commit markers"
+          CHROME_BIN=$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser || true)
+          if [ -z "$CHROME_BIN" ]; then
+            npm install --no-save --ignore-scripts --package-lock=false playwright@1.62.1
+            npx playwright install --with-deps chromium --only-shell
+            CHROME_BIN=$(find "$HOME/.cache/ms-playwright" -type f -name chrome-headless-shell -print -quit)
+          fi
+          test -x "$CHROME_BIN"
+          echo "Chrome binary verified"
           "$CHROME_BIN" --headless=new --no-sandbox --disable-dev-shm-usage --disable-gpu --remote-debugging-address=127.0.0.1 --remote-debugging-port=9222 --user-data-dir="$RUNNER_TEMP/av-perf-preview" about:blank >/tmp/av-perf-chrome.log 2>&1 &
           for attempt in $(seq 1 30); do
-            curl -fsS --max-time 1 http://127.0.0.1:9222/json/version && break
+            if curl -fsS --max-time 1 http://127.0.0.1:9222/json/version; then break; fi
             sleep 1
           done
+          curl -fsS --max-time 2 http://127.0.0.1:9222/json/version >/dev/null
+          echo "Chrome debugging ready"
           for site in production preview; do
             URL="$PREVIEW"
             if [ "$site" = production ]; then URL="https://astrovip.ro/"; fi
