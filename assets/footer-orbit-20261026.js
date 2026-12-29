@@ -112,7 +112,7 @@
   root.setAttribute('role','region');
   root.setAttribute('aria-label','Axele astrologice în timp real pentru Roma, Italia, sistem Koch');
   root.title = 'Zodiac tropical · Roma 41.9028° N, 12.4964° E · Koch · actualizare la 15 secunde';
-  root.innerHTML = '<div class="avra-header"><div class="avra-label"><span class="avra-city">ROMA · ITALIA <small>KOCH</small></span><time class="avra-clock" aria-label="Data și ora locală în Roma"></time></div><button class="avra-pause" type="button" aria-label="Oprește rularea axelor" aria-pressed="false">Ⅱ</button></div><div class="avra-window" tabindex="0" aria-label="Perechi de case Koch"><div class="avra-track"><div class="avra-run" role="list"><span class="avra-state">Se calculează axele…</span></div><div class="avra-run" aria-hidden="true"></div></div></div>';
+  root.innerHTML = '<div class="avra-header"><div class="avra-label"><span class="avra-city">ROMA · ITALIA <small>KOCH</small></span><time class="avra-clock" aria-label="Data și ora locală în Roma"></time></div><button class="avra-pause" type="button" aria-label="Oprește rularea axelor" aria-pressed="false">Ⅱ</button></div><div class="avra-window" tabindex="0" aria-label="Perechi de case Koch"><div class="avra-track"><div class="avra-run" role="list"><span class="avra-state" role="listitem">Se calculează axele…</span></div><div class="avra-run" aria-hidden="true"></div></div></div>';
   (footer.querySelector('.avf-shell') || footer).append(root);
   // Keep the existing legal links last in the footer, after the ticker and contact details.
   const assurance = footer.querySelector('.avf-assurance');
@@ -193,7 +193,7 @@
       const html=pairLabels.map((label,i)=>'<span class="avra-pair" role="listitem"><b>'+label+'</b><span class="avra-pos">'+format(data.cusps[i+1])+'</span><span class="avra-sep">/</span><span class="avra-pos">'+format(data.cusps[i+7])+'</span></span>').join('');
       runs.forEach(run=>{if(run.innerHTML!==html)run.innerHTML=html});
       root.dataset.ready='1';
-    }catch(error){runs[0].textContent='Axele nu sunt disponibile momentan.';root.dataset.ready='0'}
+    }catch(error){runs[0].innerHTML='<span class="avra-state" role="listitem">Axele nu sunt disponibile momentan.</span>';root.dataset.ready='0'}
   };
   const load=(path,check)=>new Promise((resolve,reject)=>{
     if(check())return resolve();
@@ -210,7 +210,7 @@
       await load('/assets/vendor/astronomy-engine-2.1.19.min.js',()=>!!window.Astronomy);
       await load('/assets/koch-houses.js',()=>!!window.AstroVipKoch);
       ready=true;render();
-    }catch(e){runs[0].textContent='Axele nu sunt disponibile momentan.';started=false}
+    }catch(e){runs[0].innerHTML='<span class="avra-state" role="listitem">Axele nu sunt disponibile momentan.</span>';started=false}
   }
   function sync(){
     if(timer){clearInterval(timer);timer=0}
