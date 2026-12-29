@@ -107,8 +107,9 @@
   'use strict';
   const footer = document.getElementById('astrovip-footer');
   if (!footer || document.getElementById('av-rome-axes')) return;
-  const root = document.createElement('section');
+  const root = document.createElement('div');
   root.id = 'av-rome-axes';
+  root.setAttribute('role','region');
   root.setAttribute('aria-label','Axele astrologice în timp real pentru Roma, Italia, sistem Koch');
   root.title = 'Zodiac tropical · Roma 41.9028° N, 12.4964° E · Koch · actualizare la 15 secunde';
   root.innerHTML = '<div class="avra-label"><span>ROMA · ITALIA</span><small>KOCH</small></div><div class="avra-window" tabindex="0" aria-label="Perechi de case Koch"><div class="avra-track"><div class="avra-run" role="list"><span class="avra-state">Se calculează axele…</span></div><div class="avra-run" aria-hidden="true"></div></div></div><button class="avra-pause" type="button" aria-label="Oprește rularea axelor" aria-pressed="false">Ⅱ</button>';
@@ -116,7 +117,7 @@
   const css = document.createElement('style');
   css.id = 'av-rome-axes-css';
   css.textContent = `
-#av-rome-axes{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:8px 0 0;padding:5px 7px;background:linear-gradient(100deg,#071525,#102b47 50%,#071525);border:1px solid #d5b558;border-radius:10px;overflow:hidden;color:#f4f8ff;font:700 13px/1.2 Inter,system-ui,sans-serif}
+#av-rome-axes{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:8px 0 0!important;padding:5px 7px!important;height:auto!important;min-height:0!important;max-height:none!important;background:linear-gradient(100deg,#071525,#102b47 50%,#071525)!important;border:1px solid #d5b558!important;border-radius:10px!important;overflow:hidden!important;color:#f4f8ff;font:700 13px/1.2 Inter,system-ui,sans-serif}
 #av-rome-axes .avra-label{display:grid;flex:0 0 auto;gap:2px;white-space:nowrap;color:yellow!important;font-size:10px;font-weight:850;letter-spacing:.045em;text-align:center;padding:0 5px}
 #av-rome-axes .avra-label small{color:#92d9ff!important;font-size:9px;letter-spacing:.12em}
 #av-rome-axes .avra-window{flex:1 1 0;min-width:0;overflow:hidden;position:relative}
@@ -131,7 +132,7 @@
 #av-rome-axes .avra-pause{flex:0 0 auto;box-sizing:border-box;min-width:30px;width:30px;height:30px;display:grid;place-items:center;margin:0;padding:0;border:1px solid #d5b55880;border-radius:7px;background:#10273d;color:yellow!important;font:800 14px/1 system-ui;cursor:pointer}
 #av-rome-axes[data-paused="1"] .avra-track,#av-rome-axes .avra-window:focus-within .avra-track,#av-rome-axes:hover .avra-track{animation-play-state:paused}
 @keyframes avRomeAxesScroll{to{transform:translateX(-50%)}}
-@media(max-width:600px){#av-rome-axes{gap:4px;padding:4px;margin-top:6px;border-radius:8px;font-size:12px}#av-rome-axes .avra-label{font-size:9px;padding:0 3px}#av-rome-axes .avra-label small{font-size:8px}#av-rome-axes .avra-pair{gap:5px;padding:0 9px}#av-rome-axes .avra-pause{width:28px;min-width:28px;height:28px}}
+@media(max-width:600px){#av-rome-axes{gap:4px;padding:4px!important;margin-top:6px!important;border-radius:8px!important;font-size:12px}#av-rome-axes .avra-label{font-size:9px;padding:0 3px}#av-rome-axes .avra-label small{font-size:8px}#av-rome-axes .avra-pair{gap:5px;padding:0 9px}#av-rome-axes .avra-pause{width:28px;min-width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){#av-rome-axes[data-ready="1"] .avra-track{animation:none;will-change:auto}#av-rome-axes .avra-window{overflow-x:auto}#av-rome-axes .avra-run[aria-hidden="true"],#av-rome-axes .avra-pause{display:none}}
 `;
   document.head.append(css);
