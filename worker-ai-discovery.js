@@ -798,6 +798,20 @@ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avt
 @media(max-width:540px) and (prefers-reduced-motion:reduce){html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)),html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)):nth-child(n){scale:1!important;translate:none!important}}
 @media(max-width:540px) and (forced-colors:active){html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider]::after{display:none!important}}
 @media(max-width:359px){html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)){flex:0 0 calc((100% - 8px)/3)!important}}
+/* Mobile holo-console: all layers sit in the existing lower tile only.
+   Opaque portraits, original outline, dimensions and red Play stay unchanged. */
+@media(max-width:820px) and (forced-colors:none){
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card:is(.avtv-feature,:not(.avtv-feature)){
+  background:
+   linear-gradient(135deg,transparent 0%,transparent 11%,#8aeaff55 12%,transparent 13%,transparent 86%,#ffda7550 87%,transparent 88%) bottom/100% 84px no-repeat padding-box,
+   linear-gradient(0deg,#17d8ff75 0px,transparent 2px,transparent 96%,#a1edff4a 100%) bottom/100% 84px no-repeat padding-box,
+   radial-gradient(ellipse at 50% 100%,#1984da83 0%,#123a6c45 45%,transparent 70%) bottom/100% 84px no-repeat padding-box,
+   linear-gradient(156deg,#174981 0%,#0a1e40 37%,#071b35 63%,#124c7b 100%) bottom/100% 84px no-repeat padding-box,
+   linear-gradient(157deg,#194766e8 0%,#061927f5 54%,#092c43e8 100%) padding-box,
+   linear-gradient(135deg,#dffcff 0%,#29d7ff 19%,#a5efff 34%,#b3934e 52%,#24caff 75%,#c9ffff 100%) border-box!important;
+ }
+ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card .avtv-copy a.avtv-event-card:is(.avtv-secondary,.avtv-read){background:transparent!important}
+}
 </style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
