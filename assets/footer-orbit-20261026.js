@@ -112,15 +112,16 @@
   root.setAttribute('role','region');
   root.setAttribute('aria-label','Axele astrologice în timp real pentru Roma, Italia, sistem Koch');
   root.title = 'Zodiac tropical · Roma 41.9028° N, 12.4964° E · Koch · actualizare la 15 secunde';
-  root.innerHTML = '<div class="avra-label"><span>ROMA · ITALIA</span><small>KOCH</small></div><div class="avra-window" tabindex="0" aria-label="Perechi de case Koch"><div class="avra-track"><div class="avra-run" role="list"><span class="avra-state">Se calculează axele…</span></div><div class="avra-run" aria-hidden="true"></div></div></div><button class="avra-pause" type="button" aria-label="Oprește rularea axelor" aria-pressed="false">Ⅱ</button>';
+  root.innerHTML = '<div class="avra-header"><div class="avra-label"><span>ROMA · ITALIA</span><small>KOCH</small></div><button class="avra-pause" type="button" aria-label="Oprește rularea axelor" aria-pressed="false">Ⅱ</button></div><div class="avra-window" tabindex="0" aria-label="Perechi de case Koch"><div class="avra-track"><div class="avra-run" role="list"><span class="avra-state">Se calculează axele…</span></div><div class="avra-run" aria-hidden="true"></div></div></div>';
   (footer.querySelector('.avf-shell') || footer).append(root);
   const css = document.createElement('style');
   css.id = 'av-rome-axes-css';
   css.textContent = `
-#av-rome-axes{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:8px 0 0!important;padding:5px 7px!important;height:auto!important;min-height:0!important;max-height:none!important;background:linear-gradient(100deg,#071525,#102b47 50%,#071525)!important;border:1px solid #d5b558!important;border-radius:10px!important;overflow:hidden!important;color:#f4f8ff;font:700 13px/1.2 Inter,system-ui,sans-serif}
-#av-rome-axes .avra-label{display:grid;flex:0 0 auto;gap:2px;white-space:nowrap;color:yellow!important;font-size:10px;font-weight:850;letter-spacing:.045em;text-align:center;padding:0 5px}
-#av-rome-axes .avra-label small{color:#92d9ff!important;font-size:9px;letter-spacing:.12em}
-#av-rome-axes .avra-window{flex:1 1 0;min-width:0;overflow:hidden;position:relative}
+#av-rome-axes{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:8px 0 0!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;color:#f4f8ff;font:700 13px/1.2 Inter,system-ui,sans-serif}
+#av-rome-axes .avra-header{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:stretch;min-width:0}
+#av-rome-axes .avra-label{display:flex;align-items:center;justify-content:center;gap:10px;box-sizing:border-box;min-width:0;min-height:38px;white-space:nowrap;color:yellow!important;font-size:12px;font-weight:850;letter-spacing:.065em;text-align:center;padding:5px 10px;border:1px solid #d5b558;border-radius:9px;background:linear-gradient(110deg,#102b47,#071525);box-shadow:inset 0 1px 0 #f4deb029}
+#av-rome-axes .avra-label small{color:#92d9ff!important;font-size:10px;letter-spacing:.12em;border-left:1px solid #d5b55877;padding-left:9px}
+#av-rome-axes .avra-window{box-sizing:border-box;width:100%;max-width:100%;min-width:0;overflow:hidden;position:relative;padding:4px 0;border:1px solid #d5b558!important;border-radius:9px!important;background:linear-gradient(100deg,#071525,#102b47 50%,#071525)!important}
 #av-rome-axes .avra-track{display:flex;width:max-content;will-change:transform}
 #av-rome-axes[data-ready="1"] .avra-track{animation:avRomeAxesScroll 36s linear infinite;animation-play-state:running}
 #av-rome-axes .avra-run{display:flex;flex:none;align-items:center;white-space:nowrap}
@@ -129,11 +130,11 @@
 #av-rome-axes .avra-pos{color:#ecf7ff!important}
 #av-rome-axes .avra-sep{color:#8edbff!important}
 #av-rome-axes .avra-state{padding:0 12px;color:#c1d9ec}
-#av-rome-axes .avra-pause{flex:0 0 auto;box-sizing:border-box;min-width:30px;width:30px;height:30px;display:grid;place-items:center;margin:0;padding:0;border:1px solid #d5b55880;border-radius:7px;background:#10273d;color:yellow!important;font:800 14px/1 system-ui;cursor:pointer}
+#av-rome-axes .avra-pause{box-sizing:border-box;width:44px;min-width:44px;min-height:44px;height:100%;display:grid;place-items:center;margin:0;padding:0;border:1px solid #d5b558;border-radius:9px;background:linear-gradient(145deg,#24486d,#0a192d);color:yellow!important;font:800 18px/1 system-ui;cursor:pointer}#av-rome-axes .avra-pause:focus-visible{outline:2px solid #92d9ff;outline-offset:2px}
 #av-rome-axes[data-ready="1"][data-paused="1"] .avra-track{animation-play-state:paused}
 @keyframes avRomeAxesScroll{to{transform:translateX(-50%)}}
-@media(max-width:600px){#av-rome-axes{gap:4px;padding:4px!important;margin-top:6px!important;border-radius:8px!important;font-size:12px}#av-rome-axes .avra-label{font-size:9px;padding:0 3px}#av-rome-axes .avra-label small{font-size:8px}#av-rome-axes .avra-pair{gap:5px;padding:0 9px}#av-rome-axes .avra-pause{width:28px;min-width:28px;height:28px}}
-@media(prefers-reduced-motion:reduce){#av-rome-axes[data-ready="1"] .avra-track{animation:none;will-change:auto}#av-rome-axes .avra-window{overflow-x:auto}#av-rome-axes .avra-run[aria-hidden="true"],#av-rome-axes .avra-pause{display:none}}
+@media(max-width:600px){#av-rome-axes{gap:4px;margin-top:6px!important;font-size:12px}#av-rome-axes .avra-label{font-size:11px;padding:4px 6px}#av-rome-axes .avra-label small{font-size:9px}#av-rome-axes .avra-pair{gap:5px;padding:0 9px}}
+@media(prefers-reduced-motion:reduce){#av-rome-axes[data-ready="1"] .avra-track{animation:none;will-change:auto}#av-rome-axes .avra-window{overflow-x:auto}#av-rome-axes .avra-header{grid-template-columns:minmax(0,1fr)}#av-rome-axes .avra-run[aria-hidden="true"],#av-rome-axes .avra-pause{display:none}}
 `;
   document.head.append(css);
   const track=root.querySelector('.avra-track'),runs=root.querySelectorAll('.avra-run'),button=root.querySelector('.avra-pause');
