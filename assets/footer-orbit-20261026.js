@@ -101,3 +101,89 @@
     }).observe(footer);
   }
 })();
+
+/* AstroVip | Axele Romei, Koch — bandă compactă la baza footerului */
+(() => {
+  'use strict';
+  const footer = document.getElementById('astrovip-footer');
+  if (!footer || document.getElementById('av-rome-axes')) return;
+  const root = document.createElement('section');
+  root.id = 'av-rome-axes';
+  root.setAttribute('aria-label','Axele astrologice în timp real pentru Roma, Italia, sistem Koch');
+  root.title = 'Zodiac tropical · Roma 41.9028° N, 12.4964° E · Koch · actualizare la 15 secunde';
+  root.innerHTML = '<div class="avra-label"><span>ROMA · ITALIA</span><small>KOCH</small></div><div class="avra-window" tabindex="0" aria-label="Perechi de case Koch"><div class="avra-track"><div class="avra-run" role="list"><span class="avra-state">Se calculează axele…</span></div><div class="avra-run" aria-hidden="true"></div></div></div><button class="avra-pause" type="button" aria-label="Oprește rularea axelor" aria-pressed="false">Ⅱ</button>';
+  (footer.querySelector('.avf-shell') || footer).append(root);
+  const css = document.createElement('style');
+  css.id = 'av-rome-axes-css';
+  css.textContent = `
+#av-rome-axes{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:8px 0 0;padding:5px 7px;background:linear-gradient(100deg,#071525,#102b47 50%,#071525);border:1px solid #d5b558;border-radius:10px;overflow:hidden;color:#f4f8ff;font:700 13px/1.2 Inter,system-ui,sans-serif}
+#av-rome-axes .avra-label{display:grid;flex:0 0 auto;gap:2px;white-space:nowrap;color:yellow!important;font-size:10px;font-weight:850;letter-spacing:.045em;text-align:center;padding:0 5px}
+#av-rome-axes .avra-label small{color:#92d9ff!important;font-size:9px;letter-spacing:.12em}
+#av-rome-axes .avra-window{flex:1 1 0;min-width:0;overflow:hidden;position:relative}
+#av-rome-axes .avra-track{display:flex;width:max-content;will-change:transform}
+#av-rome-axes[data-ready="1"] .avra-track{animation:avRomeAxesScroll 48s linear infinite}
+#av-rome-axes .avra-run{display:flex;flex:none;align-items:center;white-space:nowrap}
+#av-rome-axes .avra-pair{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0 12px;border-right:1px solid #d5b55855;font-variant-numeric:tabular-nums}
+#av-rome-axes .avra-pair b{color:yellow!important;font-weight:850}
+#av-rome-axes .avra-pos{color:#ecf7ff!important}
+#av-rome-axes .avra-sep{color:#8edbff!important}
+#av-rome-axes .avra-state{padding:0 12px;color:#c1d9ec}
+#av-rome-axes .avra-pause{flex:0 0 auto;box-sizing:border-box;min-width:30px;width:30px;height:30px;display:grid;place-items:center;margin:0;padding:0;border:1px solid #d5b55880;border-radius:7px;background:#10273d;color:yellow!important;font:800 14px/1 system-ui;cursor:pointer}
+#av-rome-axes[data-paused="1"] .avra-track,#av-rome-axes .avra-window:focus-within .avra-track,#av-rome-axes:hover .avra-track{animation-play-state:paused}
+@keyframes avRomeAxesScroll{to{transform:translateX(-50%)}}
+@media(max-width:600px){#av-rome-axes{gap:4px;padding:4px;margin-top:6px;border-radius:8px;font-size:12px}#av-rome-axes .avra-label{font-size:9px;padding:0 3px}#av-rome-axes .avra-label small{font-size:8px}#av-rome-axes .avra-pair{gap:5px;padding:0 9px}#av-rome-axes .avra-pause{width:28px;min-width:28px;height:28px}}
+@media(prefers-reduced-motion:reduce){#av-rome-axes[data-ready="1"] .avra-track{animation:none;will-change:auto}#av-rome-axes .avra-window{overflow-x:auto}#av-rome-axes .avra-run[aria-hidden="true"],#av-rome-axes .avra-pause{display:none}}
+`;
+  document.head.append(css);
+  const track=root.querySelector('.avra-track'),runs=root.querySelectorAll('.avra-run'),button=root.querySelector('.avra-pause');
+  button.addEventListener('click',() => {
+    const paused=root.dataset.paused!=='1';
+    root.dataset.paused=paused?'1':'0';
+    button.setAttribute('aria-pressed',String(paused));
+    button.setAttribute('aria-label',paused?'Pornește rularea axelor':'Oprește rularea axelor');
+    button.textContent=paused?'▶':'Ⅱ';
+  });
+  const signs=['Berbec','Taur','Gemeni','Rac','Leu','Fecioară','Balanță','Scorpion','Săgetător','Capricorn','Vărsător','Pești'];
+  const glyphs=['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+  const pairLabels=['1/7 · ASC/DSC','2/8','3/9','4/10 · IC/MC','5/11','6/12'];
+  const format=lon=>{
+    const mins=((Math.round(lon*60)%21600)+21600)%21600;
+    const sign=Math.floor(mins/1800), within=mins%1800;
+    return String(Math.floor(within/60)).padStart(2,'0')+'°'+String(within%60).padStart(2,'0')+'′ '+glyphs[sign]+' '+signs[sign];
+  };
+  let timer=0,visible=false,started=false,ready=false;
+  const render=()=>{
+    if(!ready||document.hidden||!visible)return;
+    try{
+      const data=window.AstroVipKoch.calculate(new Date(),41.9028,12.4964);
+      const html=pairLabels.map((label,i)=>'<span class="avra-pair" role="listitem"><b>'+label+'</b><span class="avra-pos">'+format(data.cusps[i+1])+'</span><span class="avra-sep">/</span><span class="avra-pos">'+format(data.cusps[i+7])+'</span></span>').join('');
+      runs.forEach(run=>{if(run.innerHTML!==html)run.innerHTML=html});
+      root.dataset.ready='1';
+    }catch(error){runs[0].textContent='Axele nu sunt disponibile momentan.';root.dataset.ready='0'}
+  };
+  const load=(path,check)=>new Promise((resolve,reject)=>{
+    if(check())return resolve();
+    const found=Array.from(document.scripts).find(s=>s.src.includes(path));
+    const s=found||document.createElement('script');
+    const onload=()=>check()?resolve():reject(new Error('Missing '+path));
+    s.addEventListener('load',onload,{once:true});s.addEventListener('error',reject,{once:true});
+    if(!found){s.src=path;s.async=true;document.head.append(s)}
+    setTimeout(()=>check()?resolve():reject(new Error('Timeout '+path)),12000);
+  });
+  async function activate(){
+    if(started)return;started=true;
+    try{
+      await load('/assets/vendor/astronomy-engine-2.1.19.min.js',()=>!!window.Astronomy);
+      await load('/assets/koch-houses.js',()=>!!window.AstroVipKoch);
+      ready=true;render();
+    }catch(e){runs[0].textContent='Axele nu sunt disponibile momentan.';started=false}
+  }
+  function sync(){
+    if(timer){clearInterval(timer);timer=0}
+    if(visible&&!document.hidden){activate();render();timer=setInterval(render,15000)}
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries=>{visible=entries.some(e=>e.isIntersecting);sync()},{rootMargin:'250px'}).observe(root);
+  }else{visible=true;sync()}
+  document.addEventListener('visibilitychange',sync);
+})();
