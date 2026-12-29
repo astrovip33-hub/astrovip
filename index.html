@@ -949,16 +949,23 @@ html.av-mobile-approved body.av-ux-refresh:not(.guide-page):has(>header#av-site-
 #av-site-header .av-header-row>#av-header-languages{left:177px!important;right:49px!important}
 }
 @media(min-width:351px) and (max-width:650px){
-#av-site-header .av-header-row>#av-header-languages{left:113px!important;right:calc(max(3px,6.2% - 24.5px) + 51px)!important}
+#av-site-header .av-header-row>#av-header-languages{left:110px!important;right:calc(max(3px,6.2% - 24.5px) + 52px)!important}
 #av-site-header#av-site-header#av-site-header .av-header-row>a.brand.av-brand-premium{width:106px!important;max-width:106px!important}
 }
 @media(max-width:350px){
-#av-site-header .av-header-row>#av-header-languages{left:105px!important;right:54px!important}
+#av-site-header .av-header-row>#av-header-languages{left:103px!important;right:55px!important}
 #av-site-header#av-site-header#av-site-header .av-header-row>a.brand.av-brand-premium{width:98px!important;max-width:98px!important}
 }
 @media(min-width:651px) and (max-width:820px){
 #av-site-header .av-header-row>#av-header-languages{left:140px!important;right:60px!important}
 #av-site-header#av-site-header#av-site-header .av-header-row>a.brand.av-brand-premium{width:132px!important;max-width:132px!important}
+}
+/* Mobile action dock: no page content visible through the bottom margins. */
+@media(max-width:820px){
+html body:not(.guide-page):has(> .av-mobile-sticky){padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))!important}
+html body:not(.guide-page) .av-mobile-sticky{left:0!important;right:0!important;bottom:0!important;width:100%!important;max-width:none!important;margin:0!important;box-sizing:border-box!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))!important;border:0!important;border-top:1px solid #d5b55899!important;border-radius:16px 16px 0 0!important;background:#07101b!important;box-shadow:0 -4px 18px #0006!important;backdrop-filter:none!important}
+html body:not(.guide-page) .av-mobile-sticky>a{min-height:44px!important;width:100%!important;box-sizing:border-box!important;margin:0!important}
+html:has(body:not(.guide-page) > .av-mobile-sticky){scroll-padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
 }
 </style>
 </head>
