@@ -932,6 +932,11 @@ export default {
           element.append(LLMS_DISCOVERY_LINK + CANONICAL_NAP_STYLE + (isHome ? "<style id=\"av-royal-elite-2027\">#astrovip-footer.avf-footer{position:relative!important;overflow:hidden!important;background:#081626!important;border-top:1px solid #9a8b6a44!important;border-radius:0!important;box-shadow:none!important}#astrovip-footer .avf-shell{background:transparent!important}#astrovip-footer .avf-assurance{gap:12px!important}#astrovip-footer .avf-assurance-card{position:relative!important;overflow:hidden!important;border:1px solid #c9ab6a!important;border-radius:38px 12px 38px 12px!important;padding:12px!important;box-sizing:border-box!important;background:linear-gradient(145deg,#87c9ff55,#193e73 25%,#07142d 65%,#244c83)!important;box-shadow:0 12px 18px #0009,0 0 16px #2c8cff55,inset 0 2px 3px #fff6!important}#astrovip-footer .avf-assurance-card:nth-child(2){border-radius:12px 38px 12px 38px!important}#astrovip-footer .avf-assurance-image{background:transparent!important;border:0!important;box-shadow:none!important}#astrovip-footer .avf-assurance-card:hover{box-shadow:0 0 25px #58baff88!important}#astrovip-footer .av-canonical-nap{padding:22px 10px!important;border-top:1px solid #d6bd80!important;border-bottom:1px solid #7398cc!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#e1ebff!important}#astrovip-footer .av-canonical-nap strong{color:#ffe4ac!important;font-family:Georgia,serif!important;font-size:17px!important}#astrovip-footer .av-canonical-nap a{color:#ffe3a2!important}</style>" + FUTURE_CARDS_STYLE + HOME_AUTHORITY_STYLE : ''), { html: true });
         }
       })
+      .on('script[src^="/assets/footer-orbit-20261026.js"]', {
+        element(element) {
+          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261229-legal-bottom');
+        }
+      })
       .on('script[src^="/assets/site-editor-runtime.js"]', {
         element(element) {
           if (isHome) element.setAttribute('src', '/assets/site-editor-runtime.js?v=20261216-audit-clean');

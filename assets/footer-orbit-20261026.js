@@ -114,9 +114,23 @@
   root.title = 'Zodiac tropical · Roma 41.9028° N, 12.4964° E · Koch · actualizare la 15 secunde';
   root.innerHTML = '<div class="avra-header"><div class="avra-label"><span class="avra-city">ROMA · ITALIA <small>KOCH</small></span><time class="avra-clock" aria-label="Data și ora locală în Roma"></time></div><button class="avra-pause" type="button" aria-label="Oprește rularea axelor" aria-pressed="false">Ⅱ</button></div><div class="avra-window" tabindex="0" aria-label="Perechi de case Koch"><div class="avra-track"><div class="avra-run" role="list"><span class="avra-state">Se calculează axele…</span></div><div class="avra-run" aria-hidden="true"></div></div></div>';
   (footer.querySelector('.avf-shell') || footer).append(root);
+  // Keep the existing legal links last in the footer, after the ticker and contact details.
+  const assurance = footer.querySelector('.avf-assurance');
+  if (assurance) {
+    assurance.id = 'av-footer-legal-compact';
+    footer.append(assurance);
+  }
   const css = document.createElement('style');
   css.id = 'av-rome-axes-css';
   css.textContent = `
+/* Compact legal badges: one simple, equal row on every screen. */
+#astrovip-footer #av-footer-legal-compact{box-sizing:border-box!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:8px!important;width:calc(100% - 24px)!important;max-width:340px!important;margin:8px auto 4px!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#astrovip-footer #av-footer-legal-compact .avf-assurance-card{box-sizing:border-box!important;display:block!important;min-width:0!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;border-radius:6px!important;box-shadow:none!important;transform:none!important;overflow:visible!important}
+#astrovip-footer #av-footer-legal-compact .avf-assurance-card::before,#astrovip-footer #av-footer-legal-compact .avf-assurance-card::after{display:none!important;content:none!important}
+#astrovip-footer #av-footer-legal-compact .avf-assurance-image{box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:100%!important;height:76px!important;min-height:76px!important;max-height:76px!important;aspect-ratio:auto!important;margin:0!important;padding:4px 5px!important;border:1px solid #71869c55!important;border-radius:6px!important;background:#081727!important;box-shadow:none!important;transform:none!important;overflow:hidden!important;text-decoration:none!important}
+#astrovip-footer #av-footer-legal-compact .avf-assurance-image img{display:block!important;width:100%!important;height:44px!important;max-width:144px!important;max-height:44px!important;object-fit:contain!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;border-radius:0!important;box-shadow:none!important;transform:none!important}
+#astrovip-footer #av-footer-legal-compact .avf-assurance-desktop-label{display:block!important;color:#dbe5ed!important;font:600 10.5px/1.2 Inter,system-ui,sans-serif!important;text-align:center!important;white-space:normal!important;margin:0!important;padding:0!important}
+#astrovip-footer #av-footer-legal-compact .avf-assurance-image:focus-visible{outline:2px solid #ffca42!important;outline-offset:2px!important}
 #av-rome-axes{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;box-sizing:border-box;width:100%;min-width:0;max-width:100%;margin:8px 0 0!important;padding:0!important;height:auto!important;min-height:0!important;max-height:none!important;background:transparent!important;border:0!important;border-radius:0!important;overflow:visible!important;color:#f4f8ff;font:700 13px/1.2 Inter,system-ui,sans-serif}
 #av-rome-axes .avra-header{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:stretch;min-width:0}
 #av-rome-axes .avra-label{display:flex;align-items:center;justify-content:center;gap:3px 14px;flex-wrap:wrap;box-sizing:border-box;min-width:0;min-height:38px;white-space:nowrap;color:yellow!important;font-size:12px;font-weight:850;letter-spacing:.065em;text-align:center;padding:5px 10px;border:1px solid #d5b558;border-radius:9px;background:linear-gradient(110deg,#102b47,#071525);box-shadow:inset 0 1px 0 #f4deb029}
