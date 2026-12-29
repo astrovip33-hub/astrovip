@@ -122,7 +122,7 @@
 #av-rome-axes .avra-label small{color:#92d9ff!important;font-size:9px;letter-spacing:.12em}
 #av-rome-axes .avra-window{flex:1 1 0;min-width:0;overflow:hidden;position:relative}
 #av-rome-axes .avra-track{display:flex;width:max-content;will-change:transform}
-#av-rome-axes[data-ready="1"] .avra-track{animation:avRomeAxesScroll 48s linear infinite}
+#av-rome-axes[data-ready="1"] .avra-track{animation:avRomeAxesScroll 36s linear infinite;animation-play-state:running}
 #av-rome-axes .avra-run{display:flex;flex:none;align-items:center;white-space:nowrap}
 #av-rome-axes .avra-pair{display:inline-flex;align-items:center;gap:7px;min-height:28px;padding:0 12px;border-right:1px solid #d5b55855;font-variant-numeric:tabular-nums}
 #av-rome-axes .avra-pair b{color:yellow!important;font-weight:850}
@@ -130,7 +130,7 @@
 #av-rome-axes .avra-sep{color:#8edbff!important}
 #av-rome-axes .avra-state{padding:0 12px;color:#c1d9ec}
 #av-rome-axes .avra-pause{flex:0 0 auto;box-sizing:border-box;min-width:30px;width:30px;height:30px;display:grid;place-items:center;margin:0;padding:0;border:1px solid #d5b55880;border-radius:7px;background:#10273d;color:yellow!important;font:800 14px/1 system-ui;cursor:pointer}
-#av-rome-axes[data-paused="1"] .avra-track,#av-rome-axes .avra-window:focus-within .avra-track,#av-rome-axes:hover .avra-track{animation-play-state:paused}
+#av-rome-axes[data-ready="1"][data-paused="1"] .avra-track{animation-play-state:paused}
 @keyframes avRomeAxesScroll{to{transform:translateX(-50%)}}
 @media(max-width:600px){#av-rome-axes{gap:4px;padding:4px!important;margin-top:6px!important;border-radius:8px!important;font-size:12px}#av-rome-axes .avra-label{font-size:9px;padding:0 3px}#av-rome-axes .avra-label small{font-size:8px}#av-rome-axes .avra-pair{gap:5px;padding:0 9px}#av-rome-axes .avra-pause{width:28px;min-width:28px;height:28px}}
 @media(prefers-reduced-motion:reduce){#av-rome-axes[data-ready="1"] .avra-track{animation:none;will-change:auto}#av-rome-axes .avra-window{overflow-x:auto}#av-rome-axes .avra-run[aria-hidden="true"],#av-rome-axes .avra-pause{display:none}}
