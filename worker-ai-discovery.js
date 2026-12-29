@@ -97,7 +97,7 @@ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-sit
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb::before,
 html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] button#hamb.hamb::after{content:none!important;display:none!important}
 @media(max-width:650px){
- html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]{--av-banner-height:clamp(64px,16.75vw,94px)}
+ html.av-ultra-home-production body:not(.guide-page) header#av-site-header#av-site-header.top[data-av-portal="reference-v2"]{--av-banner-height:clamp(57px,14.8vw,82px)}
 }
 
 /* Single functional menu control. The artwork contains no visible duplicate icon. */
