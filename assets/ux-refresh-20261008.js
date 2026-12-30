@@ -283,13 +283,11 @@
   };
 
   installPremiumMenuGroups();
-  // Mobile-only covers, applied after native disclosures have been built.
+  // Menu artwork is lazy-loaded on all screen sizes after native disclosures are built.
   if (menu?.hasAttribute('data-av-menu-cards')) {
-    const mobileMenu = matchMedia('(max-width:820px)');
     const linkArtwork = new Map([["/oferte/","tarife"],["/instrumente-astrologie/","instrumente"],["/numerologie/","numerologie"],["/horoscop-azi/","horoscop"],["/ascendent-soare-luna/","astre"],["/studii-de-caz/","studii"],["/puncte-mijlocii/","midpoint"],["/despre-astrovip/","despre"],["/laborator-ultra/","laborator"],["/astrologie/","astrologie"],["#contact","contact"]]);
     const labelArtwork = new Map([["mai multe","resurse"],["numerologie","numerologie"],["instrumente","instrumente"],["studii de caz","studii"],["despre","despre"],["astrologie","astrologie"],["contact","contact"]]);
     const addMenuIllustrations = () => {
-      if (!mobileMenu.matches) return;
       for (const card of menu.querySelectorAll(':scope > a:not(.av-menu-booking), :scope > details > summary')) {
         const text = card.textContent.trim().toLocaleLowerCase('ro');
         const link = card.getAttribute('href');
@@ -306,7 +304,6 @@
       }
     };
     addMenuIllustrations();
-    mobileMenu.addEventListener('change', addMenuIllustrations);
     new MutationObserver(addMenuIllustrations).observe(menu,{childList:true});
   }
 
