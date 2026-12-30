@@ -183,7 +183,7 @@ function renderInternalMenu(markup) {
   return `<div class="av-shared-menu" data-av-menu-version="current"><button type="button" aria-controls="av-shared-menu-panel" aria-expanded="false" aria-label="Deschide meniul AstroVip"><span aria-hidden="true">☰</span></button><dialog id="av-shared-menu-panel" aria-label="Meniul AstroVip"><nav class="av-shared-menu-grid" data-av-menu-cards="shared" aria-label="Navigare principală AstroVip">${markup}</nav></dialog><script>(()=>{const wrapper=document.currentScript.parentElement;const button=wrapper.querySelector("button");const panel=wrapper.querySelector("dialog");const close=panel.querySelector(".av-pro-menu-close");button.addEventListener("click",()=>{if(!panel.open){panel.showModal();button.setAttribute("aria-expanded","true");close?.focus()}});panel.addEventListener("close",()=>{button.setAttribute("aria-expanded","false");button.focus({preventScroll:true})});close?.addEventListener("click",()=>panel.close());panel.addEventListener("click",event=>{if(event.target===panel){const b=panel.getBoundingClientRect();if(event.clientX<b.left||event.clientX>b.right||event.clientY<b.top||event.clientY>b.bottom)panel.close();return}if(event.target.closest("a[href]"))panel.close()});for(const link of panel.querySelectorAll("a[href]")){const u=new URL(link.href,location.href);if(u.origin===location.origin&&u.pathname===location.pathname&&!u.hash)link.setAttribute("aria-current","page")}})();</script></div>`;
 }
 
-const SPECTACULAR_MOBILE_MENU_STYLE = `<style id="av-mobile-royal-crystal-menu" data-av-theme="royal-sapphire-cosmic-20261230">
+const SPECTACULAR_MOBILE_MENU_STYLE = `<style id="av-mobile-royal-crystal-menu" data-av-theme="royal-sapphire-cosmic-fullscreen-20261230">
 @layer astrovip-menu-fit {
 @media (forced-colors:none) {
   /* Royal Sapphire Cosmic: one responsive surface for home, shared and translated menus. */
@@ -288,15 +288,39 @@ const SPECTACULAR_MOBILE_MENU_STYLE = `<style id="av-mobile-royal-crystal-menu" 
     background:linear-gradient(135deg,#2165b5,#061b5a 65%,#0a3b8c)!important;border:2px solid #e8ba42!important;border-radius:18px!important;box-shadow:inset 0 0 10px #66d0ff!important;
   }
 }
+@media (max-width:820px) and (forced-colors:none) {
+  /* Full-viewport menu: one brand, fourteen cards and one motto. */
+  html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,header#av-site-header nav#av-intl-menu.open{
+    inset:0!important;width:100%!important;max-width:none!important;height:100dvh!important;max-height:100dvh!important;
+    margin:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  }
+  .av-shared-menu dialog[open]{
+    inset:0!important;transform:none!important;width:100%!important;max-width:none!important;
+    height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:0!important;border:0!important;
+    border-radius:0!important;overflow-y:auto!important;overscroll-behavior:contain!important;
+  }
+  .av-shared-menu dialog[open] .av-shared-menu-grid{min-height:100%!important}
+  :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open){
+    padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;
+    gap:7px!important;border-radius:0!important;align-content:stretch!important;
+    grid-template-rows:auto!important;grid-auto-rows:minmax(54px,auto)!important;
+  }
+  :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open):not(:has(>details[open])){
+    grid-template-rows:minmax(62px,auto) repeat(7,minmax(54px,1fr)) minmax(46px,auto)!important;
+  }
+  :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open):has(>details[open]){grid-template-rows:auto!important;grid-auto-rows:auto!important;align-content:start!important}
+  :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open)>.av-pro-menu-head{
+    position:sticky!important;top:0!important;z-index:3!important;margin:0!important;min-height:62px!important;
+  }
+}
 @media (max-width:600px) and (forced-colors:none) {
-  html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,header#av-site-header nav#av-intl-menu.open{inset:72px 8px auto 8px!important;width:auto!important;max-height:calc(100dvh - 82px)!important}
-  :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open){padding:8px!important;gap:7px!important;border-radius:17px!important}
   :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open)>.av-pro-menu-head{min-height:62px!important;padding-top:6px!important;padding-bottom:8px!important}
   :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open)>:is(a),:is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open)>details>summary{min-height:54px!important;padding:6px!important;gap:4px!important;border-radius:13px!important;font-size:12px!important}
   :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open)>:is(a).av-menu-method-card,:is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open)>details>summary.av-menu-method-card,:is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open)>a.av-intl-sapphire-card:has(>img){gap:4px!important;grid-template-columns:clamp(27px,7vw,34px) minmax(0,1fr) 12px!important}
 }
 @media (max-width:340px) and (forced-colors:none) {
   :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open){grid-template-columns:minmax(0,1fr)!important}
+  :is(html.av-ultra-home-production body.av-ux-refresh header#av-site-header#av-site-header.top[data-av-portal="reference-v2"] #menu#menu#menu#menu.menu.open,.av-shared-menu dialog[open] .av-shared-menu-grid,header#av-site-header nav#av-intl-menu.open):not(:has(>details[open])){grid-template-rows:auto!important;grid-auto-rows:minmax(54px,auto)!important;align-content:start!important}
 }
 }
 </style>`;
