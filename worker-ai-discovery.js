@@ -1183,11 +1183,12 @@ export default {
         .on('#astrovip-hero picture source[srcset*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
         // Preload exactly the responsive orbit image selected by the picture element.
-        // Legacy V11 hints compete for bandwidth; retain the full-size desktop source.
+        // Legacy hints compete for bandwidth; preload the exact optimized hero variants.
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-no-baked-buttons-20261111-optimized.webp"]', {
           element(element) {
             element.setAttribute('media','(min-width: 821px)');
-            element.after('<link rel="preload" as="image" href="/assets/astrovip-hero-orbit-mobile-20261227.webp" media="(max-width: 820px)" type="image/webp" fetchpriority="high">', {html:true});
+            element.setAttribute('href','/assets/astrovip-hero-orbit-desktop-960-20261230.webp');
+            element.after('<link rel="preload" as="image" href="/assets/astrovip-hero-orbit-mobile-720-20261230.webp" media="(max-width: 820px)" type="image/webp" fetchpriority="high">', {html:true});
           }
         })
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-premium-mobile-20261001.webp"]', removeMenuItem)

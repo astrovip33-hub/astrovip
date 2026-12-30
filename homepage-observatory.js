@@ -1,5 +1,5 @@
 // Mobile homepage concept: only the hero changes; existing navigation remains live.
-const picture = '/assets/astrovip-hero-no-baked-buttons-20261111-optimized.webp?v=20261112-hero-identic';
+const picture = '/assets/astrovip-hero-orbit-desktop-960-20261230.webp';
 const world2300 = `<svg class="avobs-world-2300" viewBox="0 84 390 966" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><radialGradient id="avfull-cyan"><stop stop-color="#256fbb" stop-opacity=".68"/><stop offset=".54" stop-color="#15417b" stop-opacity=".52"/><stop offset="1" stop-color="#153468" stop-opacity="0"/></radialGradient>
 <radialGradient id="avfull-violet"><stop stop-color="#6344a6" stop-opacity=".65"/><stop offset=".59" stop-color="#33386e" stop-opacity=".47"/><stop offset="1" stop-color="#231c53" stop-opacity="0"/></radialGradient>
 <linearGradient id="avfull-lattice" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#8fcbef" stop-opacity="0"/><stop offset=".3" stop-color="#7ac4f7" stop-opacity=".58"/><stop offset=".63" stop-color="#5a8bdf" stop-opacity=".34"/><stop offset=".87" stop-color="#ac9aef" stop-opacity=".5"/><stop offset="1" stop-color="#e4bd7d" stop-opacity="0"/></linearGradient>
@@ -53,7 +53,7 @@ export const OBSERVATORY_HTML = `<div id="av-observatory-mobile" data-design="ob
       </g>
     </svg>
     ${ring2300}
-    <div class="avobs-portrait"><picture><source media="(max-width: 820px)" srcset="/assets/astrovip-hero-orbit-mobile-20261227.webp" type="image/webp" width="1024" height="406"><img src="${picture}" width="1536" height="609" alt="Cătălin Smaranda, AstroVip" fetchpriority="high" decoding="async"></picture></div>
+    <div class="avobs-portrait"><picture><source media="(max-width: 820px)" srcset="/assets/astrovip-hero-orbit-mobile-720-20261230.webp" type="image/webp" width="720" height="285"><img src="${picture}" width="960" height="381" alt="Cătălin Smaranda, AstroVip" loading="eager" fetchpriority="high" decoding="async"></picture></div>
   </div>
   <h2 class="avobs-title">Timing-ul <span>contează.</span></h2>
   <p class="avobs-subtitle">Analiza mea. <strong>Deciziile tale.</strong></p>
