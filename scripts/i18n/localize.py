@@ -147,12 +147,17 @@ class Model:
         self.tokenizer = transformers.AutoTokenizer.from_pretrained("facebook/m2m100_418M", trust_remote_code=False)
         self.tokenizer.src_lang = "ro"
         self.prefix = [self.tokenizer.lang_code_to_token[lang]]
+        # Only used when ordinary decoding changed or invented a digit.
+        # Forbid every vocabulary token containing an ASCII digit, not just
+        # individual digit tokens (the model also has multi-digit tokens).
+        self.digit_tokens = [[token] for token in self.tokenizer.get_vocab() if NUM.search(token)]
 
-    def _batch(self, items):
+    def _batch(self, items, *, forbid_digits=False):
         tokens = [self.tokenizer.convert_ids_to_tokens(self.tokenizer.encode(x, add_special_tokens=True)) for x in items]
         if any(len(x)>500 for x in tokens):
             raise RuntimeError("Text unit exceeded safe tokenizer length")
-        result = self.translator.translate_batch(tokens, target_prefix=[self.prefix]*len(items), beam_size=2, max_batch_size=16, max_decoding_length=700, repetition_penalty=1.05)
+        options = {"suppress_sequences": self.digit_tokens} if forbid_digits else {}
+        result = self.translator.translate_batch(tokens, target_prefix=[self.prefix]*len(items), beam_size=2, max_batch_size=16, max_decoding_length=700, repetition_penalty=1.05, **options)
         out=[]
         for r in result:
             ids=self.tokenizer.convert_tokens_to_ids(r.hypotheses[0][1:])
@@ -195,7 +200,11 @@ class Model:
                     part=fragments[j]
                     if not is_text(part):
                         continue
-                    result=" ".join(self._batch(self.segments(core(part))))
+                    # A second ordinary translation simply repeats the same
+                    # invalid hypothesis (e.g. VII becomes 7 or a model adds
+                    # an unrelated number). Decode digit-free text without
+                    # digit tokens; literal numeric fragments remain untouched.
+                    result=" ".join(self._batch(self.segments(core(part)), forbid_digits=True)).strip()
                     if not result or NUM.search(result):
                         raise RuntimeError("Numeric preservation failed: " + value[:100])
                     fragments[j]=part[:len(part)-len(part.lstrip())]+result+part[len(part.rstrip()):]
