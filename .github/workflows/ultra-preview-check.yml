@@ -1,0 +1,90 @@
+name: AstroVip isolated ULTRA mobile and language preview
+on:
+  push:
+    branches: ['preview/ultra-2027-mobile-i18n']
+    paths:
+      - '.github/workflows/ultra-preview-check.yml'
+      - 'scripts/test-ultra-browser.mjs'
+      - 'scripts/test-ultra-orbit.mjs'
+      - 'scripts/test_ultra_i18n.py'
+      - 'scripts/i18n/localize.py'
+      - 'assets/home-planetary-strip-live.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: av-ultra-isolated-preview
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/preview/ultra-2027-mobile-i18n'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate code and unchanged astronomical calculations
+        run: |
+          python -m pip install 'lxml>=5,<7'
+          python scripts/test_ultra_i18n.py
+          git show cadf8cc9fc881188e9f382bced63b11753398b7e:assets/home-planetary-strip-live.js > /tmp/av-orbit-baseline.js
+          node --check worker-ai-discovery.js
+          node --check worker-home-ultra.js
+          AV_BASELINE_ORBIT=/tmp/av-orbit-baseline.js node --test scripts/test-ultra-orbit.mjs
+      - name: Browser fixture tests on mobile and desktop
+        run: |
+          npm install --no-save --ignore-scripts playwright
+          npx playwright install --with-deps chromium
+          AV_BASELINE_ORBIT=/tmp/av-orbit-baseline.js node scripts/test-ultra-browser.mjs
+  reuse-validated-editions:
+    if: github.ref == 'refs/heads/preview/ultra-2027-mobile-i18n'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52965288229
+          name: i18n-source-manifest
+          path: /tmp/av-i18n-manifest
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52965288229
+          pattern: localized-*
+          merge-multiple: true
+          path: /tmp/av-i18n-pages
+      - name: Verify source hashes and assemble all complete language editions
+        run: |
+          python -m pip install 'lxml>=5,<7'
+          python scripts/i18n/localize.py assemble --allow-partial --manifest /tmp/av-i18n-manifest/manifest.json --output /tmp/av-i18n-pages
+          python scripts/triplu-profil/publish_all_1728.py
+          python scripts/audit_seo_graph.py
+      - name: Save verified translations only to the isolated preview branch
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = 'refs/heads/preview/ultra-2027-mobile-i18n'
+          git config user.name "AstroVip Localization Preview"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add en es it zh ar ru scripts/i18n_routes.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Preview: reuse validated international editions'
+            git push origin HEAD:refs/heads/preview/ultra-2027-mobile-i18n
+          fi

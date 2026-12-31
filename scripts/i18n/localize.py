@@ -81,10 +81,13 @@ def manifest(root):
             if not r or r == "/":
                 continue
             routes.add(r)
+    # Include previously translated routes even when only some editions have
+    # already been published. A partially translated site must not lose pages.
+    old = root / "scripts/i18n_routes.json"
+    if old.is_file():
+        routes.update(json.loads(old.read_text(encoding="utf-8"))["routes"])
     if not routes:
-        # Reruns after the menus have already been localized.
-        old = root / "scripts/i18n_routes.json"
-        routes = set(json.loads(old.read_text(encoding="utf-8"))["routes"])
+        raise RuntimeError("No Romanian menu routes found")
     missing = [r for r in sorted(routes) if not path_for(root, r).is_file()]
     if missing:
         raise RuntimeError("Missing Romanian source pages: " + ", ".join(missing))
@@ -180,9 +183,12 @@ class Model:
         return chunks
 
     def translate(self, values):
+        # Domain glossary for terms reported by the zh numeric-safety gate.
+        # These are reviewed translations, not relaxed numerical validation.
+        glossary = {"Pătratul Vedic": "吠陀数字方格", "Placidus": "普拉西德斯"} if self.lang == "zh" else {}
         pieces, lengths = [], []
         for value in values:
-            parts = self.segments(value)
+            parts = [] if value in glossary else self.segments(value)
             pieces.extend(parts)
             lengths.append(len(parts))
         outputs=[]
@@ -190,7 +196,7 @@ class Model:
             outputs.extend(self._batch(pieces[i:i+16]))
         out, i = [],0
         for value, n in zip(values,lengths):
-            translated = " ".join(outputs[i:i+n]).strip()
+            translated = glossary.get(value, " ".join(outputs[i:i+n]).strip())
             i += n
             if not translated or not same_numbers(value,translated):
                 # Translate around numeric data rather than letting an MT model
@@ -384,22 +390,48 @@ def assemble(args):
     for lang,value in data["home_sha256"].items():
         if digest(args.root/lang/"index.html")!=value:
             raise RuntimeError("Localized homepage changed: "+lang)
-    # Check every output before modifying any navigation.
+    # A missing or invalid shard must never change that language's menu.
+    # Validate entire editions before any writes; strict remains the default.
+    ready = []
+    errors = {}
     for lang in LANGS:
-        for route in sorted(routes):
-            p=path_for(args.output/lang,route)
-            if not p.is_file():
-                raise RuntimeError("Missing translation: "+str(p))
-            doc=parse(p.read_text(encoding="utf-8"))
-            if doc.get("lang")!=HTML_LANG.get(lang,lang) or not doc.xpath('//nav[@id="av-local-menu"]'):
-                raise RuntimeError("Invalid generated document: "+str(p))
-            if doc.xpath('//meta[@name="robots"]/@content')!=["noindex,follow"]:
-                raise RuntimeError("Wrong indexing policy: "+str(p))
+        try:
+            for route in sorted(routes):
+                p=path_for(args.output/lang,route)
+                if not p.is_file():
+                    raise RuntimeError("Missing translation: "+str(p))
+                doc=parse(p.read_text(encoding="utf-8"))
+                if doc.get("lang")!=HTML_LANG.get(lang,lang) or not doc.xpath('//nav[@id="av-local-menu"]'):
+                    raise RuntimeError("Invalid generated document: "+str(p))
+                if doc.xpath('//meta[@name="robots"]/@content')!=["noindex,follow"]:
+                    raise RuntimeError("Wrong indexing policy: "+str(p))
+                if doc.xpath('//link[@rel="canonical"]/@href')!=[ORIGIN+"/"+lang+route]:
+                    raise RuntimeError("Wrong canonical URL: "+str(p))
+            ready.append(lang)
+        except (RuntimeError, ValueError, OSError, etree.ParserError) as error:
+            errors[lang] = str(error)
+    for lang, error in errors.items():
+        print("Edition not published:", lang, error, file=sys.stderr)
+    if errors and not args.allow_partial:
+        raise RuntimeError("Incomplete translations: "+", ".join(errors))
+    if not ready:
+        raise RuntimeError("No complete language edition available")
+    # Other-language switches go to that language's home if the destination
+    # isn't present. Previously complete pages may continue to deep-link.
+    available=set(ready)
     for lang in LANGS:
+        if all(path_for(args.root/lang, route).is_file() for route in routes):
+            available.add(lang)
+    for lang in ready:
         for route in sorted(routes):
             target=path_for(args.root/lang,route)
             target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_bytes(path_for(args.output/lang,route).read_bytes())
+            generated=parse(path_for(args.output/lang,route).read_text(encoding="utf-8"))
+            for link in generated.xpath('//*[@id="av-local-header"]//a[@lang]'):
+                code=link.get("lang").split("-")[0]
+                if code in LANGS and code not in available:
+                    link.set("href", "/"+code+"/")
+            target.write_text(serialize(generated),encoding="utf-8")
         p=args.root/lang/"index.html"
         source=p.read_text(encoding="utf-8")
         # Preserve the approved homepage markup, spacing and exact styling.
@@ -430,6 +462,7 @@ def main():
     parser.add_argument("--shard",type=int,default=0)
     parser.add_argument("--shards",type=int,default=1)
     parser.add_argument("--model",type=Path)
+    parser.add_argument("--allow-partial",action="store_true",help="Assemble only fully validated language editions; leave other menus untouched")
     args=parser.parse_args()
     {"collect":collect,"render":render,"assemble":assemble}[args.command](args)
 

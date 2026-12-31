@@ -1448,8 +1448,8 @@ if(launcher){
   const format=new Intl.DateTimeFormat('ro-RO',{timeZone:'Europe/Bucharest',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
   function update(){const now=new Date();clock.textContent=format.format(now);clock.dateTime=now.toISOString()}
   update();
-  setInterval(function(){if(!document.hidden)update()},1000);
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)update()});
+  let minuteTimer;function schedule(){clearTimeout(minuteTimer);if(document.hidden)return;update();minuteTimer=setTimeout(schedule,60000-Date.now()%60000+30)}schedule();
+  document.addEventListener('visibilitychange',schedule);
 })();
 </script>
 <script id="astrovip-planetary-postload">
@@ -1573,7 +1573,7 @@ html body:not(.guide-page) #cine-analizeaza-harta .av-expert-shell{display:block
 
 
 
-<script id="av-payment-before-expert-20261112">(()=>{function placePayment(){const payment=document.getElementById('av-home-payment-cta');const expert=document.getElementById('cine-analizeaza-harta');if(!payment||!expert||payment.nextElementSibling===expert)return;expert.before(payment);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placePayment,{once:true});else placePayment();window.addEventListener('load',placePayment,{once:true});const observer=new MutationObserver(()=>placePayment());observer.observe(document.documentElement,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),12000);})();</script>
+<script id="av-payment-before-expert-20261112">(()=>{function placePayment(){const payment=document.getElementById('av-home-payment-cta');const expert=document.getElementById('cine-analizeaza-harta');if(!payment||!expert||payment.nextElementSibling===expert)return;expert.before(payment);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',placePayment,{once:true});else placePayment();window.addEventListener('load',placePayment,{once:true});})();</script>
 
 
 

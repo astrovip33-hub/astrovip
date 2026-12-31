@@ -75,6 +75,9 @@ jobs:
 
   publish:
     needs: [collect, translate]
+    # Manual preview-branch runs must never deploy main. On main, validate
+    # each whole language independently even if another matrix shard failed.
+    if: ${{ always() && needs.collect.result == 'success' && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -97,10 +100,10 @@ jobs:
           pattern: localized-*
           merge-multiple: true
           path: /tmp/av-i18n-pages
-      - name: Verify all languages and every menu page before changing links
+      - name: Verify every complete language before changing its menu
         run: |
           python -m pip install 'lxml>=5,<7'
-          python scripts/i18n/localize.py assemble --manifest /tmp/av-i18n-manifest/manifest.json --output /tmp/av-i18n-pages
+          python scripts/i18n/localize.py assemble --manifest /tmp/av-i18n-manifest/manifest.json --output /tmp/av-i18n-pages --allow-partial
           python scripts/triplu-profil/publish_all_1728.py
           python scripts/audit_seo_graph.py
       - name: Commit only validated static editions, without force-push
@@ -118,3 +121,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run deploy-cloudflare-worker.yml --ref main
+

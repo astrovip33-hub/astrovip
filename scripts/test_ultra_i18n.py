@@ -1,0 +1,52 @@
+"""Regression coverage for independent validated language editions (no MT or network)."""
+import importlib.util
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from lxml import html
+
+script = Path(__file__).parent / "i18n/localize.py"
+spec = importlib.util.spec_from_file_location("av_localize", script)
+loc = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(loc)
+
+class LocalizationTests(unittest.TestCase):
+    def test_partial_edition_is_atomic_and_links_to_existing_routes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/"repo"; output=Path(tmp)/"out"
+            routes=["/astrologie/","/numerologie/"]
+            for route in routes:
+                p=loc.path_for(root,route);p.parent.mkdir(parents=True)
+                p.write_text("<html><body>Română 33</body></html>",encoding="utf-8")
+            (root/"scripts").mkdir()
+            home='<html><body><nav id="av-intl-menu"><a href="/astrologie/" hreflang="ro">Astrology</a><a href="/numerologie/" hreflang="ro">Numerology</a></nav></body></html>'
+            for lang in loc.LANGS:
+                p=root/lang/"index.html";p.parent.mkdir(parents=True)
+                p.write_text(home,encoding="utf-8")
+            manifest=Path(tmp)/"manifest.json";manifest.write_text(json.dumps(loc.manifest(root)),encoding="utf-8")
+            for lang,selected in [("en",routes),("es",routes[:1])]:
+                for route in selected:
+                    p=loc.path_for(output/lang,route);p.parent.mkdir(parents=True)
+                    p.write_text(f'<html lang="{lang}"><head><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://astrovip.ro/{lang}{route}"></head><body><header id="av-local-header"><a lang="es" href="/es{route}">ES</a><a lang="en" href="/en{route}">EN</a></header><nav id="av-local-menu"></nav></body></html>',encoding="utf-8")
+            args=SimpleNamespace(root=root,output=output,manifest=manifest,allow_partial=False)
+            with self.assertRaises(RuntimeError):loc.assemble(args)
+            self.assertEqual((root/"en/index.html").read_text(),home)
+            args.allow_partial=True;loc.assemble(args)
+            self.assertIn('href="/en/astrologie/"',(root/"en/index.html").read_text())
+            self.assertEqual((root/"es/index.html").read_text(),home)
+            page=html.parse(str(loc.path_for(root/"en",routes[0])))
+            self.assertEqual(page.xpath('//a[@lang="es"]/@href'),["/es/"])
+            self.assertEqual(page.xpath('//a[@lang="en"]/@href'),["/en/astrologie/"])
+            self.assertEqual(loc.manifest(root)["routes"],routes)
+            self.assertFalse(loc.path_for(root/"es",routes[0]).exists())
+    def test_chinese_glossary_does_not_invent_digits(self):
+        model=loc.Model.__new__(loc.Model);model.lang="zh"
+        model.segments=lambda value:[value]
+        model._batch=lambda items,**kw: ["文本" for _ in items]
+        result=model.translate(["Pătratul Vedic","Placidus"])
+        self.assertEqual(result,["吠陀数字方格","普拉西德斯"])
+        self.assertTrue(all(loc.same_numbers(source,target) for source,target in zip(["Pătratul Vedic","Placidus"],result)))
+
+if __name__=="__main__": unittest.main()
