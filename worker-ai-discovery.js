@@ -1092,7 +1092,7 @@ export default {
       })
       .on('script[src^="/assets/footer-orbit-20261026.js"]', {
         element(element) {
-          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261231-legal-mini');
+          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261231-legal-neon-text');
         }
       })
       .on('script[src^="/assets/site-editor-runtime.js"]', {
