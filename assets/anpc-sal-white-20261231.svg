@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="144" viewBox="0 0 576 144" role="img" aria-labelledby="t d">
+<title id="t">ANPC — Soluționarea Alternativă a Litigiilor</title>
+<desc id="d">Link către platforma SAL ANPC.</desc>
+<rect width="576" height="144" rx="8" fill="#ffffff"/>
+<g transform="translate(21 15)" fill="none" stroke="#ad8434" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+  <circle cx="55" cy="57" r="52" stroke="#d6b66e" stroke-width="2.5"/>
+  <path d="M25 29H85V62c0 25-16 38-30 47-14-9-30-22-30-47Z"/>
+  <path d="M55 39v50M38 52h34M42 70h26"/>
+</g>
+<text x="140" y="55" fill="#153052" font-family="Arial,sans-serif" font-size="51" font-weight="800" letter-spacing="2">ANPC</text>
+<text x="326" y="55" fill="#28674b" font-family="Arial,sans-serif" font-size="34" font-weight="700" letter-spacing="4">SAL</text>
+<path d="M142 67H549" stroke="#d6b66e" stroke-width="2"/>
+<text x="140" y="99" fill="#153052" font-family="Arial,sans-serif" font-size="28" font-weight="600">Soluționarea alternativă</text>
+<text x="140" y="131" fill="#153052" font-family="Arial,sans-serif" font-size="28" font-weight="600">a litigiilor</text>
+</svg>
