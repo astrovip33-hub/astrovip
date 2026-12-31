@@ -1092,7 +1092,7 @@ export default {
       })
       .on('script[src^="/assets/footer-orbit-20261026.js"]', {
         element(element) {
-          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261231-pearl-sapphire');
+          element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20261231-legal-mini');
         }
       })
       .on('script[src^="/assets/site-editor-runtime.js"]', {
@@ -1129,7 +1129,7 @@ export default {
     // Keep official legal badges and accessible links, but provide visible compact text on desktop.
     rewriter.on('footer#astrovip-footer .avf-assurance-card a.avf-assurance-image', {element(el) {
       const href = el.getAttribute('href') || '';
-      const label = href === 'https://www.aar.org.ro/codul-etic/' ? 'Codul etic al astrologului' : href === 'https://reclamatiisal.anpc.ro/' ? 'ANPC · SAL' : '';
+      const label = href === 'https://www.aar.org.ro/codul-etic/' ? 'Codul etic · AAR' : href === 'https://reclamatiisal.anpc.ro/' ? 'ANPC · SAL' : '';
       if (label) el.append('<span class="avf-assurance-desktop-label">'+label+'</span>', {html:true});
     }});
 
