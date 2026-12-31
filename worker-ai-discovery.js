@@ -1017,6 +1017,17 @@ export default {
     }
     const contentType = response.headers.get('content-type') || '';
 
+    // Generated localized internal documents already have complete static navigation,
+    // language metadata and translated content. Avoid adding Romanian copy again.
+    const localizedInternal = /^\/(en|es|it|zh|ar|ru)\/[^/]/i.exec(requestUrl.pathname);
+    if (localizedInternal && response.ok && contentType.includes('text/html')) {
+      const headers = new Headers(response.headers);
+      headers.set('Content-Language', localizedInternal[1] === 'zh' ? 'zh-Hans' : localizedInternal[1]);
+      return protectPreview(new Response(request.method === 'HEAD' ? null : response.body, {
+        status: response.status, statusText: response.statusText, headers
+      }));
+    }
+
     // Normalize same-origin UI styles at the source, without rewriting scripts, images, or data.
     if (request.method !== 'HEAD' && response.ok && contentType.includes('text/css') && !response.headers.get('content-range')) {
       const original = await response.text();
