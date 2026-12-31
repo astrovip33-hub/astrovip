@@ -75,8 +75,11 @@ def manifest(root):
     for lang in LANGS:
         p = root / lang / "index.html"
         homes[lang] = digest(p)
-        nav = menu_node(parse(p.read_text(encoding="utf-8")))
-        for a in nav.xpath('.//a[@hreflang="ro"]'):
+        home = parse(p.read_text(encoding="utf-8"))
+        # Collect both the main menu and other homepage links (e.g. the
+        # presidents, earthquake and Local Space study category pages).
+        menu_node(home)  # fail if the required navigation is missing
+        for a in home.xpath('//a[@hreflang="ro"]'):
             r = canonical_route(a.get("href", ""))
             if not r or r == "/":
                 continue
@@ -436,19 +439,26 @@ def assemble(args):
         source=p.read_text(encoding="utf-8")
         # Preserve the approved homepage markup, spacing and exact styling.
         pattern=re.compile(r'<a\b[^>]*\bhref="([^"]+)"[^>]*\bhreflang="ro"[^>]*>',re.I)
+        rewired = 0
         def rewire(match):
+            nonlocal rewired
             href=match.group(1)
             target=canonical_route(href)
             if target not in routes:
-                raise RuntimeError("Unknown menu target: "+href)
+                # A previously generated manifest may cover only menu
+                # destinations. Preserve explicitly Romanian extra links
+                # until their full translation is present in a newer run.
+                return match.group(0)
+            rewired += 1
             tag=match.group(0).replace('href="'+href+'"','href="'+normalize_url(href,"/",lang,routes,True)+'"',1)
             tag=re.sub(r'\s+hreflang="ro"','',tag)
             tag=re.sub(r'\s+title="[^"]*"','',tag)
             return tag
-        source,n=pattern.subn(rewire,source)
-        source=re.sub(r'<p class="av-intl-language-note">.*?</p>','',source,flags=re.S)
+        source=pattern.sub(rewire,source)
+        if not parse(source).xpath('//a[@hreflang="ro"]'):
+            source=re.sub(r'<p class="av-intl-language-note">.*?</p>','',source,flags=re.S)
         p.write_text(source,encoding="utf-8")
-        print("Navigation rewired",lang,n)
+        print("Navigation rewired",lang,rewired)
     (args.root/"scripts/i18n_routes.json").write_text(json.dumps({"routes":sorted(routes)},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 

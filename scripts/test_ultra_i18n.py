@@ -41,6 +41,28 @@ class LocalizationTests(unittest.TestCase):
             self.assertEqual(page.xpath('//a[@lang="en"]/@href'),["/en/astrologie/"])
             self.assertEqual(loc.manifest(root)["routes"],routes)
             self.assertFalse(loc.path_for(root/"es",routes[0]).exists())
+    def test_older_manifest_does_not_remove_untranslated_extra_link(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/"repo";output=Path(tmp)/"out"
+            for route in ["/astrologie/","/extra/"]:
+                p=loc.path_for(root,route);p.parent.mkdir(parents=True)
+                p.write_text("<html><body>Română</body></html>",encoding="utf-8")
+            (root/"scripts").mkdir()
+            home='<html><body><nav id="av-intl-menu"><a href="/astrologie/" hreflang="ro">Astrology</a></nav><p class="av-intl-language-note">Some pages in Romanian.</p><a href="/extra/" hreflang="ro">Extra</a></body></html>'
+            for lang in loc.LANGS:
+                p=root/lang/"index.html";p.parent.mkdir(parents=True)
+                p.write_text(home,encoding="utf-8")
+            manifest_data=loc.manifest(root); self.assertIn("/extra/",manifest_data["routes"])
+            manifest_data["routes"].remove("/extra/")
+            del manifest_data["source_sha256"]["/extra/"]
+            manifest=Path(tmp)/"manifest.json";manifest.write_text(json.dumps(manifest_data),encoding="utf-8")
+            p=loc.path_for(output/"en","/astrologie/");p.parent.mkdir(parents=True)
+            p.write_text('<html lang="en"><head><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://astrovip.ro/en/astrologie/"></head><body><nav id="av-local-menu"></nav></body></html>',encoding="utf-8")
+            loc.assemble(SimpleNamespace(root=root,output=output,manifest=manifest,allow_partial=True))
+            result=(root/"en/index.html").read_text()
+            self.assertIn('href="/en/astrologie/"',result)
+            self.assertIn('href="/extra/" hreflang="ro"',result)
+            self.assertIn('av-intl-language-note',result)
     def test_chinese_glossary_does_not_invent_digits(self):
         model=loc.Model.__new__(loc.Model);model.lang="zh"
         model.segments=lambda value:[value]
