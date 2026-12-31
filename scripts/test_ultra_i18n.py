@@ -63,6 +63,13 @@ class LocalizationTests(unittest.TestCase):
             self.assertIn('href="/en/astrologie/"',result)
             self.assertIn('href="/extra/" hreflang="ro"',result)
             self.assertIn('av-intl-language-note',result)
+    def test_natal_chart_glossary_preserves_other_text(self):
+        cases=[("en","Christmas Map 33","Natal Chart 33"),("es","Mapa de Navidad 33","Carta natal 33"),("it","Mappa di Natale 33","Tema natale 33"),("ru","Рождественской карты 33","Натальной карты 33"),("ar","خريطة عيد الميلاد 33","خريطة الميلاد الفلكية 33")]
+        for lang,original,expected in cases:
+            self.assertEqual(loc.repair_astrology_terms(lang,original),expected)
+            self.assertTrue(loc.same_numbers(original,expected))
+        self.assertEqual(loc.repair_astrology_terms("en","Christmas holiday"),"Christmas holiday")
+
     def test_chinese_glossary_does_not_invent_digits(self):
         model=loc.Model.__new__(loc.Model);model.lang="zh"
         model.segments=lambda value:[value]

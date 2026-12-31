@@ -144,6 +144,31 @@ def same_numbers(a, b):
     return NUM.findall(a) == NUM.findall(b)
 
 
+# Narrow, reviewed glossary for recurrent machine-translation errors found in
+# actual AstroVip editions. Do not replace the word Christmas in other contexts.
+NATAL_TERMS = {
+    "en": [(r"\bChristmas\s+(?:map|chart|card)\b", "natal chart")],
+    "es": [(r"\b(?:mapa|carta)\s+de\s+Navidad\b", "carta natal")],
+    "it": [(r"\b(?:mappa|carta)\s+di\s+Natale\b", "tema natale")],
+    "ru": [(r"\bРождественская карта\b", "натальная карта"),
+           (r"\bРождественской карты\b", "натальной карты"),
+           (r"\bРождественскую карту\b", "натальную карту")],
+    "ar": [(r"خريطة عيد الميلاد", "خريطة الميلاد الفلكية")],
+}
+
+def repair_astrology_terms(lang, value):
+    for pattern, replacement in NATAL_TERMS.get(lang, ()):
+        def preserve_case(match):
+            original = match.group(0)
+            if original.isupper():
+                return replacement.upper()
+            if lang == "en" and original.istitle():
+                return replacement.title()
+            return replacement[:1].upper() + replacement[1:] if original[:1].isupper() else replacement
+        value = re.sub(pattern, preserve_case, value, flags=re.I)
+    return value
+
+
 class Model:
     def __init__(self, path, lang):
         import ctranslate2
@@ -218,6 +243,7 @@ class Model:
                         raise RuntimeError("Numeric preservation failed: " + value[:100])
                     fragments[j]=part[:len(part)-len(part.lstrip())]+result+part[len(part.rstrip()):]
                 translated="".join(fragments).strip()
+            translated = repair_astrology_terms(self.lang, translated)
             if not translated or not same_numbers(value,translated):
                 raise RuntimeError("Translation failed invariant: " + value[:100])
             out.append(translated)
@@ -430,6 +456,16 @@ def assemble(args):
             target=path_for(args.root/lang,route)
             target.parent.mkdir(parents=True,exist_ok=True)
             generated=parse(path_for(args.output/lang,route).read_text(encoding="utf-8"))
+            for node, attr, value in units(generated):
+                corrected=repair_astrology_terms(lang,value)
+                if corrected==value:
+                    continue
+                if not same_numbers(value,corrected):
+                    raise RuntimeError("Glossary altered numeric data: "+route)
+                if attr in ("text","tail"):
+                    setattr(node,attr,corrected)
+                else:
+                    node.set(attr,corrected)
             for link in generated.xpath('//*[@id="av-local-header"]//a[@lang]'):
                 code=link.get("lang").split("-")[0]
                 if code in LANGS and code not in available:
