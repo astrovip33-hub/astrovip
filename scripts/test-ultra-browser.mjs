@@ -12,7 +12,7 @@ try {
 for(const [device,viewport] of Object.entries({mobile:{width:390,height:844},desktop:{width:1366,height:900}})){
  const result={};
  for(const [which,script] of Object.entries(versions)){
-  const page=await browser.newPage({viewport,deviceScaleFactor:device==='mobile'?2:1,hasTouch:device==='mobile',isMobile:device==='mobile'});
+  const page=await browser.newPage({viewport,deviceScaleFactor:device==='mobile'?2:1,hasTouch:device==='mobile',isMobile:device==='mobile',reducedMotion:'no-preference'});
   const cdp=await page.context().newCDPSession(page);await cdp.send('Emulation.setCPUThrottlingRate',{rate:device==='mobile'?4:1});
   await page.route('**/*',async r=>{
     const url=new URL(r.request().url());if(url.hostname!=='fixture.local')return r.abort();
@@ -26,11 +26,13 @@ for(const [device,viewport] of Object.entries({mobile:{width:390,height:844},des
   await page.addInitScript(()=>{const Real=Date,fixed=Date.parse('2026-12-31T19:00:00Z');class FixtureDate extends Real {constructor(...a){super(...(a.length?a:[fixed]))}static now(){return fixed}}window.Date=FixtureDate;window.__long=[];new PerformanceObserver(list=>{for(const t of list.getEntries())window.__long.push(t.duration)}).observe({type:'longtask',buffered:true})});
   await page.goto('http://fixture.local/',{waitUntil:'load'});
   await page.waitForFunction(()=>document.querySelectorAll('[data-portrait-planets] button[data-position]').length===10,undefined,{timeout:15000});
-  await page.waitForFunction(()=>document.getAnimations().some(a=>a.effect?.target?.classList?.contains('av-planet-node')),undefined,{timeout:15000});
-  const data=await page.evaluate(()=>({positions:[...document.querySelectorAll('[data-portrait-planets] button')].map(b=>b.dataset.position),keys:document.getAnimations().find(a=>a.effect?.target?.classList?.contains('av-planet-node'))?.effect.getKeyframes().length,longTasks:window.__long,totalBlocking:Math.round(window.__long.reduce((s,d)=>s+Math.max(0,d-50),0)),width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
-  await page.locator('[data-portrait-pause]').click();
-  await page.waitForFunction(()=>document.querySelector('[data-portrait-pause]').getAttribute('aria-label')==='Pornește orbita');
-  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));if(which==='candidate')await page.waitForFunction(()=>document.querySelector('#av-orbit-hero').getAttribute('data-av-motion-suspended')==='true');
+  await page.waitForFunction(()=>document.getAnimations().some(a=>a.effect?.target?.classList?.contains('av-planet-node')&&a.effect.getKeyframes().length>=19),undefined,{timeout:15000});
+  const data=await page.evaluate(()=>({positions:[...document.querySelectorAll('[data-portrait-planets] button')].map(b=>b.dataset.position),keys:document.getAnimations().find(a=>a.effect?.target?.classList?.contains('av-planet-node')&&a.effect.getKeyframes().length>=19)?.effect.getKeyframes().length,longTasks:window.__long,totalBlocking:Math.round(window.__long.reduce((s,d)=>s+Math.max(0,d-50),0)),width:innerWidth,scrollWidth:document.documentElement.scrollWidth}));
+  const pause=page.locator('[data-portrait-pause]');
+  const before=await pause.getAttribute('aria-label');
+  await pause.press('Enter');
+  await page.waitForFunction(previous=>document.querySelector('[data-portrait-pause]').getAttribute('aria-label')!==previous,before,{timeout:5000});
+  await page.evaluate(()=>window.scrollTo(0,document.documentElement.scrollHeight));if(which==='candidate')await page.waitForFunction(()=>document.querySelector('#av-orbit-hero').getAttribute('data-av-motion-suspended')==='true',undefined,{timeout:5000});
   result[which]={...data,errors,pause:true,offscreen:which==='candidate'};await page.close();
  }
  if(JSON.stringify(result.baseline.positions)!==JSON.stringify(result.candidate.positions))throw Error(device+' planets changed');

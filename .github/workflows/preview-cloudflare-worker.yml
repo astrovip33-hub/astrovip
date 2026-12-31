@@ -81,6 +81,7 @@ jobs:
           test "$STATUS" = "200"
 
       - name: Deploy preview to Cloudflare Workers
+        id: deploy_preview
         shell: bash
         run: |
           set -euo pipefail
@@ -96,8 +97,8 @@ jobs:
           for ATTEMPT in $(seq 1 12); do
             STATUS=$(curl -sS -o /tmp/preview.html -w '%{http_code}' "$URL")
             if [ "$STATUS" = "200" ] &&
-               grep -Fq 'id="av-pro-title"' /tmp/preview.html &&
-               grep -Fq 'ux-refresh-20261008.css?v=20261008-header1' /tmp/preview.html &&
+               grep -Fq 'id="av-orbit-hero"' /tmp/preview.html &&
+               grep -Fq 'home-planetary-strip-live.js' /tmp/preview.html &&
                grep -Fq 'site-editor-runtime.js' /tmp/preview.html; then
               READY=1
               break
@@ -176,3 +177,36 @@ jobs:
           curl -fsS "$BASE/command-center/v11/os.css?v=$GITHUB_SHA" -o /tmp/marketing-os.css
           test -s /tmp/marketing-os.css
           echo "Marketing OS visual preview verified: $BASE/command-center/?preview=1"
+
+
+      - name: Lighthouse comparison on the current isolated preview
+        if: always() && github.ref == 'refs/heads/preview/ultra-2027-mobile-i18n' && steps.deploy_preview.outcome == 'success'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/av-ultra-lighthouse
+          export CHROME_PATH="$(command -v google-chrome || command -v chromium)"
+          test -x "$CHROME_PATH"
+          for target in production preview; do
+            if [ "$target" = production ]; then URL="https://astrovip.ro/"; else URL="https://astrovip-preview-ux-compact.astrovip33.workers.dev/"; fi
+            for device in mobile desktop; do
+              FLAGS=()
+              if [ "$device" = desktop ]; then FLAGS+=(--preset=desktop); fi
+              npx --yes lighthouse@13.0.1 "$URL" "${FLAGS[@]}" --chrome-flags="--headless --no-sandbox --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output-path="/tmp/av-ultra-lighthouse/$target-$device.json" --quiet
+            done
+          done
+          node --input-type=module - <<'JS'
+          import fs from 'node:fs';
+          for (const target of ['production','preview']) for (const device of ['mobile','desktop']) {
+            const report=JSON.parse(fs.readFileSync('/tmp/av-ultra-lighthouse/'+target+'-'+device+'.json','utf8'));
+            console.log(JSON.stringify({target,device,performance:Math.round(report.categories.performance.score*100),accessibility:Math.round(report.categories.accessibility.score*100),seo:Math.round(report.categories.seo.score*100),lcp:report.audits['largest-contentful-paint'].numericValue,tbt:report.audits['total-blocking-time'].numericValue,cls:report.audits['cumulative-layout-shift'].numericValue}));
+          }
+          JS
+      - name: Upload ULTRA Lighthouse comparison
+        if: always() && github.ref == 'refs/heads/preview/ultra-2027-mobile-i18n'
+        uses: actions/upload-artifact@v4
+        with:
+          name: av-ultra-lighthouse
+          path: /tmp/av-ultra-lighthouse/
+          retention-days: 3
+          if-no-files-found: warn
