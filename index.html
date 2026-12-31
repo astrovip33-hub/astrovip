@@ -2137,13 +2137,13 @@ html.av-ultra-home-production body:not(.guide-page) #astrovip-footer .avf-main .
 html.av-ultra-home-production body:not(.guide-page):has(>.av-mobile-sticky){padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 html.av-ultra-home-production:has(body>.av-mobile-sticky){scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 }
-/* Mobile header: three equal flag cards centered in the actual free interval. */
+/* Mobile header: compact flags centered between visible logo and hamburger glyph. */
 @media(max-width:820px){
 html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header .av-header-row>#av-header-languages{
-  --av-logo-edge:132px;--av-menu-edge:59px;
+  --av-logo-edge:132px;--av-menu-edge:48px;
   position:absolute!important;left:var(--av-logo-edge)!important;right:var(--av-menu-edge)!important;
-  display:grid!important;grid-template-columns:repeat(3,minmax(0,clamp(44px,7vw,52px)))!important;
-  justify-content:center!important;align-items:center!important;gap:clamp(4px,1.3vw,9px)!important;
+  display:grid!important;grid-template-columns:repeat(3,minmax(0,clamp(34px,10vw,40px)))!important;
+  justify-content:center!important;align-items:center!important;gap:3px!important;
   width:auto!important;min-width:0!important;overflow:visible!important;padding:0!important;margin:0!important;
 }
 html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header #av-header-languages>a:not(:is([lang="es"],[lang="en"],[lang="it"])){display:none!important}
@@ -2151,15 +2151,15 @@ html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header #
   display:inline-flex!important;justify-content:center!important;align-items:center!important;
   width:100%!important;min-width:0!important;height:44px!important;min-height:44px!important;
 }
-html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header #av-header-languages>a img{width:min(94%,42px)!important;max-width:100%!important;height:auto!important;aspect-ratio:3/2!important}
+html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header #av-header-languages>a img{width:clamp(27px,7.5vw,30px)!important;max-width:100%!important;height:auto!important;aspect-ratio:3/2!important;border-radius:3px!important}
 }
 @media(max-width:650px){
 html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header .av-header-row>#av-header-languages{
-  --av-logo-edge:106px;--av-menu-edge:calc(max(3px,6.2% - 24.5px) + 49px);
+  --av-logo-edge:99px;--av-menu-edge:calc(max(3px,6.2% - 24.5px) + 39px);
 }
 }
 @media(max-width:350px){
-html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header .av-header-row>#av-header-languages{--av-logo-edge:98px}
+html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header .av-header-row>#av-header-languages{--av-logo-edge:91px}
 }
 </style>
 </body>
