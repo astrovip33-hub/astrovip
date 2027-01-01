@@ -1335,6 +1335,43 @@ html.av-future-cards.av-premium-v9 body #av-home-payment-cta#av-home-payment-cta
 /* focus vizibil cyan, selectie violet */
 html.av-future-cards.av-premium-v9 body :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid #5eead4!important;outline-offset:2px!important}
 html.av-future-cards.av-premium-v9 body ::selection{background:rgba(167,139,250,.55)!important;color:#ffffff!important}
+
+/* runda 8: finisaje finale — texte laterale, auriu footer, margini FAQ */
+/* 1. Texte verticale: ploaie de cuvinte animata; capetele se sting elegant (fade lung sus/jos),
+   font/gap mai mici pe mobil, sine simetrice — niciun cuvant retezat brusc la baza/varful hero-ului */
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-hero-matrix{inset:3% 0!important;overflow:hidden!important}
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-matrix-rail{top:0!important;bottom:0!important;-webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 5%,black 24%,black 76%,transparent 95%,transparent 100%)!important;mask-image:linear-gradient(180deg,transparent 0%,transparent 5%,black 24%,black 76%,transparent 95%,transparent 100%)!important}
+@media(max-width:820px){
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-matrix-sequence{gap:10px!important;padding-bottom:10px!important}
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-matrix-sequence span{font-size:10px!important;letter-spacing:.01em!important;line-height:1.15!important}
+}
+/* 2a. Footer: butonul Toate instrumentele — chenar violet, nu auriu */
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-main .avf-more>summary{border:1.5px solid rgba(196,181,253,.75)!important;background:linear-gradient(160deg,#1b1035,#0b0b1e)!important;background-image:linear-gradient(160deg,#1b1035,#0b0b1e)!important;color:#ede9fe!important;-webkit-text-fill-color:#ede9fe!important;box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 14px rgba(139,92,246,.35),inset 0 1px 0 rgba(237,233,254,.14)!important;text-shadow:none!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-main .avf-more>summary::marker{color:#f0abfc!important}
+/* 2b. Carduri footer (Horoscop azi / Numerologie etc.): accent + linii scurte violet/cyan, fara auriu */
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-links a{--av-tile-accent:#c4b5fd!important;border-bottom-color:rgba(196,181,253,.45)!important;text-decoration:none!important;text-decoration-color:rgba(196,181,253,.6)!important;box-shadow:inset 0 -1px 0 rgba(196,181,253,.35),0 0 10px rgba(139,92,246,.22)!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-links a[href="/horoscop-azi/"]{--av-tile-accent:#f0abfc!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-links a[href="/numerologie/"]{--av-tile-accent:#5eead4!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-main .avf-links>a::before{color:#c4b5fd!important;text-shadow:0 0 16px rgba(167,139,250,.65)!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-links a::after{background:linear-gradient(90deg,#c4b5fd,#e879f9,transparent)!important;background-image:linear-gradient(90deg,#c4b5fd,#e879f9,transparent)!important;border-color:rgba(196,181,253,.5)!important;box-shadow:none!important}
+/* 2c. Linia de deasupra copyright-ului: violet */
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-legal{border-top:1px solid rgba(196,181,253,.45)!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-legal::before,html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .avf-legal::after{background-image:linear-gradient(90deg,transparent,rgba(196,181,253,.55),transparent)!important;border-color:rgba(196,181,253,.45)!important;box-shadow:none!important}
+/* 2d. Badge-uri AAR / ANPC: fundal inchis, chenar gradient violet-magenta-cyan, eticheta alba clara
+   (specificitate maxima: stilul runtime footer-orbit e adaugat in head dupa acesta) */
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer #av-footer-legal-compact#av-footer-legal-compact .avf-assurance-card{border-color:rgba(196,181,253,.55)!important;background:transparent!important;background-image:none!important;box-shadow:none!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer #av-footer-legal-compact#av-footer-legal-compact .avf-assurance-image{border:1px solid transparent!important;border-radius:12px!important;background:linear-gradient(180deg,#1b1035 0%,#0b0b1e 100%) padding-box,linear-gradient(135deg,#c4b5fd 0%,#e879f9 52%,#5eead4 100%) border-box!important;background-image:linear-gradient(180deg,#1b1035 0%,#0b0b1e 100%),linear-gradient(135deg,#c4b5fd 0%,#e879f9 52%,#5eead4 100%)!important;background-clip:padding-box,border-box!important;box-shadow:inset 0 1px 0 rgba(237,233,254,.14),0 6px 16px rgba(0,0,0,.5),0 0 12px rgba(139,92,246,.35)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-decoration:none!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer #av-footer-legal-compact#av-footer-legal-compact .avf-assurance-image::after{background:linear-gradient(90deg,transparent,#c4b5fd 30%,#f0abfc 50%,#5eead4 70%,transparent)!important;background-image:linear-gradient(90deg,transparent,#c4b5fd 30%,#f0abfc 50%,#5eead4 70%,transparent)!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer #av-footer-legal-compact#av-footer-legal-compact .avf-assurance-desktop-label{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-shadow:none!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer #av-footer-legal-compact#av-footer-legal-compact .avf-assurance-image:focus-visible{outline:2px solid #5eead4!important;outline-offset:3px!important}
+@media(hover:hover) and (pointer:fine){html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer #av-footer-legal-compact#av-footer-legal-compact .avf-assurance-image:hover{box-shadow:inset 0 1px 0 rgba(237,233,254,.18),0 8px 20px rgba(0,0,0,.55),0 0 18px rgba(217,70,239,.45)!important;border-color:transparent!important}}
+/* 2e. Bara fixa WHATSAPP/PROGRAMARE: bordura superioara violet */
+html.av-future-cards.av-premium-v9 body .av-mobile-sticky.av-mobile-sticky.av-mobile-sticky{border-top:1px solid rgba(196,181,253,.65)!important;box-shadow:0 -6px 22px rgba(0,0,0,.55),0 -1px 0 rgba(240,171,252,.25)!important}
+/* 3. FAQ: aceeasi margine laterala ca celelalte carduri (14px pe mobil), nu full-bleed */
+html.av-future-cards.av-premium-v9 body main#top#top #intrebari-frecvente#intrebari-frecvente{box-sizing:border-box!important;padding-inline:clamp(14px,4vw,40px)!important}
+html.av-future-cards.av-premium-v9 body main#top#top #intrebari-frecvente#intrebari-frecvente .av-explore-inner{box-sizing:border-box!important;width:100%!important;max-width:1120px!important;margin-inline:auto!important;padding-inline:0!important}
+html.av-future-cards.av-premium-v9 body main#top#top #intrebari-frecvente#intrebari-frecvente .av-home-faq-list{box-sizing:border-box!important;width:100%!important}
+html.av-future-cards.av-premium-v9 body main#top#top #intrebari-frecvente#intrebari-frecvente .av-home-faq-list details{box-sizing:border-box!important;width:100%!important;max-width:100%!important}
 </style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
