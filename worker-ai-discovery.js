@@ -1152,7 +1152,6 @@ html.av-future-cards.av-premium-v9 body header#av-site-header#av-site-header #me
 html.av-future-cards.av-premium-v9 body #top#top #av-home-example#av-home-example .av-business-cinema-link{border:1px solid rgba(240,171,252,.6)!important;box-shadow:0 0 22px rgba(139,92,246,.4)!important}
 html.av-future-cards.av-premium-v9 body #top#top #av-home-example#av-home-example .av-business-cinema-image{border-color:rgba(196,181,253,.55)!important}
 @media(forced-colors:active){html.av-future-cards.av-premium-v9 body main#top h2,html.av-future-cards.av-premium-v9 body #top #astrovip-hero #av-orbit-hero#av-orbit-hero h2.av-orbit-timed-title :is(.av-chronos-heading,em),html.av-future-cards.av-premium-v9 body #top #astrovip-hero #av-orbit-hero#av-orbit-hero .av-premium-signature-text{background:none!important;-webkit-text-fill-color:CanvasText!important;color:CanvasText!important;filter:none!important}}
-</style>
 /* runda 4: contrast carduri + responsive + cyan rar */
 /* suprafete marcate runtime "yellow-cards": fundal inchis solid, nu gradient deschis sub text */
 html.av-future-cards.av-premium-v9 body .av-all-yellow-card-gradient.av-all-yellow-card-gradient{background:#0b0b1e!important;background-image:none!important;border-color:rgba(196,181,253,.45)!important;box-shadow:none!important;color:#e9d5ff!important}
@@ -1261,7 +1260,7 @@ html.av-future-cards.av-premium-v9 body main#top#top #av-explore-home .av-explor
 
 /* runda 5b: fundal hero ca antetul, mai intens, fara cusatura */
 html.av-future-cards.av-premium-v9 body main#top#top #astrovip-hero#astrovip-hero,html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero{background:radial-gradient(ellipse at 50% 0%,#0a6ac4 0%,rgba(7,83,163,.55) 34%,transparent 62%),radial-gradient(ellipse at 82% 88%,rgba(124,58,237,.28) 0%,transparent 55%),linear-gradient(90deg,#051530 0%,#07356e 50%,#04142e 100%)!important;background-color:#05234b!important}
-`;
+</style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
 
