@@ -24,8 +24,9 @@ function simulate(width, cardWidth, gap) {
       events.scroll?.();
     }
   };
+  let layoutReads = 0;
   const cards = Array.from({ length: count }, (_, i) => ({
-    getBoundingClientRect() { return { left: 17 + stride * i - track.scrollLeft, width: cardWidth }; }
+    getBoundingClientRect() { layoutReads++; return { left: 17 + stride * i - track.scrollLeft, width: cardWidth }; }
   }));
   const dialog = { open: false, addEventListener() {}, querySelector: () => ({}) };
   const root = {
@@ -49,6 +50,7 @@ function simulate(width, cardWidth, gap) {
     setInterval() {}
   };
   runInNewContext(script, context);
+  assert.equal(layoutReads, 0, 'Carousel must not force layout during parsing');
   const click = selector => {
     controls[selector].onclick();
     while (callbacks.length) callbacks.shift()();

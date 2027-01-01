@@ -92,6 +92,17 @@ jobs:
             console.log('\nKEY DIAGNOSTICS');
             for (const id of ids) if (a[id] && a[id].score !== 1) console.log(`${id} | score=${a[id].score} | ${a[id].title} | ${a[id].displayValue || ''}`);
 
+            console.log('\nNON-PERFORMANCE ACTIONABLE AUDITS');
+            for (const category of ['accessibility','seo','best-practices']) {
+              for (const ref of cat[category]?.auditRefs || []) {
+                const audit = a[ref.id];
+                if (!audit || typeof audit.score !== 'number' || audit.score >= 1) continue;
+                console.log(category + ' | ' + audit.id + ' | ' + audit.title + ' | score=' + audit.score);
+                for (const item of (audit.details?.items || []).slice(0,12)) {
+                  console.log(compact({selector:item.node?.selector,snippet:item.node?.snippet,explanation:item.node?.explanation,subItems:item.subItems,details:item}));
+                }
+              }
+            }
             console.log('\nDETAILED ITEMS');
             for (const id of ['largest-contentful-paint-element','prioritize-lcp-image','unused-css-rules','unused-javascript','uses-responsive-images','uses-long-cache-ttl','bootup-time','mainthread-work-breakdown','render-blocking-resources','network-dependency-tree-insight','image-delivery-insight','lcp-discovery-insight','lcp-breakdown-insight','long-tasks','cls-culprits-insight','layout-shifts','layout-shift-elements']) {
               const audit = a[id];

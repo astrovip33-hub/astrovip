@@ -165,3 +165,36 @@ test('homepage starts with responsive high-priority Hero preloads while preservi
   assert.match(footer,/if \(!document.body.classList.contains\('av-l7x-preview'\)\)/);
   assert.match(source,/filter\(token => !root.classList.contains\(token\)\)/);
 });
+
+test('all chronological thumbnails have real responsive candidates and a two-step fallback',async()=>{
+  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
+  const tags=[...html.matchAll(/<img src="(\/assets\/astrovip-tv\/thumbs-20261230\/[^"]+)" srcset="([^"]+)" sizes="([^"]+)"[^>]+>/g)];
+  assert.equal(tags.length,37);
+  const variants=new Set();
+  for(const [,original,candidates,sizes] of tags){
+    const [[small,sw],[large,lw]]=candidates.split(', ').map(c=>c.split(' '));
+    assert.equal(large,original);
+    assert.ok(parseInt(sw)<parseInt(lw));
+    assert.ok(sizes.includes('px'));
+    variants.add(small);
+  }
+  assert.equal(variants.size,15);
+  for(const path of variants){
+    const bytes=await readFile(new URL('..'+path,import.meta.url));
+    assert.equal(bytes.subarray(0,4).toString(),'RIFF');
+    assert.equal(bytes.subarray(8,12).toString(),'WEBP');
+  }
+  assert.match(html,/if\(img.hasAttribute\('srcset'\)\)\{img.removeAttribute\('srcset'\);img.removeAttribute\('sizes'\);return\}/);
+});
+test('legacy scripts have root guards, footer ticker has a real touch target and current year',async()=>{
+  const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+  const [html,worker,cwv,motion]=await Promise.all(['index.html','worker-ai-discovery.js','assets/cwv-runtime.js','assets/motion-lite.js'].map(read));
+  assert.match(worker,/script\[src\^="\/assets\/motion-lite\.js"\]/);
+  assert.match(cwv,/if\(document.querySelector\("\[data-planet-ticker\]"\)\)\{/);
+  assert.match(cwv,/if\(counter\)\{/);
+  assert.match(motion,/if\(!document.querySelector\('#v63d-studii,\.v63-mobile-prod,\.av-case-real-art'\)\)return/);
+  assert.match(html,/class="avf-social-pause"[^>]+aria-pressed="false"/);
+  assert.match(html,/avf-social-pause:not\(\[hidden\]\)\{position:relative!important;z-index:3;flex:0 0 44px!important;width:44px!important/);
+  assert.match(html,/btn.setAttribute\('aria-pressed',String\(paused\)\)/);
+  assert.match(worker,/timeZone:'Europe\/Bucharest'/);
+});

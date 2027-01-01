@@ -1136,6 +1136,7 @@ export default {
           element.setAttribute('height', '36');
         }
       })
+      .on('script[src^="/assets/cwv-runtime.js"]', {element(element) {element.setAttribute('src','/assets/cwv-runtime.js?v=20270101-scoped-runtime');}})
       .on('script[src^="/assets/footer-orbit-20261026.js"]', {
         element(element) {
           element.setAttribute('src', '/assets/footer-orbit-20261026.js?v=20270101-render-first');
@@ -1225,6 +1226,10 @@ export default {
     }
 
     if (isHome) {
+      rewriter.on('#astrovip-footer .avf-legal > p', {element(element) {
+        const year = new Intl.DateTimeFormat('en',{year:'numeric',timeZone:'Europe/Bucharest'}).format(new Date());
+        element.setInnerContent('© '+year+' AstroVip · Toate drepturile rezervate.');
+      }});
       // The compact mobile group can supply its own higher-priority layered
       // styles. Expose visual values on cards; only the mobile CSS consumes them.
       const setPrismCard = {
@@ -1244,6 +1249,8 @@ export default {
         // The current homepage uses #av-case-sequence, not the retired slider.
         .on('link[rel=stylesheet][href^="/assets/case-studies-slider-lux-v5-20261014.css"]', removeMenuItem)
         .on('link[rel=stylesheet][href^="/assets/case-studies-mobile-premium-v6-20261014.css"]', removeMenuItem)
+        // The active carousel has no legacy v63 grid or .card tilt targets.
+        .on('script[src^="/assets/motion-lite.js"]', removeMenuItem)
         .on('style#av-case-slider-v8-critical', removeMenuItem)
         .on('style#av-final-lower-polish-critical', removeMenuItem)
         .on('style#astrovip-case-mobile-visibility-20261108', removeMenuItem)
