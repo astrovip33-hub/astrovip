@@ -12,7 +12,7 @@ const mobileHomePayment=mobileHome
 const BRAND_HEADING_STYLE=`<style id="av-home-brand-heading-style">
 html.av-ultra-home-production #av-mobile-approved-home .avm-hero-copy .avm-brand-title{display:block!important;position:static!important;margin:10px 0 12px!important;padding:0!important;width:auto!important;height:auto!important;max-width:100%!important;overflow:visible!important;clip:auto!important;opacity:1!important;visibility:visible!important;color:#f0d58a!important;font:800 clamp(15px,1.7vw,20px)/1.35 Inter,system-ui,sans-serif!important;letter-spacing:.015em!important;text-transform:none!important;text-shadow:0 0 18px rgba(217,184,92,.12)!important}
 </style>`;
-const PAYMENT_CTA=`<section id="av-home-payment-cta" class="av-home-paybar" aria-label="Plată consultație AstroVip"><div class="av-home-paybar-inner"><div><span>CONSULTAȚIE PREMIUM · 60 MIN</span><strong>Plată securizată cu cardul</strong><small>500 lei · procesare securizată prin Stripe</small></div><a href="${PAYMENT_URL}" aria-label="Plătește consultația AstroVip cu cardul, 500 lei">PLĂTEȘTE CU CARDUL · 500 LEI →</a></div></section>`;
+const PAYMENT_CTA=`<section id="av-home-payment-cta" class="av-home-paybar" aria-label="Plată consultație AstroVip"><div class="av-home-paybar-inner"><div><span>CONSULTAȚIE PREMIUM · 60 MIN</span><strong>Plată securizată cu cardul</strong><small>500 lei · procesare securizată prin Stripe</small></div><a href="${PAYMENT_URL}" aria-label="Plătește cu cardul · 500 lei → — consultația AstroVip">PLĂTEȘTE CU CARDUL · 500 LEI →</a></div></section>`;
 
 
 const PAYMENT_FOOTER_STYLE=`<style id="av-payment-footer-20261031">

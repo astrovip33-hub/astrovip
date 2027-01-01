@@ -198,3 +198,20 @@ test('legacy scripts have root guards, footer ticker has a real touch target and
   assert.match(html,/btn.setAttribute\('aria-pressed',String\(paused\)\)/);
   assert.match(worker,/timeZone:'Europe\/Bucharest'/);
 });
+
+test('visible labels are included in accessible names and axis placeholders retain listitem semantics',async()=>{
+  const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+  const [html,worker,home,footer,config]=await Promise.all(['index.html','worker-ai-discovery.js','worker-home-ultra.js','assets/footer-orbit-20261026.js','wrangler.jsonc'].map(read));
+  const links=[...html.matchAll(/class="avtv-(?:secondary|read) avtv-event-card" aria-label="([^"]+)"[^>]*><time[^>]*>([^<]+)<\/time><span class="avtv-event-name">([^<]+)<\/span>/g)];
+  assert.equal(links.length,37);
+  for(const [,label,date,name] of links)assert.ok(label.startsWith(date+' '+name),label);
+  assert.match(html,/aria-label="E-mail: contact@astrovip\.ro — trimite un mesaj AstroVip"/);
+  assert.match(home,/aria-label="Plătește cu cardul · 500 lei → — consultația AstroVip"/);
+  assert.match(worker,/footer \.av-canonical-nap a\{display:inline-flex!important;align-items:center!important;min-height:28px!important;[^}]+text-decoration:underline!important/);
+  assert.match(worker,/el.setAttribute\('aria-label',label \+/);
+  assert.match(footer,/class="avra-state" role="listitem"/);
+  assert.match(footer,/state.setAttribute\('role','listitem'\)/);
+  assert.match(html,/infiintare-firma-cinema-3000-540\.webp 540w/);
+  assert.match(html,/infiintare-firma-cinema-3000-1080\.webp 1080w/);
+  assert.ok(JSON.parse(config).assets.run_worker_first.includes('!/assets/infiintare-firma-cinema-3000*.webp'));
+});
