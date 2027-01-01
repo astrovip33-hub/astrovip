@@ -483,11 +483,11 @@ jobs:
             exit 36
           fi
           echo "Medical astrology page and internal links verified."
-          if ! grep -Fq '/assets/ux-refresh-20261008.css' "$LIVE_HTML"; then
+          if ! grep -Fq '/assets/home-injected-bundle-20270101-1.css' "$LIVE_HTML"; then
             echo "::error::Homepage does not load the current responsive header stylesheet."
             exit 38
           fi
-          HEADER_CSS_STATUS=$(curl -sS -o /tmp/header-current.css -w '%{http_code}' --retry 8 --retry-delay 4 "https://astrovip.ro/assets/ux-refresh-20261008.css?v=$EXPECTED_RELEASE")
+          HEADER_CSS_STATUS=$(curl -sS -o /tmp/header-current.css -w '%{http_code}' --retry 8 --retry-delay 4 "https://astrovip.ro/assets/home-injected-bundle-20270101-1.css?v=$EXPECTED_RELEASE")
           if [ "$HEADER_CSS_STATUS" != "200" ] || ! grep -Fq 'header.top' /tmp/header-current.css || ! grep -Fq '#menu' /tmp/header-current.css; then
             echo "::error::Current responsive header stylesheet is missing or invalid (HTTP $HEADER_CSS_STATUS)."
             exit 39
