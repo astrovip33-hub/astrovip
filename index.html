@@ -976,7 +976,7 @@ html body:not(.guide-page) header#av-site-header#av-site-header#av-site-header .
 #av-chrono-ticker[data-avtv-slider] .avtv-nav button{min-width:40px;min-height:40px;padding:0;display:grid;place-items:center;border:1px solid #e8c77d;border-radius:10px;background:linear-gradient(145deg,#254a6e,#08172d 75%);box-shadow:inset 0 1px 0 #ffffff28,0 3px 9px #0005;color:#ffdf83;font-size:21px;line-height:1;cursor:pointer}
 #av-chrono-ticker[data-avtv-slider] button:focus-visible,#av-chrono-ticker[data-avtv-slider] a:focus-visible{outline:2px solid #77e7ff;outline-offset:2px}
 #av-chrono-ticker[data-avtv-slider] .avtv-progress{font-size:12px;font-weight:850;font-variant-numeric:tabular-nums;color:#ffe3a3;white-space:nowrap;background:#061426b3;border:1px solid #bd9a514d;border-radius:8px;padding:7px 8px}
-#av-chrono-ticker[data-avtv-slider] .avtv-track{display:flex!important;gap:10px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#b8914e #0d1a2c;animation:none!important;padding:2px 2px 9px!important;align-items:stretch}
+#av-chrono-ticker[data-avtv-slider] .avtv-track{display:flex!important;gap:10px!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;scroll-snap-type:none;overscroll-behavior-x:contain;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#b8914e #0d1a2c;animation:none!important;padding:2px 2px 9px!important;align-items:stretch}
 #av-chrono-ticker[data-avtv-slider] .avtv-card{position:relative;display:flex!important;flex-direction:column;flex:0 0 calc((100% - 44px)/5);min-width:0;scroll-snap-align:start;overflow:hidden;border:1px solid #7894b05e!important;border-radius:13px!important;background:linear-gradient(155deg,#20466c,#10253e 75%)!important;color:#fff;box-shadow:0 4px 10px #0004,inset 0 1px 0 #fff1!important;transition:border-color .2s,transform .2s}
 #av-chrono-ticker[data-avtv-slider] .avtv-card:hover{border-color:#ffdd91!important}
 #av-chrono-ticker[data-avtv-slider] .avtv-feature{border:1px solid #e8c776!important;background:linear-gradient(155deg,#244b73,#11223b)!important;box-shadow:0 0 0 1px #e8c77624,0 5px 16px #0006!important}
@@ -1913,6 +1913,7 @@ html.av-ultra-home-production body:not(.guide-page):has(>.av-mobile-sticky){padd
 html.av-ultra-home-production:has(body>.av-mobile-sticky){scroll-padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))!important}
 }
 </style>
+<script id="avtv-snap-arm">/* Etapa 7: scroll-snap mandatory pe .avtv-track face browserul sa deruleze singur caruselul la ~1s, ceea ce opreste observarea LCP (NO_LCP desktop). Snap-ul se activeaza dupa load+2,5s, cand LCP e deja inregistrat. */(function(){function arm(){var t=document.querySelector("#av-chrono-ticker .avtv-track");if(t)t.style.setProperty("scroll-snap-type","x mandatory","important");}if(document.readyState==="complete")setTimeout(arm,2500);else window.addEventListener("load",function(){setTimeout(arm,2500);});})();</script>
 </body>
 </html>
 
