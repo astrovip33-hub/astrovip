@@ -13,7 +13,7 @@
   if (!document.getElementById('av-all-yellow-card-surfaces-js')) {
     const yellowCardsJs = document.createElement('script');
     yellowCardsJs.id = 'av-all-yellow-card-surfaces-js';
-    yellowCardsJs.src = '/assets/all-yellow-card-surfaces-20261031.js?v=20261112-idle-gradient';
+    yellowCardsJs.src = '/assets/all-yellow-card-surfaces-20261031.js?v=20270101-batched-gradient';
     yellowCardsJs.defer = true;
     document.head.appendChild(yellowCardsJs);
   }
@@ -30,7 +30,7 @@
     l7x.href = currentHeaderPath ? '/assets/homepage-l7x-current-20261216.css' : '/assets/homepage-l7x-preview.css?v=20261026-live1';
     document.head.appendChild(l7x);
   }
-  document.body.classList.add('av-l7x-preview');
+  if (!document.body.classList.contains('av-l7x-preview')) document.body.classList.add('av-l7x-preview');
 
   /* 2026-11-01: real Contact destination for the mobile menu. */
   const menuContact = document.querySelector('#menu a[href="#contact"]');

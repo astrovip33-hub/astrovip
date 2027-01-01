@@ -117,3 +117,50 @@ test('current carousel and Hero remain while retired resources are excluded and 
   assert.ok(paths.includes('!/assets/vendor/astronomy-engine-2.1.19.min.js'));
   assert.ok(paths.includes('!/assets/home-planetary-strip-live.js'));
 });
+
+test('gradient detection waits for the homepage paint and batches style reads before writes',async()=>{
+  const script=await readFile(new URL('../assets/all-yellow-card-surfaces-20261031.js',import.meta.url),'utf8');
+  const log=[],queue=[];
+  class Card extends Element{
+    constructor(id,parent=null){super();this.id=id;this.className='premium-card';this.parentElement=parent;this.classes=new Set();
+      this.classList={contains:token=>this.classes.has(token),add:token=>{log.push('write:'+this.id);this.classes.add(token)}};
+    }
+    querySelector(){return null}
+    contains(node){return node===this||node.parentElement===this}
+  }
+  const root=new Element({'data-av-motion-budget':'boot'});
+  const main=new Card('main');
+  const cards=Array.from({length:6},(_,i)=>new Card('card-'+i,main));
+  main.querySelectorAll=()=>cards;
+  const document=emitter({
+    documentElement:root,body:main,readyState:'complete',
+    querySelectorAll:selector=>selector==='main'?[main]:[],
+    getElementById:id=>id==='menu'?{querySelector:()=>({})}:null
+  });
+  const window={innerWidth:390,requestIdleCallback:fn=>queue.push(fn)};
+  class MutationObserver{observe(){}disconnect(){}}
+  let clock=0;
+  vm.runInNewContext(script,{document,window,HTMLElement:Card,MutationObserver,location:{pathname:'/'},
+    performance:{now:()=>clock+=0.1},setTimeout:()=>0,
+    getComputedStyle:el=>{log.push('read:'+el.id);return {backgroundClip:'border-box',backgroundColor:'rgb(255, 202, 66)',backgroundImage:'none'};}
+  });
+  assert.equal(queue.length,0);
+  root.setAttribute('data-av-motion-budget','ready');
+  document.dispatchEvent(new Event('av-home-motion-ready'));
+  assert.equal(queue.length,1);
+  while(queue.length)queue.shift()({didTimeout:false,timeRemaining:()=>10});
+  assert.equal(log.length,12);
+  assert.ok(log.slice(0,6).every(x=>x.startsWith('read:')));
+  assert.ok(log.slice(6).every(x=>x.startsWith('write:')));
+  assert.ok(cards.every(x=>x.classes.has('av-all-yellow-card-gradient')));
+});
+test('homepage first render includes the active styles and premium state, without late duplicate link insertion',async()=>{
+  const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+  const [worker,footer,source]=await Promise.all(['worker-ai-discovery.js','assets/footer-orbit-20261026.js','src/premium-v11/main.ts'].map(read));
+  assert.match(worker,/av-future-cards av-premium-v9/);
+  assert.match(worker,/DESKTOP_COMPACT_STYLE\+currentHomeStyles/);
+  assert.match(worker,/id="av-yellow-cards-gold-blue-css"[^>]+><link id="av-l7x-live-css"/);
+  assert.ok(!worker.includes('The L7X stylesheet is entirely preview-scoped'));
+  assert.match(footer,/if \(!document.body.classList.contains\('av-l7x-preview'\)\)/);
+  assert.match(source,/filter\(token => !root.classList.contains\(token\)\)/);
+});

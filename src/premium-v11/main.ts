@@ -40,8 +40,10 @@ function registerPwa() {
 }
 
 function addRuntimeBadge() {
-  document.documentElement.classList.add('av-premium-v9', 'av-premium-v11');
-  document.documentElement.dataset.avRuntime = '11';
+  const root = document.documentElement;
+  const classes = ['av-premium-v9', 'av-premium-v11'].filter(token => !root.classList.contains(token));
+  if (classes.length) root.classList.add(...classes);
+  if (root.dataset.avRuntime !== '11') root.dataset.avRuntime = '11';
 }
 
 function richVisualsAllowed() {

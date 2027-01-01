@@ -71,20 +71,31 @@
     let rootIndex = 0;
     let nodes = null;
     let nodeIndex = 0;
-    const step = () => {
+    const step = deadline => {
       let processed = 0;
-      while (rootIndex < roots.length && processed < 65) {
+      const matches = [];
+      const started = performance.now();
+      const mobile = window.innerWidth <= 820;
+      const maxNodes = mobile ? 20 : 32;
+      const timeBudget = mobile ? 6 : 9;
+      const canContinue = () => processed < maxNodes &&
+        (processed < 4 || (performance.now() - started < timeBudget &&
+          (!deadline || deadline.didTimeout || deadline.timeRemaining() > 1)));
+      // Read all computed styles in this slice before changing any classes.
+      // Interleaving reads and writes forces a new style recalculation per match.
+      while (rootIndex < roots.length && canContinue()) {
         const root = roots[rootIndex];
         if (!nodes) { nodes = root.querySelectorAll('*'); nodeIndex = 0; }
-        while (nodeIndex < nodes.length && processed < 65) {
+        while (nodeIndex < nodes.length && canContinue()) {
           const el = nodes[nodeIndex++];
           processed++;
           if (!(el instanceof HTMLElement) || el.hasAttribute('data-av-no-card-gradient') || el.classList.contains('av-all-yellow-card-gradient')) continue;
           if (!hasCardContext(el, root)) continue;
-          if (isYellowSurface(getComputedStyle(el))) el.classList.add('av-all-yellow-card-gradient');
+          if (isYellowSurface(getComputedStyle(el))) matches.push(el);
         }
         if (nodeIndex >= nodes.length) { rootIndex++; nodes = null; }
       }
+      for (const el of matches) el.classList.add('av-all-yellow-card-gradient');
       if (rootIndex < roots.length) scheduleIdle(step);
       else {
         gradientScanActive = false;
@@ -162,11 +173,23 @@
         setTimeout(applyGoldGradient, 2500);
       }
     };
-    scheduleGradient();
-    // Recheck only if late DOM insertions occurred, not unconditionally.
+    // The homepage exposes a first-render lifecycle. Menu interactions above
+    // remain immediate; decorative card detection waits for the initial paint.
+    if (location.pathname === '/' && document.documentElement.getAttribute('data-av-motion-budget') === 'boot') {
+      document.addEventListener('av-home-motion-ready', scheduleGradient, {once:true});
+    } else scheduleGradient();
+    // Recheck actual card additions rather than unrelated planetary/timer nodes.
     let lateCardsAdded = false;
+    const candidateSelector = ['card','cta','tile','panel','offer','service','interest','booking','payment','paybar','actions','feature','benefit','case','review','testimonial','consult','price','premium']
+      .flatMap(value => ['[class*="'+value+'" i]','[id*="'+value+'" i]']).join(',');
     const lateObserver = new MutationObserver(records => {
-      if (records.some(record => record.addedNodes.length)) lateCardsAdded = true;
+      if(lateCardsAdded)return;
+      const roots=ROOT_SELECTORS.flatMap(selector=>[...document.querySelectorAll(selector)]);
+      lateCardsAdded=records.some(record=>[...record.addedNodes].some(node=>{
+        if(!(node instanceof HTMLElement))return false;
+        const root=roots.find(value=>value.contains(node));
+        return !!root&&(hasCardContext(node,root)||!!node.querySelector(candidateSelector));
+      }));
     });
     lateObserver.observe(document.body, {childList: true, subtree: true});
     setTimeout(() => {
