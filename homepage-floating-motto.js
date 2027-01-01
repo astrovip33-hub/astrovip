@@ -1,6 +1,5 @@
 // Floating brand statement for the existing mobile observatory hero.
 export const FLOATING_MOTTO_REVISION = 'royal-float-20261210-v1';
-export const FLOATING_MOTTO_HTML = '<p class="avobs-subtitle" data-av-floating-motto="' + FLOATING_MOTTO_REVISION + '"><span class="avobs-motto-analysis">Analiza mea.</span> <strong>Deciziile tale.</strong></p>';
 const m = 'html.av-ultra-home-production body:not(.guide-page) #astrovip-hero #av-observatory-mobile .avobs-subtitle[data-av-floating-motto]';
 
 export const FLOATING_MOTTO_STYLE = String.raw`<style id="av-floating-motto-style" data-design="${FLOATING_MOTTO_REVISION}">
