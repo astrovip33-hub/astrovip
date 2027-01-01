@@ -1024,9 +1024,46 @@ export default {
     if (localizedInternal && response.ok && contentType.includes('text/html')) {
       const headers = new Headers(response.headers);
       headers.set('Content-Language', localizedInternal[1] === 'zh' ? 'zh-Hans' : localizedInternal[1]);
-      return protectPreview(new Response(request.method === 'HEAD' ? null : response.body, {
+      const localizedResponse = new Response(request.method === 'HEAD' ? null : response.body, {
         status: response.status, statusText: response.statusText, headers
-      }));
+      });
+      if (request.method === 'HEAD') return protectPreview(localizedResponse);
+      // Existing translated pages may contain a cached version of the
+      // interactive calculators. Version only our four updated assets.
+      const calculatorAssets = new Set(['/assets/premium-calculators-v1.js','/assets/knowledge-tools.js','/assets/tantric-tools.js','/assets/chinese-tools.js']);
+      const runtimeRewriter = new HTMLRewriter().on('script[src]', {element(el) {
+        try {
+          const source = new URL(el.getAttribute('src'), requestUrl);
+          if (source.origin !== requestUrl.origin || !calculatorAssets.has(source.pathname)) return;
+          source.searchParams.set('av-runtime', '20270101-i18n2');
+          el.setAttribute('src', source.pathname + source.search);
+        } catch { /* Leave unusual or third-party URLs unchanged. */ }
+      }});
+      const localRoute = requestUrl.pathname.replace(/^\/(en|es|it|zh|ar|ru)(?=\/)/i, '').replace(/\/+$/, '/');
+      if (localRoute === '/puncte-mijlocii/') {
+        // The Romanian route had a separate late-loading calculator; static
+        // translated copies omit it. Restore the same calculator with its
+        // language-aware rendering (without duplicating an existing instance).
+        runtimeRewriter.on('body', {element(el) {
+          el.append('<script type="module" src="/assets/premium-calculators-v1.js?v=20261004-calc-suite2&av-runtime=20270101-i18n2"></script>', {html:true});
+        }});
+      }
+      if (localRoute === '/calculator-numerologie/') {
+        let inline = '';
+        // Replace only the recognized legacy calculation script, retaining
+        // any unrelated inline scripts and the exact calculation/form IDs.
+        runtimeRewriter.on('script:not([src]):not([id]):not([type])', {
+          element() { inline = ''; },
+          text(chunk) {
+            inline += chunk.text;
+            if (!chunk.lastInTextNode) {chunk.remove();return;}
+            const known = inline.includes("function lifePath(date)") && inline.includes("$('numForm').addEventListener") && inline.includes("const meanings=");
+            chunk.replace(known ? 'import("/assets/numerology-localized.mjs?v=20270101-runtime2");' : inline, {html:true});
+            inline = '';
+          }
+        });
+      }
+      return protectPreview(runtimeRewriter.transform(localizedResponse));
     }
 
     // Normalize same-origin UI styles at the source, without rewriting scripts, images, or data.
@@ -1196,6 +1233,8 @@ export default {
         .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend('<span class="av-sapphire-center-ribbon" aria-hidden="true"></span><span class="av-sapphire-logo-art" aria-hidden="true"></span>', {html:true}); } })
         .on('header#av-site-header', { element(element) { element.after(HEADER_PLANET_RIBBON_HTML,{html:true}); } })
         .on('section.av-home-planet-strip', removeMenuItem)
+        // The current homepage uses #av-case-sequence, not the retired slider.
+        .on('link[rel=stylesheet][href^="/assets/case-studies-slider-lux-v5-20261014.css"]', removeMenuItem)
         .on('header#av-site-header button#hamb', { element(element) { element.removeAttribute('style'); } })
         .on('#astrovip-hero', { element(element) { element.setAttribute('data-av-orbit','safir-2300-v1'); element.removeAttribute('aria-labelledby'); element.setAttribute('aria-label','AstroVip — astrologie și numerologie premium'); element.prepend(ORBIT_HERO_HTML, {html:true}); } })
         .on('#astrovip-hero > .av-observatory-inner', { element(element) { element.remove(); } })

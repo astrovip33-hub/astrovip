@@ -2,6 +2,13 @@ name: Build AstroVip full international editions
 
 on:
   workflow_dispatch:
+    inputs:
+      language:
+        description: "Translation language (all or one language code)"
+        required: false
+        default: all
+        type: choice
+        options: [all, en, es, it, zh, ar, ru]
   push:
     branches: [main]
     paths:
@@ -41,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        lang: [es, en, it, zh, ar, ru]
+        lang: ${{ fromJSON(github.event_name == 'workflow_dispatch' && inputs.language != 'all' && format('["{0}"]', inputs.language) || (github.event_name == 'push' && contains(github.event.head_commit.message, 'i18n-chinese-retry') && '["zh"]') || '["es","en","it","zh","ar","ru"]') }}
         shard: [0, 1]
     steps:
       - uses: actions/checkout@v4

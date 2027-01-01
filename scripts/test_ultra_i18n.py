@@ -96,4 +96,17 @@ class LocalizationTests(unittest.TestCase):
             self.assertEqual(doc.xpath('//a[@data-sign-link]')[0].text_content(),"♋"+loc.DAILY_SIGNS[lang][3])
             self.assertNotIn("Wrong",loc.serialize(doc))
 
+    def test_chinese_ascendant_label_preserves_numbers(self):
+        glossary=loc.domain_glossary("zh")
+        self.assertEqual(glossary["Ascendent în Săgetător"],"上升星座位于射手座")
+        self.assertTrue(all(loc.same_numbers(source,target) for source,target in glossary.items()))
+        self.assertEqual(len([s for s in glossary if s.startswith("Ascendent în ")]),12)
+
+    def test_chinese_place_name_glossary(self):
+        model=loc.Model.__new__(loc.Model);model.lang="zh"
+        model.segments=lambda value:[value]
+        model._batch=lambda items,**kw: ["文本" for _ in items]
+        result=model.translate(["→ Călărași · reper Ferma Baciu"])
+        self.assertEqual(result,["→ Călărași · 参考地点：Ferma Baciu"])
+
 if __name__=="__main__": unittest.main()

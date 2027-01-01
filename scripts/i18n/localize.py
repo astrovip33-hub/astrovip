@@ -225,7 +225,17 @@ def same_numbers(a, b):
 # Narrow, reviewed glossary for recurrent machine-translation errors found in
 # actual AstroVip editions. Do not replace the word Christmas in other contexts.
 NATAL_TERMS = {
-    "en": [(r"\bChristmas\s+(?:map|chart|card)\b", "natal chart")],
+    "en": [(r"\bChristmas\s+(?:map|chart|card)\b", "natal chart"),
+           (r"\b(?:birth|native)\s+(?:map|card)\b", "natal chart"),
+           (r"\bsun arks?\b", "solar arcs"),
+           (r"\bfree computers\b", "free calculators"),
+           (r"\bastrological computers\b", "astrological calculators"),
+           (r"\bfunctional computers\b", "functional calculators"),
+           (r"\bopen the computer\b", "open the calculator"),
+           (r"\bthe right computer\b", "the right calculator"),
+           (r"\bAstroVip computers\b", "AstroVip calculators"),
+           (r"\bdedicated computer engines\b", "dedicated calculation engines"),
+           (r"\blabel a guide as a computer\b", "label a guide as a calculator")],
     "es": [(r"\b(?:mapa|carta)\s+de\s+Navidad\b", "carta natal")],
     "it": [(r"\b(?:mappa|carta)\s+di\s+Natale\b", "tema natale")],
     "ru": [(r"\bРождественская карта\b", "натальная карта"),
@@ -245,6 +255,24 @@ def repair_astrology_terms(lang, value):
             return replacement[:1].upper() + replacement[1:] if original[:1].isupper() else replacement
         value = re.sub(pattern, preserve_case, value, flags=re.I)
     return value
+
+
+def domain_glossary(lang):
+    # Reviewed translations of standalone chart labels and combinations.
+    # A model occasionally hallucinates an Arabic digit inside these labels.
+    if lang != "zh":
+        return {}
+    glossary = {"Pătratul Vedic":"吠陀数字方格","Placidus":"普拉西德斯","Koch":"科赫宫位制",
+                "Ascendent":"上升星座","Soare":"太阳","Lună":"月亮","Mijlocul Cerului":"天顶",
+                "Harta natală":"本命星盘","Hartă natală":"本命星盘","Arce Solare":"太阳弧推运",
+                "Puncte Mijlocii":"中点","Puncte mijlocii":"中点","Revoluție Solară":"太阳返照",
+                "Revoluție Lunară":"月亮返照"}
+    romanian=("Berbec","Taur","Gemeni","Rac","Leu","Fecioară","Balanță","Scorpion","Săgetător","Capricorn","Vărsător","Pești")
+    for sign, translated in zip(romanian,DAILY_SIGNS["zh"]):
+        glossary[sign]=translated
+        for prefix, target in (("Ascendent","上升星座"),("Soare","太阳"),("Lună","月亮"),("MC","天顶"),("Venus","金星"),("Marte","火星"),("Mercur","水星"),("Jupiter","木星"),("Saturn","土星"),("Uranus","天王星"),("Neptun","海王星"),("Pluto","冥王星")):
+            glossary[prefix+" în "+sign]=target+"位于"+translated
+    return glossary
 
 
 class Model:
@@ -291,7 +319,14 @@ class Model:
     def translate(self, values):
         # Domain glossary for terms reported by the zh numeric-safety gate.
         # These are reviewed translations, not relaxed numerical validation.
-        glossary = {"Pătratul Vedic": "吠陀数字方格", "Placidus": "普拉西德斯"} if self.lang == "zh" else {}
+        glossary = domain_glossary(self.lang)
+        if self.lang == "zh":
+            # Local Space map references are place names, not numerical facts.
+            # Translate the label while preserving the original toponym.
+            for value in values:
+                match = re.fullmatch(r"→ (.+?) · reper (.+)", value)
+                if match:
+                    glossary[value] = "→ " + match.group(1) + " · 参考地点：" + match.group(2)
         pieces, lengths = [], []
         for value in values:
             parts = [] if value in glossary else self.segments(value)
