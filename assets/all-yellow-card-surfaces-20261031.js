@@ -47,6 +47,8 @@
   };
 
   const isYellowSurface = style => {
+    // A clipped gradient colors glyphs, not the element's surface.
+    if (String(style.backgroundClip || style.webkitBackgroundClip || '').split(',').some(value => value.trim() === 'text')) return false;
     if (extractRgb(style.backgroundColor).some(c => isGoldRgb(...c))) return true;
     if (style.backgroundImage && style.backgroundImage !== 'none') {
       const stops = extractRgb(style.backgroundImage);
@@ -77,7 +79,7 @@
         while (nodeIndex < nodes.length && processed < 65) {
           const el = nodes[nodeIndex++];
           processed++;
-          if (!(el instanceof HTMLElement) || el.classList.contains('av-all-yellow-card-gradient')) continue;
+          if (!(el instanceof HTMLElement) || el.hasAttribute('data-av-no-card-gradient') || el.classList.contains('av-all-yellow-card-gradient')) continue;
           if (!hasCardContext(el, root)) continue;
           if (isYellowSurface(getComputedStyle(el))) el.classList.add('av-all-yellow-card-gradient');
         }
