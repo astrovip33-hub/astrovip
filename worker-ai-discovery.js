@@ -4,6 +4,8 @@ import app from './worker-home-ultra.js';
 import { FUTURE_CARDS_STYLE } from './homepage-future-cards.js';
 import { OBSERVATORY_ACTIVE_STYLE } from './homepage-observatory-active.js';
 import { FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
+import { HOME_MOTION_BUDGET } from './homepage-motion-budget.js';
+import { getCanonicalMenu } from './homepage-menu-cache.js';
 
 const ROYAL_BRAND_ART = '<span class="av-unified-sapphire-logo" role="img" aria-label="AstroVip">AstroVip</span>';
 const SAPPHIRE_HEADER_ART = ROYAL_BRAND_ART;
@@ -1099,12 +1101,7 @@ export default {
     let globalMenu = null;
     if (isRomanianInternal && env.ASSETS) {
       try {
-        const canonical = await env.ASSETS.fetch(new Request(new URL('/index.html', url.origin)));
-        if (canonical.ok) {
-          const source = await canonical.text();
-          const markup = source.match(/<nav aria-label="Navigare principală" class="menu" id="menu">([\s\S]*?)<\/nav>/);
-          if (markup) globalMenu = { markup: markup[1].replace(/<a href="(?:\/|#contact|\/#contact)">[^<]*<\/a>/g, '') };
-        }
+        globalMenu = await getCanonicalMenu(env.ASSETS, url);
       } catch (error) {
         console.warn('AstroVip canonical navigation unavailable', String(error));
       }
@@ -1121,7 +1118,10 @@ export default {
     const rewriter = new HTMLRewriter()
       .on('html', {
         element(element) {
-          if (isHome) element.setAttribute('class', `${element.getAttribute('class') || ''} av-future-cards`);
+          if (isHome) {
+            element.setAttribute('class', `${element.getAttribute('class') || ''} av-future-cards`);
+            element.setAttribute('data-av-motion-budget','boot');
+          }
         }
       })
       .on('head', {
@@ -1237,12 +1237,21 @@ export default {
         .on('nav#menu > a:not(.av-menu-booking)', setPrismCard)
         .on('nav#menu > details > summary', setPrismCard)
         .on('nav#menu', { element(element) { element.setAttribute('data-av-menu-cards', 'prism-20261215-v1'); } })
-        .on('head', { element(element) { element.append(PRISM_MENU_STYLE + OBSERVATORY_ACTIVE_STYLE + FLOATING_MOTTO_STYLE + ORBIT_HERO_STYLE + SAPPHIRE_PREVIEW_STYLE + HEADER_PLANET_RIBBON_STYLE + '<style id="av-hero-offscreen-motion">#av-orbit-hero[data-av-motion-suspended="true"] *,#av-orbit-hero[data-av-motion-suspended="true"] *::before,#av-orbit-hero[data-av-motion-suspended="true"] *::after{animation-play-state:paused!important}</style>', {html:true}); } })
+        .on('head', { element(element) { element.append(PRISM_MENU_STYLE + OBSERVATORY_ACTIVE_STYLE + FLOATING_MOTTO_STYLE + ORBIT_HERO_STYLE + SAPPHIRE_PREVIEW_STYLE + HEADER_PLANET_RIBBON_STYLE + HOME_MOTION_BUDGET + '<style id="av-hero-offscreen-motion">#av-orbit-hero[data-av-motion-suspended="true"] *,#av-orbit-hero[data-av-motion-suspended="true"] *::before,#av-orbit-hero[data-av-motion-suspended="true"] *::after{animation-play-state:paused!important}</style>', {html:true}); } })
         .on('header#av-site-header', { element(element) { element.setAttribute('data-av-portal', 'reference-v2'); element.prepend('<span class="av-sapphire-center-ribbon" aria-hidden="true"></span><span class="av-sapphire-logo-art" aria-hidden="true"></span>', {html:true}); } })
         .on('header#av-site-header', { element(element) { element.after(HEADER_PLANET_RIBBON_HTML,{html:true}); } })
         .on('section.av-home-planet-strip', removeMenuItem)
         // The current homepage uses #av-case-sequence, not the retired slider.
         .on('link[rel=stylesheet][href^="/assets/case-studies-slider-lux-v5-20261014.css"]', removeMenuItem)
+        .on('link[rel=stylesheet][href^="/assets/case-studies-mobile-premium-v6-20261014.css"]', removeMenuItem)
+        .on('style#av-case-slider-v8-critical', removeMenuItem)
+        .on('style#av-final-lower-polish-critical', removeMenuItem)
+        .on('style#astrovip-case-mobile-visibility-20261108', removeMenuItem)
+        .on('script#av-case-slider-v8-inline', removeMenuItem)
+        // The L7X stylesheet is entirely preview-scoped; production never mounts that class.
+        .on('link[rel=stylesheet][href^="/assets/homepage-l7x-current-20261216.css"]', {
+          element(element) { if (!isPreviewHost) element.remove(); }
+        })
         .on('header#av-site-header button#hamb', { element(element) { element.removeAttribute('style'); } })
         .on('#astrovip-hero', { element(element) { element.setAttribute('data-av-orbit','safir-2300-v1'); element.removeAttribute('aria-labelledby'); element.setAttribute('aria-label','AstroVip — astrologie și numerologie premium'); element.prepend(ORBIT_HERO_HTML, {html:true}); } })
         .on('#astrovip-hero > .av-observatory-inner', { element(element) { element.remove(); } })

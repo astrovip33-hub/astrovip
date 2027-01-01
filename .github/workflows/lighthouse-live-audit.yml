@@ -88,12 +88,12 @@ jobs:
               .slice(0,15);
             console.log('\nTOP OPPORTUNITIES');
             for (const x of opps) console.log(`${x.id} | ${x.title} | save_ms=${Math.round(x.s)} | save_bytes=${Math.round(x.b)} | ${x.display}`);
-            const ids = ['render-blocking-resources','unused-css-rules','unused-javascript','uses-optimized-images','uses-responsive-images','modern-image-formats','offscreen-images','uses-text-compression','uses-long-cache-ttl','font-display','third-party-summary','mainthread-work-breakdown','bootup-time','dom-size','lcp-lazy-loaded','largest-contentful-paint-element','prioritize-lcp-image','network-dependency-tree-insight','image-delivery-insight','document-latency-insight','render-blocking-insight','lcp-discovery-insight'];
+            const ids = ['render-blocking-resources','unused-css-rules','unused-javascript','uses-optimized-images','uses-responsive-images','modern-image-formats','offscreen-images','uses-text-compression','uses-long-cache-ttl','font-display','third-party-summary','mainthread-work-breakdown','bootup-time','dom-size','lcp-lazy-loaded','largest-contentful-paint-element','prioritize-lcp-image','network-dependency-tree-insight','image-delivery-insight','document-latency-insight','render-blocking-insight','lcp-discovery-insight','lcp-breakdown-insight','long-tasks'];
             console.log('\nKEY DIAGNOSTICS');
             for (const id of ids) if (a[id] && a[id].score !== 1) console.log(`${id} | score=${a[id].score} | ${a[id].title} | ${a[id].displayValue || ''}`);
 
             console.log('\nDETAILED ITEMS');
-            for (const id of ['largest-contentful-paint-element','prioritize-lcp-image','unused-css-rules','unused-javascript','uses-responsive-images','uses-long-cache-ttl','bootup-time','mainthread-work-breakdown','render-blocking-resources','network-dependency-tree-insight','image-delivery-insight','lcp-discovery-insight']) {
+            for (const id of ['largest-contentful-paint-element','prioritize-lcp-image','unused-css-rules','unused-javascript','uses-responsive-images','uses-long-cache-ttl','bootup-time','mainthread-work-breakdown','render-blocking-resources','network-dependency-tree-insight','image-delivery-insight','lcp-discovery-insight','lcp-breakdown-insight','long-tasks']) {
               const audit = a[id];
               const items = audit?.details?.items;
               if (!Array.isArray(items) || !items.length) continue;
@@ -101,6 +101,10 @@ jobs:
               for (const item of items.slice(0,12)) {
                 const picked = {
                   url:item.url,
+                  group:item.group,
+                  groupLabel:item.groupLabel,
+                  startTime:item.startTime,
+                  phase:item.phase,
                   totalBytes:item.totalBytes,
                   transferSize:item.transferSize,
                   wastedBytes:item.wastedBytes,
@@ -116,7 +120,7 @@ jobs:
                   cacheLifetimeMs:item.cacheLifetimeMs,
                   requestCount:item.requestCount
                 };
-                console.log(compact(picked));
+                console.log(compact(Object.values(picked).some(v=>v!==undefined)?picked:item));
               }
             }
 

@@ -1,4 +1,5 @@
-(()=>{"use strict";if(window.__AV_HOME_PLANET_STRIP_LIVE__)return;window.__AV_HOME_PLANET_STRIP_LIVE__=1;const SIGNS=[["Berbec","♈"],["Taur","♉"],["Gemeni","♊"],["Rac","♋"],["Leu","♌"],["Fecioară","♍"],["Balanță","♎"],["Scorpion","♏"],["Săgetător","♐"],["Capricorn","♑"],["Vărsător","♒"],["Pești","♓"]],BODIES=[["Sun","Soare","☉"],["Moon","Lună","☽"],["Mercury","Mercur","☿"],["Venus","Venus","♀"],["Mars","Marte","♂"],["Jupiter","Jupiter","♃"],["Saturn","Saturn","♄"],["Uranus","Uranus","♅"],["Neptune","Neptun","♆"],["Pluto","Pluto","♇"]],norm=x=>(x%360+360)%360;function lon(body,date){return norm(Astronomy.Ecliptic(Astronomy.GeoVector(body,date,true)).elon)}function angles(date){if(typeof Astronomy.SiderealTime!=='function'||typeof Astronomy.Rotation_EQD_ECT!=='function')return [];const rad=Math.PI/180,phi=44.4268*rad,theta=norm(Astronomy.SiderealTime(date)*15+26.1025)*rad,rot=Astronomy.Rotation_EQD_ECT(date).rot,ce=rot[1][1],se=rot[2][1],asc=norm(Math.atan2(-Math.cos(theta),Math.sin(theta)*ce+Math.tan(phi)*se)/rad+180),mc=norm(Math.atan2(Math.sin(theta),Math.cos(theta)*ce)/rad);return [{label:'ASC',glyph:'↗',...pos(asc),retro:false},{label:'MC',glyph:'↑',...pos(mc),retro:false}]}function pos(x){x=norm(x);let s=Math.floor(x/30),v=x-s*30,d=Math.floor(v),m=Math.round((v-d)*60);if(m===60){m=0;d++;if(d===30){d=0;s=(s+1)%12}}return{symbol:SIGNS[s][1],name:SIGNS[s][0],deg:d,min:m}}function mountPortraitMotionFallback(portrait,buttons,value){
+(()=>{"use strict";if(window.__AV_HOME_PLANET_STRIP_LIVE__)return;window.__AV_HOME_PLANET_STRIP_LIVE__=1;const SIGNS=[["Berbec","♈"],["Taur","♉"],["Gemeni","♊"],["Rac","♋"],["Leu","♌"],["Fecioară","♍"],["Balanță","♎"],["Scorpion","♏"],["Săgetător","♐"],["Capricorn","♑"],["Vărsător","♒"],["Pești","♓"]],BODIES=[["Sun","Soare","☉"],["Moon","Lună","☽"],["Mercury","Mercur","☿"],["Venus","Venus","♀"],["Mars","Marte","♂"],["Jupiter","Jupiter","♃"],["Saturn","Saturn","♄"],["Uranus","Uranus","♅"],["Neptune","Neptun","♆"],["Pluto","Pluto","♇"]],norm=x=>(x%360+360)%360;function lon(body,date){return norm(Astronomy.Ecliptic(Astronomy.GeoVector(body,date,true)).elon)}function angles(date){if(typeof Astronomy.SiderealTime!=='function'||typeof Astronomy.Rotation_EQD_ECT!=='function')return [];const rad=Math.PI/180,phi=44.4268*rad,theta=norm(Astronomy.SiderealTime(date)*15+26.1025)*rad,rot=Astronomy.Rotation_EQD_ECT(date).rot,ce=rot[1][1],se=rot[2][1],asc=norm(Math.atan2(-Math.cos(theta),Math.sin(theta)*ce+Math.tan(phi)*se)/rad+180),mc=norm(Math.atan2(Math.sin(theta),Math.cos(theta)*ce)/rad);return [{label:'ASC',glyph:'↗',...pos(asc),retro:false},{label:'MC',glyph:'↑',...pos(mc),retro:false}]}function pos(x){x=norm(x);let s=Math.floor(x/30),v=x-s*30,d=Math.floor(v),m=Math.round((v-d)*60);if(m===60){m=0;d++;if(d===30){d=0;s=(s+1)%12}}return{symbol:SIGNS[s][1],name:SIGNS[s][0],deg:d,min:m}}const motionBudgetPending=()=>{const state=document.documentElement?.getAttribute?.('data-av-motion-budget');return state==='boot'||state==='hidden'};
+function mountPortraitMotionFallback(portrait,buttons,value){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)'), pause=document.querySelector('[data-portrait-pause]');
  const revolutionMs=30000, slotMs=revolutionMs/buttons.length;
  const mobileMotion=matchMedia('(max-width:820px)');let lastDraw=0,halfW=0,halfH=0;
@@ -18,12 +19,13 @@
  view?.addEventListener('pointerleave',()=>drift(0,0),{passive:true});
  const setReading=(b)=>{buttons.forEach(x=>x.setAttribute('aria-current',String(x===b)));if(b.dataset.position)value.textContent=b.dataset.position};
  const toggleLabel=()=>{if(pause){pause.textContent=stopped?'Pornește':'Pauză';pause.setAttribute('aria-label',stopped?'Pornește orbita':'Pune orbita pe pauză')}};
- const tick=(ts)=>{frame=0;if(!inView||stopped||document.hidden||portrait.contains(document.activeElement)){last=0;return}if(last)elapsed+=Math.min(64,ts-last);last=ts;if(!mobileMotion.matches||!lastDraw||ts-lastDraw>=30){draw();lastDraw=ts}const slot=Math.floor(elapsed/slotMs);if(slot!==lastSlot){lastSlot=slot;setReading(buttons[(buttons.length-slot%buttons.length)%buttons.length])}frame=requestAnimationFrame(tick)};
- const wake=()=>{if(!frame&&inView&&!stopped&&!document.hidden)frame=requestAnimationFrame(tick)};
+ const tick=(ts)=>{frame=0;if(!inView||stopped||document.hidden||motionBudgetPending()||portrait.contains(document.activeElement)){last=0;return}if(last)elapsed+=Math.min(64,ts-last);last=ts;if(!mobileMotion.matches||!lastDraw||ts-lastDraw>=30){draw();lastDraw=ts}const slot=Math.floor(elapsed/slotMs);if(slot!==lastSlot){lastSlot=slot;setReading(buttons[(buttons.length-slot%buttons.length)%buttons.length])}frame=requestAnimationFrame(tick)};
+ const wake=()=>{if(!frame&&inView&&!stopped&&!document.hidden&&!motionBudgetPending())frame=requestAnimationFrame(tick)};
  if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;if(inView)wake()}).observe(portrait);
  if(pause)pause.addEventListener('click',()=>{stopped=!stopped;if(stopped)drift(0,0);toggleLabel();if(stopped&&frame){cancelAnimationFrame(frame);frame=0;last=0}else wake()});
  reduced.addEventListener('change',()=>{stopped=reduced.matches;toggleLabel();draw();wake()});
  portrait.addEventListener('focusout',()=>requestAnimationFrame(wake));
+ document.addEventListener('av-home-motion-ready',wake,{once:true});
  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(frame)cancelAnimationFrame(frame);frame=0;last=0}else wake()});
  toggleLabel();refreshGeometry();wake();
 }
@@ -34,7 +36,7 @@ function mountPortraitMotion(portrait,buttons,value){
  const pointerFine=matchMedia('(hover:hover) and (pointer:fine) and (min-width:821px)');
  let stopped=reduced.matches,inView=false,animations=[],lastSlot=0,timer=0,lastW=-1,lastH=-1,lastDepth=-1;
  const time=()=>Number(animations[0]?.currentTime)||0;
- const running=()=>inView&&!stopped&&!document.hidden&&!portrait.contains(document.activeElement);
+ const running=()=>inView&&!stopped&&!document.hidden&&!motionBudgetPending()&&!portrait.contains(document.activeElement);
  const drift=(x,y)=>{view?.style.setProperty('--av-drift-x',x+'px');view?.style.setProperty('--av-drift-y',y+'px')};
  view?.addEventListener('pointermove',ev=>{if(stopped||reduced.matches||!pointerFine.matches)return;const r=view.getBoundingClientRect();drift(14*((ev.clientX-r.left)/r.width-.5),10*((ev.clientY-r.top)/r.height-.5))},{passive:true});
  view?.addEventListener('pointerleave',()=>drift(0,0),{passive:true});
@@ -43,6 +45,7 @@ function mountPortraitMotion(portrait,buttons,value){
  function updateReading(){clearTimeout(timer);timer=0;const now=time(),slot=Math.floor(now/slotMs);if(slot!==lastSlot){lastSlot=slot;setReading(buttons[(buttons.length-slot%buttons.length)%buttons.length])}if(running())timer=setTimeout(updateReading,Math.max(100,slotMs-(now%slotMs)+30))}
  function sync(){const play=running();for(const a of animations){if(play&&a.playState!=='running')a.play();else if(!play&&a.playState!=='paused')a.pause()}clearTimeout(timer);timer=0;if(play)updateReading()}
  function rebuild(){
+  if(motionBudgetPending())return;
   const w=portrait.clientWidth,h=portrait.clientHeight,depth=reduced.matches?0:mobile.matches ? .045 : .115;
   if(!w||!h||(w===lastW&&h===lastH&&depth===lastDepth))return;
   lastW=w;lastH=h;lastDepth=depth;const elapsed=time();animations.forEach(a=>a.cancel());animations=[];
@@ -67,7 +70,8 @@ function mountPortraitMotion(portrait,buttons,value){
  mobile.addEventListener('change',rebuild);
  portrait.addEventListener('focusin',sync);
  portrait.addEventListener('focusout',()=>requestAnimationFrame(sync));
- document.addEventListener('visibilitychange',sync);
+ document.addEventListener('av-home-motion-ready',()=>{rebuild();sync()},{once:true});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)rebuild();sync()});
  toggleLabel();rebuild();sync();
 }
 const yieldToPage=()=>new Promise(resolve=>setTimeout(resolve,0));
