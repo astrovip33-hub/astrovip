@@ -1225,12 +1225,6 @@ export default {
     }
 
     if (isHome) {
-      // The footer runtime already applies this class on the homepage. Include it
-      // before first paint so it does not trigger a late whole-page style rebuild.
-      rewriter.on('body',{element(element){
-        const classes=element.getAttribute('class')||'';
-        if(!classes.split(/\s+/).includes('av-l7x-preview'))element.setAttribute('class',classes+' av-l7x-preview');
-      }});
       // The compact mobile group can supply its own higher-priority layered
       // styles. Expose visual values on cards; only the mobile CSS consumes them.
       const setPrismCard = {
@@ -1254,21 +1248,18 @@ export default {
         .on('style#av-final-lower-polish-critical', removeMenuItem)
         .on('style#astrovip-case-mobile-visibility-20261108', removeMenuItem)
         .on('script#av-case-slider-v8-inline', removeMenuItem)
-        // The L7X layer is active on production; its styles are declared in the final head below.
+        // The L7X layer is active on production and remains owned by the footer runtime.
         .on('header#av-site-header button#hamb', { element(element) { element.removeAttribute('style'); } })
         .on('#astrovip-hero', { element(element) { element.setAttribute('data-av-orbit','safir-2300-v1'); element.removeAttribute('aria-labelledby'); element.setAttribute('aria-label','AstroVip — astrologie și numerologie premium'); element.prepend(ORBIT_HERO_HTML, {html:true}); } })
         .on('#astrovip-hero > .av-observatory-inner', { element(element) { element.remove(); } })
         .on('#astrovip-hero picture source[srcset*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-mobile-aprobat-20261112"]', { element(element) { element.remove(); } })
-        // Preload exactly the responsive orbit image selected by the picture element.
-        // Legacy hints compete for bandwidth; preload the exact optimized hero variants.
-        .on('link[rel="preload"][as="image"][href*="astrovip-hero-no-baked-buttons-20261111-optimized.webp"]', {
-          element(element) {
-            element.setAttribute('media','(min-width: 821px)');
-            element.setAttribute('href','/assets/astrovip-hero-orbit-desktop-960-20261230.webp');
-            element.after('<link rel="preload" as="image" href="/assets/astrovip-hero-orbit-mobile-720-20261230.webp" media="(max-width: 820px)" type="image/webp" fetchpriority="high">', {html:true});
-          }
-        })
+        // Hero resource discovery must precede the large inline CSS blocks. Each
+        // viewport receives exactly the same WebP file its picture selects.
+        .on('head', {element(element) {
+          element.prepend('<link id="av-hero-preload-mobile" rel="preload" as="image" href="/assets/astrovip-hero-orbit-mobile-720-20261230.webp" media="(max-width: 820px)" type="image/webp" fetchpriority="high"><link id="av-hero-preload-desktop" rel="preload" as="image" href="/assets/astrovip-hero-orbit-desktop-960-20261230.webp" media="(min-width: 821px)" type="image/webp" fetchpriority="high">',{html:true});
+        }})
+        .on('link[rel="preload"][as="image"][href*="astrovip-hero-no-baked-buttons-20261111-optimized.webp"]', removeMenuItem)
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-premium-mobile-20261001.webp"]', removeMenuItem)
         .on('link[rel="preload"][as="image"][href*="astrovip-hero-desktop-final-20261002.avif"]', removeMenuItem)
         .on('.avm-hero-copy', {
@@ -1315,12 +1306,8 @@ export default {
         }});
       }
     }
-    // Final responsive density layer, followed by the two active styles which
-    // the footer previously appended after DOM parsing. Preserve their order.
-    palette.on('head', {element(el) {
-      const currentHomeStyles=isHome?'<link id="av-yellow-cards-gold-blue-css" rel="stylesheet" href="/assets/yellow-cards-gold-blue-20261031.css?v=20261031-live2"><link id="av-l7x-live-css" rel="stylesheet" href="/assets/homepage-l7x-current-20261216.css">':'';
-      el.append(DESKTOP_COMPACT_STYLE+currentHomeStyles,{html:true});
-    }});
+    // Preserve the approved dynamic L7X/yellow-card cascade and the final responsive density layer.
+    palette.on('head', {element(el) {el.append(DESKTOP_COMPACT_STYLE,{html:true});}});
     const gold = palette.transform(transformed);
     const goldHeaders = new Headers(gold.headers);
     goldHeaders.set('x-astrovip-palette', GOLD_RELEASE);

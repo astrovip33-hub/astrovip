@@ -154,13 +154,14 @@ test('gradient detection waits for the homepage paint and batches style reads be
   assert.ok(log.slice(6).every(x=>x.startsWith('write:')));
   assert.ok(cards.every(x=>x.classes.has('av-all-yellow-card-gradient')));
 });
-test('homepage first render includes the active styles and premium state, without late duplicate link insertion',async()=>{
+test('homepage starts with responsive high-priority Hero preloads while preserving the approved live style order',async()=>{
   const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
   const [worker,footer,source]=await Promise.all(['worker-ai-discovery.js','assets/footer-orbit-20261026.js','src/premium-v11/main.ts'].map(read));
   assert.match(worker,/av-future-cards av-premium-v9/);
-  assert.match(worker,/DESKTOP_COMPACT_STYLE\+currentHomeStyles/);
-  assert.match(worker,/id="av-yellow-cards-gold-blue-css"[^>]+><link id="av-l7x-live-css"/);
+  assert.match(worker,/element\.prepend\('<link id="av-hero-preload-mobile"[^>]+max-width: 820px[^>]+fetchpriority="high"><link id="av-hero-preload-desktop"[^>]+min-width: 821px[^>]+fetchpriority="high">/);
+  assert.ok(!worker.includes('const currentHomeStyles=isHome'));
   assert.ok(!worker.includes('The L7X stylesheet is entirely preview-scoped'));
+  assert.match(footer,/id = 'av-l7x-live-css'/);
   assert.match(footer,/if \(!document.body.classList.contains\('av-l7x-preview'\)\)/);
   assert.match(source,/filter\(token => !root.classList.contains\(token\)\)/);
 });
