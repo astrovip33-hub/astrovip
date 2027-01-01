@@ -1260,6 +1260,81 @@ html.av-future-cards.av-premium-v9 body main#top#top #av-explore-home .av-explor
 
 /* runda 5b: fundal hero ca antetul, mai intens, fara cusatura */
 html.av-future-cards.av-premium-v9 body main#top#top #astrovip-hero#astrovip-hero,html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero{background:radial-gradient(ellipse at 50% 0%,#0a6ac4 0%,rgba(7,83,163,.55) 34%,transparent 62%),radial-gradient(ellipse at 82% 88%,rgba(124,58,237,.28) 0%,transparent 55%),linear-gradient(90deg,#051530 0%,#07356e 50%,#04142e 100%)!important;background-color:#05234b!important}
+
+/* runda 7: reparatii finale + aranjare estetica */
+/* 1. Buton plata: paybar-ul e mutat runtime din footer in main (script av-payment-before-expert),
+   deci selectorii cu stramos footer nu mai potrivesc; regula alba din stilul inline in body castiga la egalitate.
+   Specificitate maxima, fara stramos footer, acopera toate butoanele Stripe + checkout. */
+html.av-future-cards.av-premium-v9 body #av-home-payment-cta#av-home-payment-cta#av-home-payment-cta#av-home-payment-cta .av-home-paybar-inner>a[href*="stripe.com"],
+html.av-future-cards.av-premium-v9 body #av-mobile-pay-direct#av-mobile-pay-direct#av-mobile-pay-direct#av-mobile-pay-direct a,
+html.av-future-cards.av-premium-v9 body #bookingSubmit#bookingSubmit#bookingSubmit#bookingSubmit,
+html.av-future-cards.av-premium-v9 body main#top#top a[href*="buy.stripe.com"],
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer a[href*="buy.stripe.com"]{background:linear-gradient(90deg,#c4b5fd 0%,#e879f9 55%,#f0abfc 100%)!important;background-image:linear-gradient(90deg,#c4b5fd 0%,#e879f9 55%,#f0abfc 100%)!important;color:#2e1065!important;-webkit-text-fill-color:#2e1065!important;border:1px solid rgba(245,208,254,.85)!important;border-radius:14px!important;box-shadow:0 8px 22px rgba(168,85,247,.45)!important;text-shadow:none!important;font-family:'Space Grotesk',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.02em!important;min-height:52px!important}
+html.av-future-cards.av-premium-v9 body #av-home-payment-cta#av-home-payment-cta#av-home-payment-cta#av-home-payment-cta .av-home-paybar-inner>a[href*="stripe.com"] *,
+html.av-future-cards.av-premium-v9 body #bookingSubmit#bookingSubmit#bookingSubmit#bookingSubmit *,
+html.av-future-cards.av-premium-v9 body a[href*="buy.stripe.com"] *{color:#2e1065!important;-webkit-text-fill-color:#2e1065!important;background:none!important;background-image:none!important;text-shadow:none!important}
+/* paybar mutat in main: card coerent cu restul, margini laterale pe mobil */
+html.av-future-cards.av-premium-v9 body #av-home-payment-cta#av-home-payment-cta#av-home-payment-cta{box-sizing:border-box!important;width:min(1120px,calc(100% - 28px))!important;margin:22px auto!important;padding:0!important;background:#0b0b1e!important;background-image:none!important;border:1px solid rgba(196,181,253,.5)!important;border-radius:20px!important;box-shadow:0 14px 34px rgba(0,0,0,.45)!important;color:#ede9fe!important}
+html.av-future-cards.av-premium-v9 body #av-home-payment-cta#av-home-payment-cta#av-home-payment-cta .av-home-paybar-inner{background:transparent!important;background-image:none!important;border:0!important;border-radius:20px!important;color:#ede9fe!important}
+html.av-future-cards.av-premium-v9 body #av-home-payment-cta#av-home-payment-cta#av-home-payment-cta .av-home-paybar-inner :is(span,small){color:#c4b5fd!important;-webkit-text-fill-color:#c4b5fd!important}
+html.av-future-cards.av-premium-v9 body #av-home-payment-cta#av-home-payment-cta#av-home-payment-cta .av-home-paybar-inner strong{color:#f5f3ff!important;-webkit-text-fill-color:#f5f3ff!important}
+/* 2. Texte verticale laterale: complet in interior; pe ecrane foarte inguste dispar elegant */
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-hero-matrix{inset:2% 0!important;overflow:hidden!important}
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-matrix-rail{width:22px!important;overflow:hidden!important}
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-matrix-left{left:6px!important}
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-matrix-right{right:6px!important}
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-matrix-sequence span{font-size:10.5px!important;letter-spacing:.02em!important;opacity:.88!important}
+@media(max-width:380px){html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-hero-matrix{display:none!important}}
+html.av-future-cards.av-premium-v9 body main#top#top #astrovip-hero#astrovip-hero{max-width:100vw!important;overflow-x:clip!important}
+/* 3. Bara orei planetare: segment cyan->lavanda, inclusiv varianta mobila avm-planetary */
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-orbit-countdown-track.av-orbit-countdown-track{background:#101024!important;background-image:none!important;border-radius:999px!important}
+html.av-future-cards.av-premium-v9 body #top#top #astrovip-hero#astrovip-hero #av-orbit-hero#av-orbit-hero .av-orbit-countdown-track.av-orbit-countdown-track::before{background:linear-gradient(90deg,#5eead4,#c4b5fd)!important;background-image:linear-gradient(90deg,#5eead4,#c4b5fd)!important;box-shadow:0 0 8px rgba(94,234,212,.55)!important;border-radius:999px!important}
+html.av-future-cards.av-premium-v9 body #av-mobile-approved-home#av-mobile-approved-home .avm-planetary{--ph:#5eead4!important;--phGlow:rgba(94,234,212,.22)!important;border-color:rgba(94,234,212,.45)!important;background:linear-gradient(145deg,#0b0b1e,#120a2e 62%,#0a1428)!important}
+html.av-future-cards.av-premium-v9 body #av-mobile-approved-home#av-mobile-approved-home .avm-planetary :is(h2,.avm-ph-main>strong){color:#f5f3ff!important;-webkit-text-fill-color:#f5f3ff!important;background:none!important}
+html.av-future-cards.av-premium-v9 body #av-mobile-approved-home#av-mobile-approved-home .avm-ph-kicker{color:#5eead4!important;-webkit-text-fill-color:#5eead4!important}
+html.av-future-cards.av-premium-v9 body #av-mobile-approved-home#av-mobile-approved-home .avm-planetary>a{background:linear-gradient(90deg,#c4b5fd 0%,#e879f9 55%,#f0abfc 100%)!important;background-image:linear-gradient(90deg,#c4b5fd 0%,#e879f9 55%,#f0abfc 100%)!important;color:#2e1065!important;-webkit-text-fill-color:#2e1065!important;border-color:rgba(245,208,254,.85)!important;border-radius:14px!important}
+/* 4. Footer: linii subtiri aurii -> violet (inclusiv pseudo-elemente si hr) */
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer{border-top:1px solid rgba(196,181,253,.5)!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer :is(.avf-shell,.avf-main,.avf-columns,.avf-column,.avf-legal,.avf-links,.avf-more,.avf-social-links,.av-canonical-nap,section,nav,ul,li,hr){border-color:rgba(196,181,253,.35)!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer hr{background:linear-gradient(90deg,transparent,rgba(196,181,253,.55),transparent)!important;border:0!important;height:1px!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer :is(.avf-shell,.avf-main,.avf-legal,.av-canonical-nap)::before,
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer :is(.avf-shell,.avf-main,.avf-legal,.av-canonical-nap)::after{border-color:rgba(196,181,253,.4)!important;background-image:linear-gradient(90deg,transparent,rgba(196,181,253,.5),transparent)!important;box-shadow:none!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .av-canonical-nap{border-top-color:rgba(196,181,253,.5)!important;border-bottom-color:rgba(196,181,253,.35)!important}
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer#astrovip-footer .av-canonical-nap :is(strong,a){color:#ddd6fe!important;-webkit-text-fill-color:#ddd6fe!important}
+/* 5. Widget Roma: glife zodiacale text (nu emoji portocaliu), lavanda/cyan, borduri violet */
+html.av-future-cards.av-premium-v9 body footer#astrovip-footer#astrovip-footer #av-rome-axes#av-rome-axes#av-rome-axes{border-color:rgba(196,181,253,.45)!important;background:linear-gradient(145deg,#0b0b1e,#120a2e)!important;border-radius:20px!important}
+html.av-future-cards.av-premium-v9 body #av-rome-axes#av-rome-axes#av-rome-axes :is(.avra-label,.avra-city,.avra-clock,.avra-state,.avra-pos){color:#ede9fe!important;-webkit-text-fill-color:#ede9fe!important;font-variant-emoji:text!important}
+html.av-future-cards.av-premium-v9 body #av-rome-axes#av-rome-axes#av-rome-axes :is(.avra-pair b,.avra-clock b){color:#5eead4!important;-webkit-text-fill-color:#5eead4!important;font-variant-emoji:text!important}
+html.av-future-cards.av-premium-v9 body #av-rome-axes#av-rome-axes#av-rome-axes .avra-pair{border-right-color:rgba(196,181,253,.35)!important;font-variant-emoji:text!important}
+html.av-future-cards.av-premium-v9 body #av-rome-axes#av-rome-axes#av-rome-axes :is(.avra-window,.avra-label){border-color:rgba(196,181,253,.45)!important;background:rgba(18,10,46,.55)!important}
+html.av-future-cards.av-premium-v9 body #av-rome-axes#av-rome-axes#av-rome-axes .avra-pause{color:#f0abfc!important;-webkit-text-fill-color:#f0abfc!important;border-color:rgba(196,181,253,.55)!important;background:#1b1035!important;border-radius:12px!important}
+html.av-future-cards.av-premium-v9 body #av-rome-axes#av-rome-axes#av-rome-axes .avra-sep{color:#c4b5fd!important;-webkit-text-fill-color:#c4b5fd!important}
+/* 6. Infiintarea firmei: textul vizibil e in imagine; titlul sr ramane ascuns, contur violet */
+html.av-future-cards.av-premium-v9 body main#top#top #av-home-example#av-home-example .av-business-cinema-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+html.av-future-cards.av-premium-v9 body main#top#top #av-home-example#av-home-example .av-business-cinema-link{border-radius:20px!important;overflow:hidden!important}
+html.av-future-cards.av-premium-v9 body main#top#top #av-home-example#av-home-example .av-business-cinema-link:focus-visible{outline:2px solid #f0abfc!important;outline-offset:3px!important}
+html.av-future-cards.av-premium-v9 body main#top#top #av-home-example#av-home-example .av-business-cinema-image{border-radius:20px!important;border:1px solid rgba(196,181,253,.4)!important;box-sizing:border-box!important}
+/* Aranjare estetica generala: coerenta vizuala */
+/* ticker coerent cu antetul/hero-ul */
+html.av-future-cards.av-premium-v9 body #av-planet-ribbon-header#av-planet-ribbon-header#av-planet-ribbon-header{background:linear-gradient(90deg,#051530 0%,#05234b 50%,#04142e 100%)!important;border-bottom:1px solid rgba(196,181,253,.45)!important;color:#ede9fe!important}
+html.av-future-cards.av-premium-v9 body .av-home-planet-strip.av-home-planet-strip.av-home-planet-strip{background:linear-gradient(90deg,#051530 0%,#05234b 50%,#04142e 100%)!important;border-color:rgba(196,181,253,.4)!important}
+/* titluri: echilibru linii, ierarhie consecventa */
+html.av-future-cards.av-premium-v9 body main#top#top :is(h2,h3){text-wrap:balance!important}
+html.av-future-cards.av-premium-v9 body main#top#top p{text-wrap:pretty!important}
+/* carduri: raza uniforma 20px */
+html.av-future-cards.av-premium-v9 body main#top#top :is(.av-explore-grid article,.av-home-faq-list details,.av-trust-path,.av-trust-steps ol>li,#av-home-reviews,#av-home-example,.av-conv-studies a,.av-conv-ladder a,.av-premium-categories a,.av-checkout-shell,#av-home-payment-panel,.av-medical-home){border-radius:20px!important}
+/* butoane gradient: forma uniforma, text inchis peste tot */
+html.av-future-cards.av-premium-v9 body :is(.av-orbit-cta,.avco-book,.avf-book,.av-header-booking,.av-case-showcase-cta,.av-contact-primary,.avhp-copy,button.cta,.av-mobile-sticky a[href="#programari"]){border-radius:14px!important;font-family:'Space Grotesk',system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.02em!important;color:#2e1065!important;-webkit-text-fill-color:#2e1065!important}
+html.av-future-cards.av-premium-v9 body :is(.av-orbit-cta,.avco-book,.avf-book,.av-header-booking,.av-case-showcase-cta,.av-contact-primary,button.cta) *{color:#2e1065!important;-webkit-text-fill-color:#2e1065!important}
+/* nimic lipit de marginile ecranului pe mobil: containere principale cu respiratie laterala */
+@media(max-width:820px){
+html.av-future-cards.av-premium-v9 body main#top#top>:is(section,div){box-sizing:border-box!important;max-width:100vw!important}
+html.av-future-cards.av-premium-v9 body main#top#top :is(.av-explore-grid,.av-premium-categories,.av-conv-studies,.av-home-faq-list){gap:14px!important}
+html.av-future-cards.av-premium-v9 body #av-home-payment-cta#av-home-payment-cta#av-home-payment-cta{width:calc(100% - 28px)!important}
+}
+/* focus vizibil cyan, selectie violet */
+html.av-future-cards.av-premium-v9 body :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid #5eead4!important;outline-offset:2px!important}
+html.av-future-cards.av-premium-v9 body ::selection{background:rgba(167,139,250,.55)!important;color:#ffffff!important}
 </style>`;
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
