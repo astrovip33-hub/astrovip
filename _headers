@@ -88,12 +88,16 @@ https://astrovip-preview.astrovip33.workers.dev/*
 https://astrovip.astrovip33.workers.dev/*
   X-Robots-Tag: noindex, nofollow
 
-# Runtime files are updated in place; short cache + SWR instead of revalidating every visit.
+# Runtime files are versioned via ?v= query strings; 1d cache + 7d SWR.
 /assets/*.js
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 /assets/*.css
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# Images: 7d cache + 30d SWR (dated/immutable images keep their 1y rules below).
+/assets/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
 
 # Dated hero/thumbnail images never change in place; cache for a year.
 /assets/astrovip-hero-orbit-desktop-960-20261230.webp
