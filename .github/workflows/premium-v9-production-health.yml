@@ -3,6 +3,7 @@ name: Premium V9 production health
 on:
   workflow_run:
     workflows: ["Deploy AstroVip to Cloudflare Worker"]
+    branches: [main]
     types: [completed]
   schedule:
     - cron: "17 */6 * * *"
@@ -16,13 +17,15 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Verify Premium V9 production surface
+      - name: Verify current V11 homepage and V9 calculator/client surface
         shell: bash
         run: |
           set -euo pipefail
           BASE="https://astrovip.ro"
           TMP=$(mktemp -d)
           curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/" -o "$TMP/home"
+          curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/assets/premium-v11/main.js" -o "$TMP/home-main.js"
+          curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/assets/premium-v11/astro-worker.js" -o "$TMP/home-worker.js"
           curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/assets/premium-v9/main.js" -o "$TMP/main.js"
           curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/assets/premium-v9/astro-worker.js" -o "$TMP/worker.js"
           curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/manifest.webmanifest" -o "$TMP/manifest"
@@ -30,18 +33,28 @@ jobs:
           curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/calculator/" -o "$TMP/calculator"
           curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/client/" -o "$TMP/client"
           curl -fsS --retry 4 --retry-delay 3 --write-out 'HTTP %{http_code} %{url_effective}\n' "$BASE/command-center/" -o "$TMP/command"
-          grep -Fq "/assets/premium-v9/main.js" "$TMP/home"
-          grep -Fq "Hartă natală interactivă" "$TMP/calculator"
-          grep -Fq "Contul meu AstroVip" "$TMP/client"
-          grep -Fq "/command-center/v11/app.js" "$TMP/command"
-          grep -Fq '"name": "AstroVip Premium"' "$TMP/manifest"
-          grep -Fq "astrovip-clean-v1" "$TMP/sw"
+          check_marker() {
+            grep -Fq "$1" "$2" || { echo "::error::Missing expected marker $1 in $(basename "$2")"; return 1; }
+          }
+          check_marker "/assets/premium-v11/main.js" "$TMP/home"
+          check_marker 'id="av-chrono-ticker"' "$TMP/home"
+          check_marker "/assets/premium-v9/main.js" "$TMP/calculator"
+          check_marker "/assets/premium-v9/main.js" "$TMP/client"
+          check_marker "Hartă natală interactivă" "$TMP/calculator"
+          check_marker "Contul meu AstroVip" "$TMP/client"
+          check_marker "/command-center/v11/app.js" "$TMP/command"
+          check_marker '"name": "AstroVip Premium"' "$TMP/manifest"
+          check_marker "astrovip-clean-v1" "$TMP/sw"
+          test -s "$TMP/home-main.js"
+          test -s "$TMP/home-worker.js"
           test -s "$TMP/main.js"
           test -s "$TMP/worker.js"
-          echo "Premium V9 production health: OK"
+          echo "Premium V11/V9 production health: OK"
 
       - name: Checkout production audit
-        uses: actions/checkout@v4
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1 (Node.js 24)
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
 
       - name: Install production browser audit driver
         run: npm install --no-save --ignore-scripts puppeteer-core@24.26.1
@@ -51,7 +64,7 @@ jobs:
 
       - name: Upload production audit evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (Node.js 24)
         with:
           name: astrovip-production-audit
           path: /tmp/astrovip-production-audit/

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import puppeteer from 'puppeteer-core';
+import { auditCaseSlider } from './audit_case_slider.mjs';
 
 const base = 'https://astrovip.ro';
 const headers = { 'user-agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36 AstroVipAudit/1.0' };
@@ -29,13 +30,21 @@ while (pending.length) {
   if (seen.has(path)) continue;
   seen.add(path);
   const xml = await (await get(path)).text();
-  for (const match of xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)) {
+  assert(/<(?:sitemapindex|urlset)\b[^>]*xmlns=["']http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9["']/.test(xml), `${path}: invalid sitemap document`);
+  const locs = [...xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)];
+  assert(locs.length > 0, `${path}: sitemap contains no URLs`);
+  for (const match of locs) {
     const url = new URL(match[1].trim());
     assert.equal(url.origin, base, 'Foreign URL in production sitemap');
     if (url.pathname.endsWith('.xml')) pending.push(url.pathname);
     else pages.add(url.href);
   }
 }
+const localIndex = await readFile(new URL('../sitemap.xml', import.meta.url), 'utf8');
+const expectedSitemaps = [...localIndex.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)].map(m => new URL(m[1].trim()).pathname);
+assert(expectedSitemaps.length > 0 && expectedSitemaps.every(path => seen.has(path)), 'Submitted sitemap index is missing a checked-in component');
+assert(pages.size > 0, 'No indexable pages in production sitemap');
+console.log('LIVE_SITEMAP', JSON.stringify({ documents: seen.size, urls: pages.size }));
 const queue = [...pages];
 await Promise.all(Array.from({ length: 4 }, async () => {
   while (queue.length) {
@@ -52,7 +61,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
     } catch (error) { report.errors.push(String(error.message)); }
   }
 }));
-for (const path of ['/robots.txt', '/llms.txt', '/assets/ux-refresh-20261008.css', '/assets/premium-v9/main.js', '/assets/vendor/swisseph.wasm', '/command-center/editor/', '/command-center/site-builder/']) {
+for (const path of ['/robots.txt', '/llms.txt', '/assets/ux-refresh-20261008.css', '/assets/premium-v9/main.js', '/assets/premium-v11/main.js', '/assets/premium-v11/astro-worker.js', '/assets/vendor/swisseph.wasm', '/command-center/editor/', '/command-center/site-builder/']) {
   await get(path);
 }
 for (const path of ['/api/command/ping', '/api/command/connections']) {
@@ -91,21 +100,19 @@ try {
     await page.goto(`${base}/?audit_browser=${stamp}`, { waitUntil: 'networkidle2', timeout: 90000 });
     await new Promise(resolve => setTimeout(resolve, 1500));
     const state = await page.evaluate(() => {
-      const mobile = innerWidth <= 820;
-      const hero = document.querySelector(mobile ? '#av-mobile-approved-home' : 'section.av-pro-hero');
-      const image = hero?.querySelector('img');
+      const hero = document.querySelector('#astrovip-hero');
+      const image = hero?.querySelector('#av-orbit-hero img');
       const bar = document.getElementById('av-home-payment-cta');
-      const nav = document.querySelector('#studii-de-caz-home .av-case-mobile-nav-v7');
-      const cards = document.querySelectorAll('#studii-de-caz-home .av-case-showcase-grid .av-case-showcase-card');
+      const cards = document.querySelectorAll('#av-chrono-ticker .avtv-card');
       return {
         width: innerWidth, overflow: document.documentElement.scrollWidth > innerWidth + 1,
         heroVisible: !!hero && hero.getBoundingClientRect().height > 100,
         imageLoaded: !!image && image.complete && image.naturalWidth > 1,
         paymentVisible: !!bar && bar.getBoundingClientRect().height > 40,
         paymentLink: bar?.querySelector('a')?.href,
-        mobilePaymentLink: document.querySelector('#av-mobile-approved-home .avm-primary')?.href,
-        cards: cards.length, dots: nav?.querySelectorAll('[data-case-dots] button').length || 0,
-        count: nav?.querySelector('[data-case-count]')?.textContent,
+        bookingLink: hero?.querySelector('#av-home-hero-actions .av-orbit-cta')?.href,
+        cards: cards.length,
+        count: document.querySelector('#av-chrono-ticker .avtv-progress')?.textContent,
         cls: window.__auditCLS, shifts: window.__auditShifts,
         render: document.querySelector('meta[name="astrovip-home-render"]')?.content
       };
@@ -116,35 +123,18 @@ try {
     assert(!state.overflow, `${width}: horizontal overflow`);
     assert(state.heroVisible && state.imageLoaded, `${width}: hero missing`);
     assert(state.paymentVisible && state.paymentLink?.startsWith('https://buy.stripe.com/'), `${width}: payment missing`);
-    if (width <= 820) {
-      assert(state.mobilePaymentLink?.startsWith('https://buy.stripe.com/'), 'Mobile primary payment link missing');
-      assert.equal(state.dots, state.cards, 'Slider navigation is out of sync with cards');
-      assert(state.cards >= 3, 'Case studies missing');
-    }
+    assert.equal(state.bookingLink, base + '/booking/', `${width}: Hero booking link missing`);
+    assert(state.cards >= 37, `${width}: Chronological case studies missing`);
     assert.deepEqual(errors, [], 'Uncaught browser exceptions');
     assert.deepEqual(failedResources, [], 'Broken first-party resources');
     // Close the consent panel before testing navigation; no optional tracking is enabled.
     await page.evaluate(() => document.getElementById('av-consent-reject')?.click());
-    await page.click(width <= 820 ? '#av-mobile-approved-header .avm-hamb' : '#hamb');
+    await page.click('#hamb');
     assert(await page.$eval('#menu', menu => menu.getBoundingClientRect().height > 0 && !menu.inert), `${width}: menu did not open`);
     await page.keyboard.press('Escape');
     assert(await page.$eval('#menu', menu => !menu.classList.contains('open') && menu.getBoundingClientRect().height === 0), `${width}: menu did not close visually`);
-    if (width <= 820) {
-      await page.$eval('[data-case-dots] button:last-child', button => button.click());
-      await page.waitForFunction(() => {
-        const section = document.querySelector('#studii-de-caz-home');
-        const track = section?.querySelector('.av-case-showcase-grid');
-        const cards = track?.querySelectorAll('.av-case-showcase-card');
-        const last = cards?.[cards.length - 1];
-        if (!track || !last) return false;
-        const t = track.getBoundingClientRect(), c = last.getBoundingClientRect();
-        const centered = Math.abs((c.left + c.right - t.left - t.right) / 2) < 3;
-        const atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 2;
-        return (centered || atEnd) && section.querySelector('[data-case-count]')?.textContent === `${cards.length} / ${cards.length}`;
-      }, { timeout: 5000 });
-      const count = await page.$eval('[data-case-count]', node => node.textContent);
-      assert.equal(count, `${state.cards} / ${state.cards}`, 'Last case study is unreachable');
-    }
+    const carousel = await auditCaseSlider(page);
+    report.browsers.at(-1).carousel = carousel;
     await page.screenshot({ path: `${output}/production-${width}.png`, fullPage: false });
     await page.close();
   }

@@ -3,6 +3,7 @@ name: Case studies slider live health
 on:
   workflow_run:
     workflows: ["Deploy AstroVip to Cloudflare Worker"]
+    branches: [main]
     types: [completed]
   workflow_dispatch:
 
@@ -18,28 +19,25 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Wait for live slider fix and V8 HTML
+      - name: Checkout current production audit
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1 (Node.js 24)
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Wait for chronological slider in production
         shell: bash
         run: |
           set -euo pipefail
           OK=0
           for ATTEMPT in $(seq 1 30); do
-            PAGE_URL="https://astrovip.ro/?case-slider-health=${GITHUB_SHA}&attempt=${ATTEMPT}"
-            ASSET_URL="https://astrovip.ro/assets/home-case-studies-premium-20261014.js?health=${GITHUB_SHA}&attempt=${ATTEMPT}"
-            CSS_URL="https://astrovip.ro/assets/case-studies-mobile-lux-v3-20261014.css?health=${GITHUB_SHA}&attempt=${ATTEMPT}"
-            HTML=$(curl -fsSL --retry 2 --retry-delay 2 "$PAGE_URL" || true)
-            ASSET=$(curl -fsSL --retry 2 --retry-delay 2 "$ASSET_URL" || true)
-            CSS=$(curl -fsSL --retry 2 --retry-delay 2 "$CSS_URL" || true)
-            if grep -q 'data-av-slider-shell="v8"' <<< "$HTML" && \
-               grep -q 'av-case-slider-v8-inline' <<< "$HTML" && \
-               grep -Fq "if (section.querySelector('.av-case-showcase-grid')) return;" <<< "$ASSET" && \
-               grep -Fq 'flex:0 0 100%!important' <<< "$CSS" && \
-               ! grep -Fq 'flex:0 0 88%!important' <<< "$CSS"; then
-              echo "Full-width midpoint geometry is live on attempt ${ATTEMPT}."
+            HTML=$(curl -fsSL --retry 2 --retry-delay 2 "https://astrovip.ro/?case-slider-health=${GITHUB_SHA}&attempt=${ATTEMPT}" || true)
+            if grep -Fq 'id="av-chrono-ticker"' <<< "$HTML" && \
+               grep -Fq 'id="avtv-slider-script"' <<< "$HTML"; then
+              echo "Chronological carousel live on attempt ${ATTEMPT}."
               OK=1
               break
             fi
-            echo "Waiting for full-width midpoint geometry (${ATTEMPT}/30)."
+            echo "Waiting for chronological carousel (${ATTEMPT}/30)."
             sleep 5
           done
           test "$OK" = "1"
@@ -51,110 +49,12 @@ jobs:
           command -v google-chrome || command -v google-chrome-stable || command -v chromium || command -v chromium-browser
           npm install --no-save --ignore-scripts puppeteer-core@24.26.1
 
-      - name: Verify live mobile slider matches midpoint footprint
-        shell: bash
-        run: |
-          set -euo pipefail
-          node <<'NODE'
-          const puppeteer = require('puppeteer-core');
-          const fs = require('fs');
-          (async () => {
-            const executablePath=['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium','/usr/bin/chromium-browser'].find(p=>fs.existsSync(p));
-            if(!executablePath) throw new Error('Chrome/Chromium executable not found');
-            const browser=await puppeteer.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu']});
-            const page=await browser.newPage();
-            await page.setViewport({width:390,height:844,deviceScaleFactor:2,isMobile:true,hasTouch:true});
-            await page.setUserAgent('Mozilla/5.0 (Linux; Android 16; Mobile) AppleWebKit/537.36 Chrome/141.0 Mobile Safari/537.36 AstroVipSliderHealth/2.0');
-            page.on('console',msg=>console.log('BROWSER CONSOLE',msg.type(),msg.text()));
-            page.on('pageerror',err=>console.log('BROWSER PAGEERROR',err.message));
-            await page.goto(`https://astrovip.ro/?case-slider-browser=${Date.now()}`,{waitUntil:'domcontentloaded',timeout:90000});
-            await page.waitForSelector('#studii-de-caz-home',{visible:true,timeout:30000});
-            await new Promise(r=>setTimeout(r,2200));
-            await page.evaluate(()=>document.getElementById('av-consent-reject')?.click());
-            await page.waitForFunction(()=>document.getElementById('av-consent')?.hidden!==false,{timeout:10000});
-            await page.evaluate(()=>document.querySelector('#studii-de-caz-home')?.scrollIntoView({block:'center'}));
-            await new Promise(r=>setTimeout(r,350));
-
-            const read=()=>page.evaluate(() => {
-              const s=document.querySelector('#studii-de-caz-home');
-              const wrap=s?.querySelector(':scope > .wrap');
-              const frame=s?.querySelector('.av-case-showcase-frame');
-              const t=s?.querySelector('.av-case-showcase-grid');
-              const cards=t?[...t.querySelectorAll('.av-case-showcase-card')]:[];
-              const nav=s?.querySelector('.av-case-mobile-nav-v7');
-              const tr=t?.getBoundingClientRect(), cr=cards[0]?.getBoundingClientRect(), wr=wrap?.getBoundingClientRect(), fr=frame?.getBoundingClientRect(), nr=nav?.getBoundingClientRect();
-              const css=t?getComputedStyle(t):null;
-              const cardCss=cards[0]?getComputedStyle(cards[0]):null;
-              return {
-                marker:s?.dataset.avSliderShell||'', initialized:s?.dataset.avSliderV8||'',
-                viewport:innerWidth,
-                sectionHeight:s?Math.round(s.getBoundingClientRect().height):0,
-                wrapWidth:wr?Math.round(wr.width):0,
-                frameWidth:fr?Math.round(fr.width):0,
-                trackWidth:tr?Math.round(tr.width):0,
-                trackHeight:tr?Math.round(tr.height):0,
-                cardWidth:cr?Math.round(cr.width):0,
-                cardHeight:cr?Math.round(cr.height):0,
-                trackDisplay:css?.display||'missing', overflowX:css?.overflowX||'missing', gap:css?.gap||'missing', paddingLeft:css?.paddingLeft||'missing', paddingRight:css?.paddingRight||'missing',
-                flexBasis:cardCss?.flexBasis||'missing', maxWidth:cardCss?.maxWidth||'missing',
-                clientWidth:t?.clientWidth||0, scrollWidth:t?.scrollWidth||0, scrollLeft:Math.round(t?.scrollLeft||0),
-                cards:cards.length, cardRatio:tr&&cr?+(cr.width/tr.width).toFixed(3):0,
-                navDisplay:nav?getComputedStyle(nav).display:'missing', navHeight:nr?Math.round(nr.height):0,
-                dots:s?.querySelectorAll('.av-case-dot-v7').length||0,
-                activeDots:s?.querySelectorAll('.av-case-dot-v7.is-active').length||0,
-                count:s?.querySelector('[data-case-count]')?.textContent?.trim()||'',
-                legacyStatic:s?.querySelectorAll('.av-case-lux-grid').length||0
-              };
-            });
-            const before=await read();
-            console.log('SLIDER BEFORE',JSON.stringify(before));
-            const errors=[];
-            if(before.marker!=='v8') errors.push(`marker=${before.marker}`);
-            if(before.initialized!=='1') errors.push(`initialized=${before.initialized}`);
-            if(before.trackDisplay!=='flex') errors.push(`display=${before.trackDisplay}`);
-            if(!['auto','scroll'].includes(before.overflowX)) errors.push(`overflowX=${before.overflowX}`);
-            if(before.cards<3) errors.push(`cards=${before.cards}`);
-            if(before.cardRatio<0.985||before.cardRatio>1.015) errors.push(`cardRatio=${before.cardRatio}`);
-            if(Math.abs(before.cardWidth-before.trackWidth)>3) errors.push(`width=${before.cardWidth}/${before.trackWidth}`);
-            if(before.cardHeight!==215||before.trackHeight!==215) errors.push(`height=${before.cardHeight}/${before.trackHeight}`);
-            if(before.gap!=='0px') errors.push(`gap=${before.gap}`);
-            if(before.paddingLeft!=='0px'||before.paddingRight!=='0px') errors.push(`padding=${before.paddingLeft}/${before.paddingRight}`);
-            if(before.navDisplay==='none'||before.navDisplay==='missing'||before.navHeight<30) errors.push(`nav=${before.navDisplay}/${before.navHeight}`);
-            if(before.dots!==before.cards) errors.push(`dots=${before.dots}/${before.cards}`);
-            if(before.activeDots!==1) errors.push(`activeDots=${before.activeDots}`);
-            if(before.count!==`1 / ${before.cards}`) errors.push(`count=${before.count}`);
-            if(before.legacyStatic!==0) errors.push(`legacyStatic=${before.legacyStatic}`);
-
-            const section=await page.$('#studii-de-caz-home');
-            await section.screenshot({path:'/tmp/case-slider-mobile-before.png'});
-            if(before.initialized==='1'){
-              await page.click('#studii-de-caz-home [data-case-next]');
-              await page.waitForFunction(()=>{
-                const section=document.querySelector('#studii-de-caz-home');
-                const track=section?.querySelector('.av-case-showcase-grid');
-                const total=track?.querySelectorAll('.av-case-showcase-card').length;
-                return track?.scrollLeft>30&&section?.querySelector('[data-case-count]')?.textContent===`2 / ${total}`;
-              },{timeout:5000}).catch(()=>errors.push('NEXT did not reach the second card'));
-            }
-            const after=await read();
-            console.log('SLIDER AFTER NEXT',JSON.stringify(after));
-            if(before.initialized==='1'){
-              const moved=after.scrollLeft-before.scrollLeft;
-              if(Math.abs(moved-before.clientWidth)>5) errors.push(`NEXT movement=${moved}, expected=${before.clientWidth}`);
-              if(after.count!==`2 / ${before.cards}`) errors.push(`NEXT count=${after.count}`);
-              const activeIndex=await page.evaluate(()=>[...document.querySelectorAll('#studii-de-caz-home .av-case-dot-v7')].findIndex(x=>x.classList.contains('is-active')));
-              if(after.activeDots!==1||activeIndex!==1) errors.push(`NEXT active=${after.activeDots}/${activeIndex}`);
-            }
-            await section.screenshot({path:'/tmp/case-slider-mobile-after-next.png'});
-            await browser.close();
-            if(errors.length){console.error('LIVE MOBILE SLIDER FAILED:',errors.join(' | '));process.exit(1);}
-            console.log(`LIVE MOBILE SLIDER OK: ${before.cards} cards; ratio=${before.cardRatio}; card=${before.cardWidth}x${before.cardHeight}; track=${before.trackWidth}x${before.trackHeight}; NEXT=${before.scrollLeft}->${after.scrollLeft}; count=${after.count}`);
-          })().catch(e=>{console.error(e);process.exit(1)});
-          NODE
+      - name: Verify current mobile carousel geometry, dates, videos and navigation
+        run: node scripts/audit_case_slider.mjs
 
       - name: Upload live mobile screenshots
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0 (Node.js 24)
         with:
           name: case-slider-live-mobile
           path: |
