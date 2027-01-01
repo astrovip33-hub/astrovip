@@ -129,20 +129,30 @@ jobs:
           set -euo pipefail
           BASE="https://astrovip-preview-ux-compact.astrovip33.workers.dev"
 
+          # Legacy bookmarks intentionally redirect into the unified Command Center.
+          # The implementation is available only through the embedded tool routes.
+          for TOOL in editor site-builder editor-original; do
+            REDIRECT_STATUS=$(curl -sS -D /tmp/command-alias-headers.txt -o /dev/null -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/$TOOL/")
+            echo "$TOOL redirect status=$REDIRECT_STATUS"
+            test "$REDIRECT_STATUS" = "308"
+            tr -d '\r' </tmp/command-alias-headers.txt | grep -iFxq 'location: /command-center/#studio'
+          done
+
           EDITOR_STATUS=$(curl -sSL -o /tmp/editor.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor/")
           echo "EDITOR_STATUS=$EDITOR_STATUS"
           test "$EDITOR_STATUS" = "200"
-          grep -Fq 'AstroVip Site Builder' /tmp/editor.html
+          grep -Fq 'v11-unified-20261020' /tmp/editor.html
+          grep -Fq 'id="lock"' /tmp/editor.html
 
-          BUILDER_STATUS=$(curl -sS -o /tmp/site-builder.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/site-builder/")
+          BUILDER_STATUS=$(curl -sS -o /tmp/site-builder.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/site-builder/?embedded=1")
           echo "BUILDER_STATUS=$BUILDER_STATUS"
           test "$BUILDER_STATUS" = "200"
           grep -Fq 'ASTROVIP SITE BUILDER' /tmp/site-builder.html
           grep -Fq 'SECTION LIBRARY' /tmp/site-builder.html
           grep -Fq 'PREFLIGHT' /tmp/site-builder.html
-          grep -Fq '/command-center/editor-original/' /tmp/site-builder.html
+          grep -Fq '/command-center/editor-original/?embedded=1' /tmp/site-builder.html
 
-          ENGINE_STATUS=$(curl -sS -o /tmp/editor-original.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor-original/")
+          ENGINE_STATUS=$(curl -sS -o /tmp/editor-original.html -w '%{http_code}' --retry 8 --retry-delay 3 "$BASE/command-center/editor-original/?embedded=1")
           echo "ENGINE_STATUS=$ENGINE_STATUS"
           test "$ENGINE_STATUS" = "200"
           grep -Fq 'Editor Vizual AstroVip' /tmp/editor-original.html

@@ -78,4 +78,15 @@ class LocalizationTests(unittest.TestCase):
         self.assertEqual(result,["吠陀数字方格","普拉西德斯"])
         self.assertTrue(all(loc.same_numbers(source,target) for source,target in zip(["Pătratul Vedic","Placidus"],result)))
 
+    def test_daily_snapshot_notice_preserves_date_and_current_source_link(self):
+        for lang in loc.LANGS:
+            doc=loc.parse('<html><body><main><div><h1>31 December 2026</h1><p>Old daily update claim.</p></div></main><script type="module" src="/assets/horoscop-client-20261021.js"></script></body></html>')
+            loc.clarify_daily_snapshot(doc,"/horoscop-azi/",lang)
+            loc.clarify_daily_snapshot(doc,"/horoscop-azi/",lang)
+            self.assertEqual(doc.xpath("//h1/text()"),["31 December 2026"])
+            self.assertEqual(doc.xpath('//*[@id="av-local-daily-note"]/a/@href'),["/horoscop-azi/"])
+            self.assertEqual(len(doc.xpath('//*[@id="av-local-daily-note"]')),1)
+            self.assertNotIn("Old daily update claim",loc.serialize(doc))
+            self.assertNotIn("horoscop-client-",loc.serialize(doc))
+
 if __name__=="__main__": unittest.main()

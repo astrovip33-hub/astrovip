@@ -29,6 +29,42 @@ UI = {
     "ar": ("القائمة", "صفحة باللغة الرومانية", "ترجمة آلية من النص الروماني الأصلي. تحتفظ النتائج التفاعلية بلغتها الأصلية."),
     "ru": ("Меню", "Страница на румынском", "Автоматический перевод с румынского. Результаты интерактивных инструментов сохраняют исходный язык."),
 }
+# Daily horoscopes are translated snapshots, not a live translation service.
+# Keep the date in the heading, correct the introductory copy and link to
+# the Romanian edition that is regenerated daily.
+DAILY_COPY = {
+    "en": ("Horoscope for all 12 zodiac signs: love, money, career, health and energy.", "This translation reflects the date shown above. The Romanian edition is updated daily.", "Read the current horoscope in Romanian"),
+    "es": ("Horóscopo para los 12 signos del zodiaco: amor, dinero, carrera, salud y energía.", "Esta traducción corresponde a la fecha indicada arriba. La edición en rumano se actualiza a diario.", "Leer el horóscopo actual en rumano"),
+    "it": ("Oroscopo per tutti i 12 segni zodiacali: amore, denaro, carriera, salute ed energia.", "Questa traduzione si riferisce alla data indicata sopra. L’edizione in romeno viene aggiornata ogni giorno.", "Leggi l’oroscopo aggiornato in romeno"),
+    "zh": ("12 星座运势：爱情、财运、事业、健康与活力。", "本译文对应上方所示日期。罗马尼亚语版本每日更新。", "阅读最新的罗马尼亚语运势"),
+    "ar": ("توقعات الأبراج الـ12: الحب والمال والعمل والصحة والطاقة.", "تخص هذه الترجمة التاريخ الموضح أعلاه. يجري تحديث النسخة الرومانية يوميًا.", "اقرأ توقعات اليوم بالرومانية"),
+    "ru": ("Гороскоп для всех 12 знаков зодиака: любовь, деньги, карьера, здоровье и энергия.", "Этот перевод соответствует указанной выше дате. Версия на румынском обновляется ежедневно.", "Читать актуальный гороскоп на румынском"),
+}
+
+def clarify_daily_snapshot(doc, route, lang):
+    if route != "/horoscop-azi/":
+        return
+    headings = doc.xpath("//main//h1")
+    if not headings:
+        raise RuntimeError("Daily horoscope heading not found")
+    heading = headings[0]
+    # The Romanian live client reloads a stale date. A static translated
+    # snapshot would otherwise reload indefinitely on every subsequent day.
+    for script in doc.xpath('//script[contains(@src,"/assets/horoscop-client-")]'):
+        script.getparent().remove(script)
+    intro, message, link = DAILY_COPY[lang]
+    for old in doc.xpath('//*[@id="av-local-daily-note"]'):
+        old.getparent().remove(old)
+    paragraphs = heading.getparent().xpath("./p")
+    if paragraphs:
+        paragraph = paragraphs[0]
+        paragraph.clear(keep_tail=True)
+        paragraph.text = intro
+    note = html.Element("p", id="av-local-daily-note", role="note")
+    note.text = message + " "
+    etree.SubElement(note, "a", href="/horoscop-azi/", hreflang="ro").text = link
+    heading.addnext(note)
+
 SKIP_TAGS = {"script", "style", "code", "pre", "kbd", "samp", "math", "svg", "noscript", "textarea"}
 TRANSLATED_ATTRS = ("title", "alt", "aria-label", "aria-description", "placeholder")
 NUM = re.compile(r"[0-9]+")
@@ -351,6 +387,7 @@ def build_page(source_text, home, route, lang, routes, translate):
         else:
             node.set(attr,new)
     rewrite_links(doc,route,lang,routes)
+    clarify_daily_snapshot(doc,route,lang)
     head=doc.find("head")
     canonical=ORIGIN+"/"+lang+route
     for node in head.xpath('./link[@rel="canonical" or @hreflang] | ./meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="robots"]'):
