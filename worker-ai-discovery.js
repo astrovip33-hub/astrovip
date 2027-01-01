@@ -1024,9 +1024,22 @@ export default {
     if (localizedInternal && response.ok && contentType.includes('text/html')) {
       const headers = new Headers(response.headers);
       headers.set('Content-Language', localizedInternal[1] === 'zh' ? 'zh-Hans' : localizedInternal[1]);
-      return protectPreview(new Response(request.method === 'HEAD' ? null : response.body, {
+      const localizedResponse = new Response(request.method === 'HEAD' ? null : response.body, {
         status: response.status, statusText: response.statusText, headers
-      }));
+      });
+      if (request.method === 'HEAD') return protectPreview(localizedResponse);
+      // Existing translated pages may contain a cached version of the
+      // interactive calculators. Version only our four updated assets.
+      const calculatorAssets = new Set(['/assets/premium-calculators-v1.js','/assets/knowledge-tools.js','/assets/tantric-tools.js','/assets/chinese-tools.js']);
+      const runtimeRewriter = new HTMLRewriter().on('script[src]', {element(el) {
+        try {
+          const source = new URL(el.getAttribute('src'), requestUrl);
+          if (source.origin !== requestUrl.origin || !calculatorAssets.has(source.pathname)) return;
+          source.searchParams.set('av-runtime', '20270101-i18n1');
+          el.setAttribute('src', source.pathname + source.search);
+        } catch { /* Leave unusual or third-party URLs unchanged. */ }
+      }});
+      return protectPreview(runtimeRewriter.transform(localizedResponse));
     }
 
     // Normalize same-origin UI styles at the source, without rewriting scripts, images, or data.
