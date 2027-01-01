@@ -127,4 +127,23 @@ class LocalizationTests(unittest.TestCase):
             self.assertIn('href="/en/astrologie/"',(root/"en/index.html").read_text())
             self.assertEqual((root/"es/index.html").read_text(),changed)
 
+    def test_chinese_anatomical_labels_and_roman_house_numbers(self):
+        glossary=loc.domain_glossary("zh")
+        self.assertEqual(glossary["torace · stomac"],"胸部 · 胃")
+        self.assertEqual(glossary["Casa a VI-a"],"第六宫")
+        self.assertTrue(all(loc.same_numbers(source,target) for source,target in glossary.items()))
+
+    def test_numeric_retry_can_use_alternative_beam_without_weakening_gate(self):
+        model=loc.Model.__new__(loc.Model);model.lang="zh"
+        model.segments=lambda value:[value]
+        attempts=[]
+        def batch(items,**kwargs):
+            attempts.append(kwargs)
+            return ["文本" if kwargs.get("safe_numbers") else "文本7" for _ in items]
+        model._batch=batch
+        result=model.translate(["Mișcare simbolică"])
+        self.assertEqual(result,["文本"])
+        self.assertTrue(any(x.get("safe_numbers") for x in attempts))
+        self.assertTrue(loc.same_numbers("Mișcare simbolică",result[0]))
+
 if __name__=="__main__": unittest.main()

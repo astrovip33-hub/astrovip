@@ -267,6 +267,22 @@ def domain_glossary(lang):
                 "Harta natală":"本命星盘","Hartă natală":"本命星盘","Arce Solare":"太阳弧推运",
                 "Puncte Mijlocii":"中点","Puncte mijlocii":"中点","Revoluție Solară":"太阳返照",
                 "Revoluție Lunară":"月亮返照"}
+    glossary.update({
+        "cap · față":"头部 · 面部","gât · zona cervicală":"颈部 · 颈椎区域",
+        "brațe · mâini · respirație":"手臂 · 手部 · 呼吸","torace · stomac":"胸部 · 胃",
+        "inimă · spate":"心脏 · 背部","abdomen · digestie":"腹部 · 消化",
+        "zona lombară · rinichi":"腰部 · 肾脏","aparat reproducător":"生殖系统",
+        "șolduri · coapse":"髋部 · 大腿","genunchi · structură":"膝部 · 结构",
+        "gambe · circulație":"小腿 · 循环","picioare":"足部",
+        "Astrologie Medicală":"医学占星术（历史传统）",
+        "această pagină nu oferă diagnostic, tratament, prognostic medical sau recomandări de sănătate. Astrologia medicală este prezentată exclusiv ca tradiție istorică și sistem simbolic. Pentru orice problemă de sănătate, investigație, tratament sau urgență, adresează-te unui profesionist medical.":"本页面不提供诊断、治疗、医学预后或健康建议。医学占星术仅作为历史传统和象征体系呈现。任何健康问题、检查、治疗或紧急情况，请咨询医疗专业人员。",
+
+        "Această pagină nu oferă diagnostic, tratament, prognostic medical sau recomandări de sănătate.":"本页面不提供诊断、治疗、医学预后或健康建议。",
+        "aceste corespondențe sunt prezentate ca":"这些对应关系仅作为",
+    })
+    for roman,han in zip(("I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"),("一","二","三","四","五","六","七","八","九","十","十一","十二")):
+        glossary["Casa "+roman]="第"+han+"宫"
+        glossary["Casa a "+roman+"-a"]="第"+han+"宫"
     romanian=("Berbec","Taur","Gemeni","Rac","Leu","Fecioară","Balanță","Scorpion","Săgetător","Capricorn","Vărsător","Pești")
     for sign, translated in zip(romanian,DAILY_SIGNS["zh"]):
         glossary[sign]=translated
@@ -289,16 +305,20 @@ class Model:
         # individual digit tokens (the model also has multi-digit tokens).
         self.digit_tokens = [[token] for token in self.tokenizer.get_vocab() if NUM.search(token)]
 
-    def _batch(self, items, *, forbid_digits=False):
+    def _batch(self, items, *, forbid_digits=False, safe_numbers=False):
         tokens = [self.tokenizer.convert_ids_to_tokens(self.tokenizer.encode(x, add_special_tokens=True)) for x in items]
         if any(len(x)>500 for x in tokens):
             raise RuntimeError("Text unit exceeded safe tokenizer length")
         options = {"suppress_sequences": self.digit_tokens} if forbid_digits else {}
-        result = self.translator.translate_batch(tokens, target_prefix=[self.prefix]*len(items), beam_size=2, max_batch_size=16, max_decoding_length=700, repetition_penalty=1.05, **options)
+        # On numerical validation failures, inspect multiple beam candidates
+        # rather than treating an empty first choice as the only translation.
+        if safe_numbers:
+            options["num_hypotheses"] = 4
+        result = self.translator.translate_batch(tokens, target_prefix=[self.prefix]*len(items), beam_size=4 if safe_numbers else 2, max_batch_size=16, max_decoding_length=700, repetition_penalty=1.05, **options)
         out=[]
-        for r in result:
-            ids=self.tokenizer.convert_tokens_to_ids(r.hypotheses[0][1:])
-            out.append(self.tokenizer.decode(ids, skip_special_tokens=True).strip())
+        for source,r in zip(items,result):
+            candidates=[self.tokenizer.decode(self.tokenizer.convert_tokens_to_ids(h[1:]), skip_special_tokens=True).strip() for h in r.hypotheses]
+            out.append(next((v for v in candidates if v and same_numbers(source,v)), candidates[0] if candidates else "") if safe_numbers else candidates[0])
         return out
 
     def segments(self, value):
@@ -351,7 +371,13 @@ class Model:
                     # invalid hypothesis (e.g. VII becomes 7 or a model adds
                     # an unrelated number). Decode digit-free text without
                     # digit tokens; literal numeric fragments remain untouched.
-                    result=" ".join(self._batch(self.segments(core(part)), forbid_digits=True)).strip()
+                    if core(part) in glossary:
+                        result=glossary[core(part)]
+                    else:
+                        segments=self.segments(core(part))
+                        result=" ".join(self._batch(segments, safe_numbers=True)).strip()
+                        if not result or NUM.search(result):
+                            result=" ".join(self._batch(segments, forbid_digits=True, safe_numbers=True)).strip()
                     if not result or NUM.search(result):
                         raise RuntimeError("Numeric preservation failed: " + value[:100])
                     fragments[j]=part[:len(part)-len(part.lstrip())]+result+part[len(part.rstrip()):]
@@ -517,8 +543,19 @@ def render(args):
         src=path_for(args.root,route)
         if digest(src)!=data["source_sha256"][route]:
             raise RuntimeError("Source changed during build: "+route)
-        rendered,count=build_page(src.read_text(encoding="utf-8"),home,route,args.lang,routes,translate)
         target=path_for(args.output/args.lang,route)
+        if getattr(args,"reuse_existing",False) and target.is_file():
+            try:
+                doc=parse(target.read_text(encoding="utf-8"))
+                if (doc.get("lang")==HTML_LANG.get(args.lang,args.lang)
+                        and doc.xpath('//nav[@id="av-local-menu"]')
+                        and doc.xpath('//meta[@name="robots"]/@content')==["noindex,follow"]
+                        and doc.xpath('//link[@rel="canonical"]/@href')==[ORIGIN+"/"+args.lang+route]):
+                    print(args.lang,route,"reused validated snapshot",flush=True)
+                    continue
+            except (OSError,ValueError,etree.ParserError):
+                pass
+        rendered,count=build_page(src.read_text(encoding="utf-8"),home,route,args.lang,routes,translate)
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(rendered,encoding="utf-8")
         print(args.lang,route,count,flush=True)
@@ -626,6 +663,7 @@ def main():
     parser.add_argument("--shards",type=int,default=1)
     parser.add_argument("--model",type=Path)
     parser.add_argument("--allow-partial",action="store_true",help="Assemble only fully validated language editions; leave other menus untouched")
+    parser.add_argument("--reuse-existing",action="store_true",help="Reuse pages copied only from an independently verified matching source manifest")
     args=parser.parse_args()
     {"collect":collect,"render":render,"assemble":assemble}[args.command](args)
 

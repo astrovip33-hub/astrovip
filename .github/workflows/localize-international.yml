@@ -9,6 +9,10 @@ on:
         default: all
         type: choice
         options: [all, en, es, it, zh, ar, ru]
+      resume_run_id:
+        description: "Optional prior workflow run ID to resume Chinese pages from matching source manifest"
+        required: false
+        type: string
   push:
     branches: [main]
     paths:
@@ -17,6 +21,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: astrovip-full-localization
@@ -62,26 +67,81 @@ jobs:
         with:
           name: i18n-source-manifest
           path: /tmp/av-i18n-manifest
+      - name: Download previous Chinese source manifest
+        if: matrix.lang == 'zh' && ((github.event_name == 'push' && contains(github.event.head_commit.message, 'i18n-chinese-retry')) || (github.event_name == 'workflow_dispatch' && inputs.resume_run_id != ''))
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: i18n-source-manifest
+          path: /tmp/av-previous-manifest
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.resume_run_id || '53087400242' }}
+      - name: Download previous Chinese shard
+        if: matrix.lang == 'zh' && ((github.event_name == 'push' && contains(github.event.head_commit.message, 'i18n-chinese-retry')) || (github.event_name == 'workflow_dispatch' && inputs.resume_run_id != ''))
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          name: localized-zh-${{ matrix.shard }}
+          path: /tmp/av-previous-pages
+          github-token: ${{ github.token }}
+          run-id: ${{ inputs.resume_run_id || '53087400242' }}
+      - name: Reuse only snapshots from identical Chinese source and menu
+        id: reuse
+        env:
+          SHARD: ${{ matrix.shard }}
+          LANGUAGE: ${{ matrix.lang }}
+        run: |
+          python - <<'PY'
+          import json, os, shutil
+          from pathlib import Path
+          old=Path('/tmp/av-previous-manifest/manifest.json')
+          new=Path('/tmp/av-i18n-manifest/manifest.json')
+          prior=Path('/tmp/av-previous-pages')
+          target=Path('/tmp/av-i18n-pages')
+          ready=False
+          if os.environ["LANGUAGE"] == "zh" and old.is_file() and prior.is_dir():
+              before=json.loads(old.read_text())
+              after=json.loads(new.read_text())
+              if before["routes"]==after["routes"] and before["source_sha256"]==after["source_sha256"] and before["home_sha256"]["zh"]==after["home_sha256"]["zh"]:
+                  expected=[r for i,r in enumerate(after["routes"]) if i%2==int(os.environ["SHARD"])]
+                  count=0
+                  for route in expected:
+                      rel=Path("zh")/route.strip("/")/"index.html"
+                      source=prior/rel
+                      if source.is_file():
+                          dest=target/rel
+                          dest.parent.mkdir(parents=True,exist_ok=True)
+                          shutil.copyfile(source,dest)
+                          count+=1
+                  ready=count==len(expected)
+                  print("Reused",count,"of",len(expected),"snapshots from the matching manifest")
+          with open(os.environ["GITHUB_OUTPUT"],"a") as out:
+              print("ready="+str(ready).lower(),file=out)
+          PY
       - name: Install CPU translation engine (open model, no paid API)
+        if: steps.reuse.outputs.ready != 'true'
         run: |
           python -m pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.8.0'
           python -m pip install 'ctranslate2>=4.6,<5' 'transformers>=4.49,<5' 'sentencepiece>=0.2,<1' 'lxml>=5,<7' 'huggingface_hub<1'
       - name: Convert the official multilingual model to CPU int8
+        if: steps.reuse.outputs.ready != 'true'
         env:
           HF_HUB_DISABLE_TELEMETRY: '1'
         run: |
           ct2-transformers-converter --model facebook/m2m100_418M --output_dir /tmp/av-m2m100 --quantization int8
       - name: Translate and validate complete page text
+        if: steps.reuse.outputs.ready != 'true'
         env:
           HF_HUB_DISABLE_TELEMETRY: '1'
         run: |
-          python scripts/i18n/localize.py render --output /tmp/av-i18n-pages --manifest /tmp/av-i18n-manifest/manifest.json --lang ${{ matrix.lang }} --shard ${{ matrix.shard }} --shards 2 --model /tmp/av-m2m100
+          python scripts/i18n/localize.py render --output /tmp/av-i18n-pages --manifest /tmp/av-i18n-manifest/manifest.json --lang ${{ matrix.lang }} --shard ${{ matrix.shard }} --shards 2 --model /tmp/av-m2m100 --reuse-existing
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: localized-${{ matrix.lang }}-${{ matrix.shard }}
           path: /tmp/av-i18n-pages/
-          retention-days: 1
-          if-no-files-found: error
+          retention-days: 2
+          if-no-files-found: warn
 
   publish:
     needs: [collect, translate]
