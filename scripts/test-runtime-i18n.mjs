@@ -20,3 +20,23 @@ test('runtime translations preserve all numeric values',()=>{
  assert.equal(translate('Rac','en'),'Cancer');
  assert.equal(translate('Săgetător','zh-Hans'),'射手座');
 });
+import vm from 'node:vm';
+import fs from 'node:fs/promises';
+test('numerology localized demo keeps original numbers and translates result',async()=>{
+ const code=(await fs.readFile(new URL('../assets/numerology-localized.mjs',import.meta.url),'utf8')).replace(/^import[^;]+;/,'');
+ const elements=new Map();
+ function get(id){if(!elements.has(id))elements.set(id,{value:'',addEventListener(type,fn){this[type]=fn}});return elements.get(id)}
+ let baseline;
+ for(const lang of ['ro','en','es','it','zh','ar','ru']){
+  elements.clear();
+  vm.runInNewContext(code,{document:{getElementById:get},tr:x=>translate(x,lang),alert:msg=>{throw Error(msg)},Date});
+  get('demo').click();
+  const result=get('result').innerHTML;
+  const nums=[...result.matchAll(/<strong>(\d+)<\/strong>/g)].map(m=>m[1]);
+  assert.equal(nums.length,3,lang);
+  assert.equal(nums[0],'4'); // 1990-07-14 -> 31 -> 4
+  if(lang==='ro')baseline=nums;
+  else assert.deepEqual(nums,baseline);
+  assert.ok(result.includes(translate('Calea Vieții',lang)),lang);
+ }
+});

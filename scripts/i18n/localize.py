@@ -225,7 +225,17 @@ def same_numbers(a, b):
 # Narrow, reviewed glossary for recurrent machine-translation errors found in
 # actual AstroVip editions. Do not replace the word Christmas in other contexts.
 NATAL_TERMS = {
-    "en": [(r"\bChristmas\s+(?:map|chart|card)\b", "natal chart")],
+    "en": [(r"\bChristmas\s+(?:map|chart|card)\b", "natal chart"),
+           (r"\b(?:birth|native)\s+(?:map|card)\b", "natal chart"),
+           (r"\bsun arks?\b", "solar arcs"),
+           (r"\bfree computers\b", "free calculators"),
+           (r"\bastrological computers\b", "astrological calculators"),
+           (r"\bfunctional computers\b", "functional calculators"),
+           (r"\bopen the computer\b", "open the calculator"),
+           (r"\bthe right computer\b", "the right calculator"),
+           (r"\bAstroVip computers\b", "AstroVip calculators"),
+           (r"\bdedicated computer engines\b", "dedicated calculation engines"),
+           (r"\blabel a guide as a computer\b", "label a guide as a calculator")],
     "es": [(r"\b(?:mapa|carta)\s+de\s+Navidad\b", "carta natal")],
     "it": [(r"\b(?:mappa|carta)\s+di\s+Natale\b", "tema natale")],
     "ru": [(r"\bРождественская карта\b", "натальная карта"),
