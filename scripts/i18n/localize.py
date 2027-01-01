@@ -41,6 +41,47 @@ DAILY_COPY = {
     "ru": ("Гороскоп для всех 12 знаков зодиака: любовь, деньги, карьера, здоровье и энергия.", "Этот перевод соответствует указанной выше дате. Версия на румынском обновляется ежедневно.", "Читать актуальный гороскоп на румынском"),
 }
 
+DAILY_SIGNS = {
+    "en": ("Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"),
+    "es": ("Aries","Tauro","Géminis","Cáncer","Leo","Virgo","Libra","Escorpio","Sagitario","Capricornio","Acuario","Piscis"),
+    "it": ("Ariete","Toro","Gemelli","Cancro","Leone","Vergine","Bilancia","Scorpione","Sagittario","Capricorno","Acquario","Pesci"),
+    "zh": ("白羊座","金牛座","双子座","巨蟹座","狮子座","处女座","天秤座","天蝎座","射手座","摩羯座","水瓶座","双鱼座"),
+    "ar": ("الحمل","الثور","الجوزاء","السرطان","الأسد","العذراء","الميزان","العقرب","القوس","الجدي","الدلو","الحوت"),
+    "ru": ("Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы"),
+}
+DAILY_SLUGS = ("berbec","taur","gemeni","rac","leu","fecioara","balanta","scorpion","sagetator","capricorn","varsator","pesti")
+DAILY_LABELS = {
+    "en": ("Horoscope · {}", "Read the full horoscope", "Full interpretation: love, money, career, health, energy, decans and planetary influences."),
+    "es": ("Horóscopo · {}", "Leer el horóscopo completo", "Interpretación completa: amor, dinero, carrera, salud, energía, decanatos e influencias planetarias."),
+    "it": ("Oroscopo · {}", "Leggi l’oroscopo completo", "Interpretazione completa: amore, denaro, carriera, salute, energia, decani e influenze planetarie."),
+    "zh": ("运势 · {}", "阅读完整运势", "完整解读：爱情、财运、事业、健康、活力、十度区间及行星影响。"),
+    "ar": ("توقعات · {}", "اقرأ التوقعات كاملة", "التفسير الكامل: الحب والمال والعمل والصحة والطاقة والعشريات وتأثيرات الكواكب."),
+    "ru": ("Гороскоп · {}", "Читать полный гороскоп", "Полная интерпретация: любовь, деньги, карьера, здоровье, энергия, декады и влияние планет."),
+}
+
+def clarify_daily_signs(doc, lang):
+    names=dict(zip(DAILY_SLUGS,DAILY_SIGNS[lang]))
+    title,cta,description=DAILY_LABELS[lang]
+    for anchor in doc.xpath('//main//a[@data-sign-link] | //main//h3/a | //main//a[contains(@class,"daily-overview__link")]'):
+        slug=urlsplit(anchor.get("href","")).path.rstrip("/").rsplit("/",1)[-1]
+        if slug not in names:
+            continue
+        name=names[slug]
+        if anchor.get("data-sign-link") is not None:
+            icon=anchor.find("span")
+            if icon is not None:
+                icon.tail=name
+            else:
+                anchor.text=name
+        elif anchor.getparent().tag=="h3":
+            anchor.text=title.format(name)
+            article=anchor.getparent().getparent()
+            for paragraph in article.xpath('./p[contains(@class,"fine")]'):
+                paragraph.text=description
+        else:
+            anchor.text=cta
+
+
 def clarify_daily_snapshot(doc, route, lang):
     if route != "/horoscop-azi/":
         return
@@ -64,6 +105,7 @@ def clarify_daily_snapshot(doc, route, lang):
     note.text = message + " "
     etree.SubElement(note, "a", href="/horoscop-azi/", hreflang="ro").text = link
     heading.addnext(note)
+    clarify_daily_signs(doc, lang)
 
 SKIP_TAGS = {"script", "style", "code", "pre", "kbd", "samp", "math", "svg", "noscript", "textarea"}
 TRANSLATED_ATTRS = ("title", "alt", "aria-label", "aria-description", "placeholder")

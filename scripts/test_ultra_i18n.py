@@ -89,4 +89,11 @@ class LocalizationTests(unittest.TestCase):
             self.assertNotIn("Old daily update claim",loc.serialize(doc))
             self.assertNotIn("horoscop-client-",loc.serialize(doc))
 
+    def test_daily_zodiac_signs_are_editorially_correct(self):
+        for lang in loc.LANGS:
+            source='<html><body><main><a href="/horoscop-azi/rac/" data-sign-link="3"><span>♋</span>Wrong</a><article><h3><a href="/horoscop-azi/rac/">Wrong</a></h3><p class="fine">Wrong</p><a class="daily-overview__link" href="/horoscop-azi/rac/">Wrong</a></article></main></body></html>'
+            doc=loc.parse(source); loc.clarify_daily_signs(doc,lang)
+            self.assertEqual(doc.xpath('//a[@data-sign-link]')[0].text_content(),"♋"+loc.DAILY_SIGNS[lang][3])
+            self.assertNotIn("Wrong",loc.serialize(doc))
+
 if __name__=="__main__": unittest.main()
