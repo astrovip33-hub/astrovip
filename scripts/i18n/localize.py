@@ -29,6 +29,84 @@ UI = {
     "ar": ("القائمة", "صفحة باللغة الرومانية", "ترجمة آلية من النص الروماني الأصلي. تحتفظ النتائج التفاعلية بلغتها الأصلية."),
     "ru": ("Меню", "Страница на румынском", "Автоматический перевод с румынского. Результаты интерактивных инструментов сохраняют исходный язык."),
 }
+# Daily horoscopes are translated snapshots, not a live translation service.
+# Keep the date in the heading, correct the introductory copy and link to
+# the Romanian edition that is regenerated daily.
+DAILY_COPY = {
+    "en": ("Horoscope for all 12 zodiac signs: love, money, career, health and energy.", "This translation reflects the date shown above. The Romanian edition is updated daily.", "Read the current horoscope in Romanian"),
+    "es": ("Horóscopo para los 12 signos del zodiaco: amor, dinero, carrera, salud y energía.", "Esta traducción corresponde a la fecha indicada arriba. La edición en rumano se actualiza a diario.", "Leer el horóscopo actual en rumano"),
+    "it": ("Oroscopo per tutti i 12 segni zodiacali: amore, denaro, carriera, salute ed energia.", "Questa traduzione si riferisce alla data indicata sopra. L’edizione in romeno viene aggiornata ogni giorno.", "Leggi l’oroscopo aggiornato in romeno"),
+    "zh": ("12 星座运势：爱情、财运、事业、健康与活力。", "本译文对应上方所示日期。罗马尼亚语版本每日更新。", "阅读最新的罗马尼亚语运势"),
+    "ar": ("توقعات الأبراج الـ12: الحب والمال والعمل والصحة والطاقة.", "تخص هذه الترجمة التاريخ الموضح أعلاه. يجري تحديث النسخة الرومانية يوميًا.", "اقرأ توقعات اليوم بالرومانية"),
+    "ru": ("Гороскоп для всех 12 знаков зодиака: любовь, деньги, карьера, здоровье и энергия.", "Этот перевод соответствует указанной выше дате. Версия на румынском обновляется ежедневно.", "Читать актуальный гороскоп на румынском"),
+}
+
+DAILY_SIGNS = {
+    "en": ("Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"),
+    "es": ("Aries","Tauro","Géminis","Cáncer","Leo","Virgo","Libra","Escorpio","Sagitario","Capricornio","Acuario","Piscis"),
+    "it": ("Ariete","Toro","Gemelli","Cancro","Leone","Vergine","Bilancia","Scorpione","Sagittario","Capricorno","Acquario","Pesci"),
+    "zh": ("白羊座","金牛座","双子座","巨蟹座","狮子座","处女座","天秤座","天蝎座","射手座","摩羯座","水瓶座","双鱼座"),
+    "ar": ("الحمل","الثور","الجوزاء","السرطان","الأسد","العذراء","الميزان","العقرب","القوس","الجدي","الدلو","الحوت"),
+    "ru": ("Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы"),
+}
+DAILY_SLUGS = ("berbec","taur","gemeni","rac","leu","fecioara","balanta","scorpion","sagetator","capricorn","varsator","pesti")
+DAILY_LABELS = {
+    "en": ("Horoscope · {}", "Read the full horoscope", "Full interpretation: love, money, career, health, energy, decans and planetary influences."),
+    "es": ("Horóscopo · {}", "Leer el horóscopo completo", "Interpretación completa: amor, dinero, carrera, salud, energía, decanatos e influencias planetarias."),
+    "it": ("Oroscopo · {}", "Leggi l’oroscopo completo", "Interpretazione completa: amore, denaro, carriera, salute, energia, decani e influenze planetarie."),
+    "zh": ("运势 · {}", "阅读完整运势", "完整解读：爱情、财运、事业、健康、活力、十度区间及行星影响。"),
+    "ar": ("توقعات · {}", "اقرأ التوقعات كاملة", "التفسير الكامل: الحب والمال والعمل والصحة والطاقة والعشريات وتأثيرات الكواكب."),
+    "ru": ("Гороскоп · {}", "Читать полный гороскоп", "Полная интерпретация: любовь, деньги, карьера, здоровье, энергия, декады и влияние планет."),
+}
+
+def clarify_daily_signs(doc, lang):
+    names=dict(zip(DAILY_SLUGS,DAILY_SIGNS[lang]))
+    title,cta,description=DAILY_LABELS[lang]
+    for anchor in doc.xpath('//main//a[@data-sign-link] | //main//h3/a | //main//a[contains(@class,"daily-overview__link")]'):
+        slug=urlsplit(anchor.get("href","")).path.rstrip("/").rsplit("/",1)[-1]
+        if slug not in names:
+            continue
+        name=names[slug]
+        if anchor.get("data-sign-link") is not None:
+            icon=anchor.find("span")
+            if icon is not None:
+                icon.tail=name
+            else:
+                anchor.text=name
+        elif anchor.getparent().tag=="h3":
+            anchor.text=title.format(name)
+            article=anchor.getparent().getparent()
+            for paragraph in article.xpath('./p[contains(@class,"fine")]'):
+                paragraph.text=description
+        else:
+            anchor.text=cta
+
+
+def clarify_daily_snapshot(doc, route, lang):
+    if route != "/horoscop-azi/":
+        return
+    headings = doc.xpath("//main//h1")
+    if not headings:
+        raise RuntimeError("Daily horoscope heading not found")
+    heading = headings[0]
+    # The Romanian live client reloads a stale date. A static translated
+    # snapshot would otherwise reload indefinitely on every subsequent day.
+    for script in doc.xpath('//script[contains(@src,"/assets/horoscop-client-")]'):
+        script.getparent().remove(script)
+    intro, message, link = DAILY_COPY[lang]
+    for old in doc.xpath('//*[@id="av-local-daily-note"]'):
+        old.getparent().remove(old)
+    paragraphs = heading.getparent().xpath("./p")
+    if paragraphs:
+        paragraph = paragraphs[0]
+        paragraph.clear(keep_tail=True)
+        paragraph.text = intro
+    note = html.Element("p", id="av-local-daily-note", role="note")
+    note.text = message + " "
+    etree.SubElement(note, "a", href="/horoscop-azi/", hreflang="ro").text = link
+    heading.addnext(note)
+    clarify_daily_signs(doc, lang)
+
 SKIP_TAGS = {"script", "style", "code", "pre", "kbd", "samp", "math", "svg", "noscript", "textarea"}
 TRANSLATED_ATTRS = ("title", "alt", "aria-label", "aria-description", "placeholder")
 NUM = re.compile(r"[0-9]+")
@@ -75,16 +153,22 @@ def manifest(root):
     for lang in LANGS:
         p = root / lang / "index.html"
         homes[lang] = digest(p)
-        nav = menu_node(parse(p.read_text(encoding="utf-8")))
-        for a in nav.xpath('.//a[@hreflang="ro"]'):
+        home = parse(p.read_text(encoding="utf-8"))
+        # Collect both the main menu and other homepage links (e.g. the
+        # presidents, earthquake and Local Space study category pages).
+        menu_node(home)  # fail if the required navigation is missing
+        for a in home.xpath('//a[@hreflang="ro"]'):
             r = canonical_route(a.get("href", ""))
             if not r or r == "/":
                 continue
             routes.add(r)
+    # Include previously translated routes even when only some editions have
+    # already been published. A partially translated site must not lose pages.
+    old = root / "scripts/i18n_routes.json"
+    if old.is_file():
+        routes.update(json.loads(old.read_text(encoding="utf-8"))["routes"])
     if not routes:
-        # Reruns after the menus have already been localized.
-        old = root / "scripts/i18n_routes.json"
-        routes = set(json.loads(old.read_text(encoding="utf-8"))["routes"])
+        raise RuntimeError("No Romanian menu routes found")
     missing = [r for r in sorted(routes) if not path_for(root, r).is_file()]
     if missing:
         raise RuntimeError("Missing Romanian source pages: " + ", ".join(missing))
@@ -138,6 +222,31 @@ def same_numbers(a, b):
     return NUM.findall(a) == NUM.findall(b)
 
 
+# Narrow, reviewed glossary for recurrent machine-translation errors found in
+# actual AstroVip editions. Do not replace the word Christmas in other contexts.
+NATAL_TERMS = {
+    "en": [(r"\bChristmas\s+(?:map|chart|card)\b", "natal chart")],
+    "es": [(r"\b(?:mapa|carta)\s+de\s+Navidad\b", "carta natal")],
+    "it": [(r"\b(?:mappa|carta)\s+di\s+Natale\b", "tema natale")],
+    "ru": [(r"\bРождественская карта\b", "натальная карта"),
+           (r"\bРождественской карты\b", "натальной карты"),
+           (r"\bРождественскую карту\b", "натальную карту")],
+    "ar": [(r"خريطة عيد الميلاد", "خريطة الميلاد الفلكية")],
+}
+
+def repair_astrology_terms(lang, value):
+    for pattern, replacement in NATAL_TERMS.get(lang, ()):
+        def preserve_case(match):
+            original = match.group(0)
+            if original.isupper():
+                return replacement.upper()
+            if lang == "en" and original.istitle():
+                return replacement.title()
+            return replacement[:1].upper() + replacement[1:] if original[:1].isupper() else replacement
+        value = re.sub(pattern, preserve_case, value, flags=re.I)
+    return value
+
+
 class Model:
     def __init__(self, path, lang):
         import ctranslate2
@@ -180,9 +289,12 @@ class Model:
         return chunks
 
     def translate(self, values):
+        # Domain glossary for terms reported by the zh numeric-safety gate.
+        # These are reviewed translations, not relaxed numerical validation.
+        glossary = {"Pătratul Vedic": "吠陀数字方格", "Placidus": "普拉西德斯"} if self.lang == "zh" else {}
         pieces, lengths = [], []
         for value in values:
-            parts = self.segments(value)
+            parts = [] if value in glossary else self.segments(value)
             pieces.extend(parts)
             lengths.append(len(parts))
         outputs=[]
@@ -190,7 +302,7 @@ class Model:
             outputs.extend(self._batch(pieces[i:i+16]))
         out, i = [],0
         for value, n in zip(values,lengths):
-            translated = " ".join(outputs[i:i+n]).strip()
+            translated = glossary.get(value, " ".join(outputs[i:i+n]).strip())
             i += n
             if not translated or not same_numbers(value,translated):
                 # Translate around numeric data rather than letting an MT model
@@ -209,6 +321,7 @@ class Model:
                         raise RuntimeError("Numeric preservation failed: " + value[:100])
                     fragments[j]=part[:len(part)-len(part.lstrip())]+result+part[len(part.rstrip()):]
                 translated="".join(fragments).strip()
+            translated = repair_astrology_terms(self.lang, translated)
             if not translated or not same_numbers(value,translated):
                 raise RuntimeError("Translation failed invariant: " + value[:100])
             out.append(translated)
@@ -316,6 +429,7 @@ def build_page(source_text, home, route, lang, routes, translate):
         else:
             node.set(attr,new)
     rewrite_links(doc,route,lang,routes)
+    clarify_daily_snapshot(doc,route,lang)
     head=doc.find("head")
     canonical=ORIGIN+"/"+lang+route
     for node in head.xpath('./link[@rel="canonical" or @hreflang] | ./meta[translate(@name,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="robots"]'):
@@ -384,39 +498,82 @@ def assemble(args):
     for lang,value in data["home_sha256"].items():
         if digest(args.root/lang/"index.html")!=value:
             raise RuntimeError("Localized homepage changed: "+lang)
-    # Check every output before modifying any navigation.
+    # A missing or invalid shard must never change that language's menu.
+    # Validate entire editions before any writes; strict remains the default.
+    ready = []
+    errors = {}
     for lang in LANGS:
-        for route in sorted(routes):
-            p=path_for(args.output/lang,route)
-            if not p.is_file():
-                raise RuntimeError("Missing translation: "+str(p))
-            doc=parse(p.read_text(encoding="utf-8"))
-            if doc.get("lang")!=HTML_LANG.get(lang,lang) or not doc.xpath('//nav[@id="av-local-menu"]'):
-                raise RuntimeError("Invalid generated document: "+str(p))
-            if doc.xpath('//meta[@name="robots"]/@content')!=["noindex,follow"]:
-                raise RuntimeError("Wrong indexing policy: "+str(p))
+        try:
+            for route in sorted(routes):
+                p=path_for(args.output/lang,route)
+                if not p.is_file():
+                    raise RuntimeError("Missing translation: "+str(p))
+                doc=parse(p.read_text(encoding="utf-8"))
+                if doc.get("lang")!=HTML_LANG.get(lang,lang) or not doc.xpath('//nav[@id="av-local-menu"]'):
+                    raise RuntimeError("Invalid generated document: "+str(p))
+                if doc.xpath('//meta[@name="robots"]/@content')!=["noindex,follow"]:
+                    raise RuntimeError("Wrong indexing policy: "+str(p))
+                if doc.xpath('//link[@rel="canonical"]/@href')!=[ORIGIN+"/"+lang+route]:
+                    raise RuntimeError("Wrong canonical URL: "+str(p))
+            ready.append(lang)
+        except (RuntimeError, ValueError, OSError, etree.ParserError) as error:
+            errors[lang] = str(error)
+    for lang, error in errors.items():
+        print("Edition not published:", lang, error, file=sys.stderr)
+    if errors and not args.allow_partial:
+        raise RuntimeError("Incomplete translations: "+", ".join(errors))
+    if not ready:
+        raise RuntimeError("No complete language edition available")
+    # Other-language switches go to that language's home if the destination
+    # isn't present. Previously complete pages may continue to deep-link.
+    available=set(ready)
     for lang in LANGS:
+        if all(path_for(args.root/lang, route).is_file() for route in routes):
+            available.add(lang)
+    for lang in ready:
         for route in sorted(routes):
             target=path_for(args.root/lang,route)
             target.parent.mkdir(parents=True,exist_ok=True)
-            target.write_bytes(path_for(args.output/lang,route).read_bytes())
+            generated=parse(path_for(args.output/lang,route).read_text(encoding="utf-8"))
+            for node, attr, value in units(generated):
+                corrected=repair_astrology_terms(lang,value)
+                if corrected==value:
+                    continue
+                if not same_numbers(value,corrected):
+                    raise RuntimeError("Glossary altered numeric data: "+route)
+                if attr in ("text","tail"):
+                    setattr(node,attr,corrected)
+                else:
+                    node.set(attr,corrected)
+            for link in generated.xpath('//*[@id="av-local-header"]//a[@lang]'):
+                code=link.get("lang").split("-")[0]
+                if code in LANGS and code not in available:
+                    link.set("href", "/"+code+"/")
+            target.write_text(serialize(generated),encoding="utf-8")
         p=args.root/lang/"index.html"
         source=p.read_text(encoding="utf-8")
         # Preserve the approved homepage markup, spacing and exact styling.
         pattern=re.compile(r'<a\b[^>]*\bhref="([^"]+)"[^>]*\bhreflang="ro"[^>]*>',re.I)
+        rewired = 0
         def rewire(match):
+            nonlocal rewired
             href=match.group(1)
             target=canonical_route(href)
             if target not in routes:
-                raise RuntimeError("Unknown menu target: "+href)
+                # A previously generated manifest may cover only menu
+                # destinations. Preserve explicitly Romanian extra links
+                # until their full translation is present in a newer run.
+                return match.group(0)
+            rewired += 1
             tag=match.group(0).replace('href="'+href+'"','href="'+normalize_url(href,"/",lang,routes,True)+'"',1)
             tag=re.sub(r'\s+hreflang="ro"','',tag)
             tag=re.sub(r'\s+title="[^"]*"','',tag)
             return tag
-        source,n=pattern.subn(rewire,source)
-        source=re.sub(r'<p class="av-intl-language-note">.*?</p>','',source,flags=re.S)
+        source=pattern.sub(rewire,source)
+        if not parse(source).xpath('//a[@hreflang="ro"]'):
+            source=re.sub(r'<p class="av-intl-language-note">.*?</p>','',source,flags=re.S)
         p.write_text(source,encoding="utf-8")
-        print("Navigation rewired",lang,n)
+        print("Navigation rewired",lang,rewired)
     (args.root/"scripts/i18n_routes.json").write_text(json.dumps({"routes":sorted(routes)},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
 
@@ -430,6 +587,7 @@ def main():
     parser.add_argument("--shard",type=int,default=0)
     parser.add_argument("--shards",type=int,default=1)
     parser.add_argument("--model",type=Path)
+    parser.add_argument("--allow-partial",action="store_true",help="Assemble only fully validated language editions; leave other menus untouched")
     args=parser.parse_args()
     {"collect":collect,"render":render,"assemble":assemble}[args.command](args)
 

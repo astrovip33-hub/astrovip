@@ -1,0 +1,46 @@
+name: AstroVip isolated ULTRA mobile and language preview
+on:
+  push:
+    branches: ['preview/ultra-2027-mobile-i18n']
+    paths:
+      - '.github/workflows/ultra-preview-check.yml'
+      - 'scripts/test-ultra-browser.mjs'
+      - 'scripts/test-ultra-orbit.mjs'
+      - 'scripts/test_ultra_i18n.py'
+      - 'scripts/i18n/localize.py'
+      - 'assets/home-planetary-strip-live.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: av-ultra-isolated-preview
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/preview/ultra-2027-mobile-i18n'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate code and unchanged astronomical calculations
+        run: |
+          python -m pip install 'lxml>=5,<7'
+          python scripts/test_ultra_i18n.py
+          if ! git cat-file -e cadf8cc9fc881188e9f382bced63b11753398b7e^{commit}; then git fetch --depth=1 origin cadf8cc9fc881188e9f382bced63b11753398b7e; fi
+          git show cadf8cc9fc881188e9f382bced63b11753398b7e:assets/home-planetary-strip-live.js > /tmp/av-orbit-baseline.js
+          node --check worker-ai-discovery.js
+          node --check worker-home-ultra.js
+          AV_BASELINE_ORBIT=/tmp/av-orbit-baseline.js node --test scripts/test-ultra-orbit.mjs
+      - name: Browser fixture tests on mobile and desktop
+        run: |
+          npm install --no-save --ignore-scripts playwright
+          npx playwright install --with-deps chromium
+          AV_BASELINE_ORBIT=/tmp/av-orbit-baseline.js node scripts/test-ultra-browser.mjs
