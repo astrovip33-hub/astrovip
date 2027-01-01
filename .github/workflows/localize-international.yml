@@ -24,6 +24,9 @@ concurrency:
 
 jobs:
   collect:
+    # Assembly-only fixes are consumed by the running publish job after
+    # checking out main; do not start an expensive duplicate translation run.
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, 'i18n-assembly-only')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

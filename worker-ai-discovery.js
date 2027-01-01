@@ -1049,6 +1049,9 @@ export default {
         }});
       }
       if (localRoute === '/calculator-numerologie/') {
+        runtimeRewriter.on('head', {element(el) {
+          el.append('<link rel="modulepreload" href="/assets/numerology-localized.mjs?v=20270101-runtime2"><link rel="modulepreload" href="/assets/i18n-runtime.mjs?v=20270101-runtime2">', {html:true});
+        }});
         let inline = '';
         // Replace only the recognized legacy calculation script, retaining
         // any unrelated inline scripts and the exact calculation/form IDs.
@@ -1058,10 +1061,15 @@ export default {
             inline += chunk.text;
             if (!chunk.lastInTextNode) {chunk.remove();return;}
             const known = inline.includes("function lifePath(date)") && inline.includes("$('numForm').addEventListener") && inline.includes("const meanings=");
-            chunk.replace(known ? 'import("/assets/numerology-localized.mjs?v=20270101-runtime2");' : inline, {html:true});
+            const bootstrap = '(()=>{const f=document.getElementById("numForm");const buttons=[...new Set([...(f?.querySelectorAll("button,input[type=submit]")||[]),document.getElementById("demo")].filter(Boolean))];const states=buttons.map(b=>b.disabled);buttons.forEach(b=>b.disabled=true);f?.setAttribute("aria-busy","true");import("/assets/numerology-localized.mjs?v=20270101-runtime2").catch(()=>{' + inline + '}).finally(()=>{buttons.forEach((b,i)=>b.disabled=states[i]);f?.removeAttribute("aria-busy")});})();';
+            chunk.replace(known ? bootstrap : inline, {html:true});
             inline = '';
           }
         });
+      }
+      if (localRoute === '/calculator-numerologie/' || localRoute === '/puncte-mijlocii/') {
+        const notes = {en:'Automatically translated from Romanian. Calculations use the original AstroVip formulas.', es:'Traducción automática del rumano. Los cálculos conservan las fórmulas originales de AstroVip.', it:'Traduzione automatica dal romeno. I calcoli mantengono le formule originali AstroVip.', zh:'由罗马尼亚语原文自动翻译。计算使用 AstroVip 原始公式。', ar:'ترجمة آلية من الرومانية. تستخدم الحسابات صيغ AstroVip الأصلية.', ru:'Автоматический перевод с румынского. Расчёты выполняются по исходным формулам AstroVip.'};
+        runtimeRewriter.on('.av-local-translation-note', {element(el) {el.setInnerContent(notes[localizedInternal[1].toLowerCase()]);}});
       }
       return protectPreview(runtimeRewriter.transform(localizedResponse));
     }

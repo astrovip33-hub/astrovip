@@ -530,9 +530,6 @@ def assemble(args):
     for route,value in data["source_sha256"].items():
         if digest(path_for(args.root,route))!=value:
             raise RuntimeError("Romanian content changed; regenerate before publication: "+route)
-    for lang,value in data["home_sha256"].items():
-        if digest(args.root/lang/"index.html")!=value:
-            raise RuntimeError("Localized homepage changed: "+lang)
     # A missing or invalid shard must never change that language's menu.
     # Validate entire editions before any writes; strict remains the default.
     ready = []
@@ -550,6 +547,12 @@ def assemble(args):
                     raise RuntimeError("Wrong indexing policy: "+str(p))
                 if doc.xpath('//link[@rel="canonical"]/@href')!=[ORIGIN+"/"+lang+route]:
                     raise RuntimeError("Wrong canonical URL: "+str(p))
+            # A targeted language publication only depends on that language's
+            # homepage. Other editions can finish and update their menus while
+            # this one waits in the concurrency queue. Do not overwrite a
+            # changed homepage of any edition we actually intend to publish.
+            if digest(args.root/lang/"index.html") != data["home_sha256"][lang]:
+                raise RuntimeError("Localized homepage changed: "+lang)
             ready.append(lang)
         except (RuntimeError, ValueError, OSError, etree.ParserError) as error:
             errors[lang] = str(error)

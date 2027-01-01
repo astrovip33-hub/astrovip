@@ -109,4 +109,22 @@ class LocalizationTests(unittest.TestCase):
         result=model.translate(["→ Călărași · reper Ferma Baciu"])
         self.assertEqual(result,["→ Călărași · 参考地点：Ferma Baciu"])
 
+    def test_partial_edition_allows_unrelated_homepage_change(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/"repo";output=Path(tmp)/"out";route="/astrologie/"
+            p=loc.path_for(root,route);p.parent.mkdir(parents=True)
+            p.write_text("<html><body>Română</body></html>",encoding="utf-8")
+            (root/"scripts").mkdir()
+            home='<html><body><nav id="av-intl-menu"><a href="/astrologie/" hreflang="ro">Astrology</a></nav></body></html>'
+            for lang in loc.LANGS:
+                p=root/lang/"index.html";p.parent.mkdir(parents=True);p.write_text(home,encoding="utf-8")
+            manifest=Path(tmp)/"manifest.json";manifest.write_text(json.dumps(loc.manifest(root)),encoding="utf-8")
+            changed=home.replace("Astrology","Astrología")
+            (root/"es/index.html").write_text(changed,encoding="utf-8")
+            p=loc.path_for(output/"en",route);p.parent.mkdir(parents=True)
+            p.write_text('<html lang="en"><head><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://astrovip.ro/en/astrologie/"></head><body><nav id="av-local-menu"></nav></body></html>',encoding="utf-8")
+            loc.assemble(SimpleNamespace(root=root,output=output,manifest=manifest,allow_partial=True))
+            self.assertIn('href="/en/astrologie/"',(root/"en/index.html").read_text())
+            self.assertEqual((root/"es/index.html").read_text(),changed)
+
 if __name__=="__main__": unittest.main()
