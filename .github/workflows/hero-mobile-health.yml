@@ -3,6 +3,7 @@ name: Mobile Hero asset health
 on:
   workflow_run:
     workflows: ["Deploy AstroVip to Cloudflare Worker"]
+    branches: [main]
     types: [completed]
   workflow_dispatch:
 
@@ -14,7 +15,12 @@ jobs:
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
-      - name: Verify mobile Hero WebP and AVIF are live
+      - name: Checkout the deployed Hero source
+        uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5.0.1 (Node.js 24)
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+      - name: Verify current responsive Hero images on both production routes
         shell: bash
         run: |
           set -euo pipefail
@@ -22,10 +28,29 @@ jobs:
             "https://astrovip.ro"
             "https://astrovip.astrovip33.workers.dev"
           )
-          ASSETS=(
-            "assets/astrovip-hero-mobile-clean-cards-941.webp:image/webp"
-            "assets/astrovip-hero-mobile-clean-cards-941.avif:image/avif"
+          # Resolve the current responsive sources from the deployed template,
+          # not retired generated V6 filenames.
+          ASSET_LIST=$(python3 - <<'PY'
+          from pathlib import Path
+          import re
+          source = Path("homepage-observatory.js").read_text(encoding="utf-8")
+          desktop = re.search(r"const picture\s*=\s*['\"](/assets/[^'\"]+)['\"]", source)
+          mobile = re.search(r'<source media="\(max-width: 820px\)" srcset="(/assets/[^"]+)"', source)
+          if not desktop or not mobile:
+              raise SystemExit("Current desktop/mobile Hero source missing")
+          mime = {".webp": "image/webp", ".avif": "image/avif", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg"}
+          assets = [desktop.group(1), mobile.group(1)]
+          if len(set(assets)) != 2:
+              raise SystemExit("Expected distinct responsive Hero assets")
+          for asset in assets:
+              p = Path(asset.lstrip("/"))
+              if not p.is_file() or p.suffix.lower() not in mime:
+                  raise SystemExit(f"Invalid current Hero asset: {p}")
+              print(f"{p.as_posix()}:{mime[p.suffix.lower()]}")
+          PY
           )
+          mapfile -t ASSETS <<< "$ASSET_LIST"
+          test "${#ASSETS[@]}" -eq 2
 
           for ITEM in "${ASSETS[@]}"; do
             PATH_PART="${ITEM%%:*}"
@@ -57,4 +82,4 @@ jobs:
             fi
           done
 
-          echo "Mobile Hero production assets verified on apex and workers.dev."
+          echo "Current responsive Hero production assets verified on apex and workers.dev."

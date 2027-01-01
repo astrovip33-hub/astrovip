@@ -13,6 +13,10 @@ const report = { pages: [], browsers: [], errors: [] };
 const workerSource = await readFile(new URL('../worker-home-ultra.js', import.meta.url), 'utf8');
 const expectedRender = workerSource.match(/meta name="astrovip-home-render" content="([^"]+)"/)?.[1];
 assert(expectedRender, 'Current Worker render marker missing from source');
+const heroSource = await readFile(new URL('../homepage-observatory.js', import.meta.url), 'utf8');
+const desktopHero = heroSource.match(/const picture\s*=\s*['"]([^'"]+)['"]/)?.[1];
+const mobileHero = heroSource.match(/<source media="\(max-width: 820px\)" srcset="([^"]+)"/)?.[1];
+assert(desktopHero && mobileHero && desktopHero !== mobileHero, 'Responsive Hero sources missing');
 const get = async path => {
   const url = new URL(path, base);
   url.searchParams.set('audit', stamp);
@@ -108,6 +112,7 @@ try {
         width: innerWidth, overflow: document.documentElement.scrollWidth > innerWidth + 1,
         heroVisible: !!hero && hero.getBoundingClientRect().height > 100,
         imageLoaded: !!image && image.complete && image.naturalWidth > 1,
+        heroImage: image?.currentSrc,
         paymentVisible: !!bar && bar.getBoundingClientRect().height > 40,
         paymentLink: bar?.querySelector('a')?.href,
         bookingLink: hero?.querySelector('#av-home-hero-actions .av-orbit-cta')?.href,
@@ -122,6 +127,7 @@ try {
     assert.equal(state.render, expectedRender, 'Stale production Worker');
     assert(!state.overflow, `${width}: horizontal overflow`);
     assert(state.heroVisible && state.imageLoaded, `${width}: hero missing`);
+    assert.equal(new URL(state.heroImage).pathname, width <= 820 ? mobileHero : desktopHero, `${width}: incorrect responsive Hero asset`);
     assert(state.paymentVisible && state.paymentLink?.startsWith('https://buy.stripe.com/'), `${width}: payment missing`);
     assert.equal(state.bookingLink, base + '/booking/', `${width}: Hero booking link missing`);
     assert(state.cards >= 37, `${width}: Chronological case studies missing`);
@@ -133,8 +139,10 @@ try {
     assert(await page.$eval('#menu', menu => menu.getBoundingClientRect().height > 0 && !menu.inert), `${width}: menu did not open`);
     await page.keyboard.press('Escape');
     assert(await page.$eval('#menu', menu => !menu.classList.contains('open') && menu.getBoundingClientRect().height === 0), `${width}: menu did not close visually`);
-    const carousel = await auditCaseSlider(page);
+    const carousel = await auditCaseSlider(page, { beforePath: `${output}/carousel-${width}-before.png`, afterPath: `${output}/carousel-${width}-next.png` });
     report.browsers.at(-1).carousel = carousel;
+    assert.deepEqual(errors, [], 'Uncaught browser exceptions during interactions');
+    assert.deepEqual(failedResources, [], 'Broken first-party resources during interactions');
     await page.screenshot({ path: `${output}/production-${width}.png`, fullPage: false });
     await page.close();
   }
