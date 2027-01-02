@@ -15,7 +15,7 @@
       #oportunitati-astrovip .avx-kicker{font-size:13px;font-weight:950;letter-spacing:.14em;text-transform:uppercase;color:#8dffb8}
       #oportunitati-astrovip .avx-title h2{margin:8px 0 13px;font-size:clamp(34px,5vw,58px);line-height:1.02;color:#38f58a;text-shadow:0 1px 0 rgba(220,255,233,.62),0 2px 0 #075c33,0 0 22px rgba(56,245,138,.34)}
       #oportunitati-astrovip .avx-title p{margin:0;color:var(--muted);font-size:18px}
-      #oportunitati-astrovip .avx-card{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;margin:24px 0;padding:22px;border:1px solid rgba(56,245,138,.38);border-radius:28px;background:linear-gradient(145deg,#1b1b1b 0%,#080808 48%,#000 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 22px 58px rgba(0,0,0,.55)}
+      #oportunitati-astrovip .avx-card{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;margin:24px 0;padding:22px;border:1px solid rgba(56,245,138,.38);border-radius:28px;background:linear-gradient(145deg,#1b1b1b 0%,#080808 48%,#000 100%);box-shadow:inset 0 1px 0 rgba(250,247,241,.07),0 22px 58px rgba(0,0,0,.55)}
       #oportunitati-astrovip .avx-card:nth-of-type(even) .avx-visual{order:2}
       #oportunitati-astrovip .avx-visual{min-height:320px;border-radius:22px;overflow:hidden;border:1px solid rgba(56,245,138,.45);position:relative;background:#061008;display:grid;place-items:center}
       #oportunitati-astrovip .avx-visual:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.66)),radial-gradient(circle at 50% 28%,rgba(56,245,138,.08),transparent 42%)}
@@ -24,7 +24,7 @@
       #oportunitati-astrovip .avx-copy h3{font-size:clamp(30px,4vw,46px);line-height:1.03;margin:8px 0 14px;color:#38f58a;text-shadow:0 1px 0 rgba(220,255,233,.62),0 2px 0 #075c33,0 0 18px rgba(56,245,138,.28)}
       #oportunitati-astrovip .avx-copy p{color:var(--muted);font-size:17px;margin:0 0 16px}
       #oportunitati-astrovip .avx-points{display:grid;gap:10px;margin:8px 0 20px}
-      #oportunitati-astrovip .avx-points span{padding:11px 13px;border:1px solid rgba(56,245,138,.25);border-radius:12px;background:rgba(255,255,255,.025);font-weight:760}
+      #oportunitati-astrovip .avx-points span{padding:11px 13px;border:1px solid rgba(56,245,138,.25);border-radius:12px;background:rgba(250,247,241,.025);font-weight:760}
       #oportunitati-astrovip .avx-points span:before{content:"✓";color:#38f58a;font-weight:950;margin-right:9px}
       #oportunitati-astrovip .avx-note{font-size:12px!important;color:#9fb8a8!important;margin:10px 0 0!important;line-height:1.45}
       #oportunitati-astrovip .avx-lottery{background:radial-gradient(circle at 50% 38%,rgba(56,245,138,.16),transparent 38%),linear-gradient(145deg,#121513,#040504)}
