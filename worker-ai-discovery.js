@@ -6,6 +6,8 @@ import { OBSERVATORY_ACTIVE_STYLE } from './homepage-observatory-active.js';
 import { FLOATING_MOTTO_STYLE } from './homepage-floating-motto.js';
 import { HOME_MOTION_BUDGET } from './homepage-motion-budget.js';
 import { getCanonicalMenu } from './homepage-menu-cache.js';
+import { handleTrafficHeartbeat, injectTrafficCounter } from './traffic-counter.js';
+export { TrafficCounter } from './traffic-counter.js';
 
 const ROYAL_BRAND_ART = '<span class="av-unified-sapphire-logo" role="img" aria-label="AstroVip">AstroVip</span>';
 const SAPPHIRE_HEADER_ART = ROYAL_BRAND_ART;
@@ -1013,6 +1015,9 @@ export default {
       });
     }
 
+    if (requestUrl.pathname === '/api/traffic/heartbeat') {
+      return handleTrafficHeartbeat(request, env);
+    }
     const response = await app.fetch(request, env, ctx);
     if (requestUrl.pathname === '/assets/vendor/swisseph.wasm' && response.ok) {
       const headers = new Headers(response.headers);
@@ -1043,6 +1048,7 @@ export default {
           el.setAttribute('src', source.pathname + source.search);
         } catch { /* Leave unusual or third-party URLs unchanged. */ }
       }});
+      injectTrafficCounter(runtimeRewriter, localizedInternal[1].toLowerCase());
       const localRoute = requestUrl.pathname.replace(/^\/(en|es|it|zh|ar|ru)(?=\/)/i, '').replace(/\/+$/, '/');
       if (localRoute === '/puncte-mijlocii/') {
         // The Romanian route had a separate late-loading calculator; static
@@ -1197,6 +1203,9 @@ export default {
       element.setAttribute('data-av-royal-brand', '1');
       element.setInnerContent(SAPPHIRE_HEADER_ART, {html:true});
     } };
+    if (!/^\/(command-center|chat-admin|client|api)(\/|$)/.test(url.pathname)) {
+      injectTrafficCounter(rewriter, 'ro');
+    }
     rewriter.on('script[src^="/assets/ux-refresh-20261008.js"]', {element(element) {element.setAttribute('src','/assets/ux-refresh-20261008.js?v=20261230-cosmic-menu');}});
     rewriter.on('head', {element(element) {element.append(ROYAL_BRAND_STYLE + UPRIGHT_LOGO_STYLE + HOLOGRAPHIC_EXPLORE_STYLE + SPECTACULAR_MOBILE_MENU_STYLE + (isHome ? '' : SAPPHIRE_PREVIEW_STYLE), {html:true});}});
     rewriter.on('header .av-header-wordmark', mountRoyalBrand);
