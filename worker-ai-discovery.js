@@ -9,6 +9,9 @@ import { getCanonicalMenu } from './homepage-menu-cache.js';
 import { handleTrafficHeartbeat, injectTrafficCounter } from './traffic-counter.js';
 export { TrafficCounter } from './traffic-counter.js';
 
+// Buton PROGRAMARE (dock mobil .av-mobile-sticky) cu fundal ca în antet, site-wide.
+const PROGRAMARE_ANTET_STYLE = `<style id="av-programare-antet-style">@media(max-width:820px){.av-mobile-sticky a:last-child{background:radial-gradient(ellipse at 50% 0%,#0753a3,transparent 58%),linear-gradient(90deg,#051530,#05234b 50%,#04142e)!important;color:#FAF7F1!important;border:1px solid rgba(212,175,55,.62)!important}}@media(forced-colors:active){.av-mobile-sticky a:last-child{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}}</style>`;
+
 const ROYAL_BRAND_ART = '<span class="av-unified-sapphire-logo" role="img" aria-label="AstroVip">AstroVip</span>';
 const SAPPHIRE_HEADER_ART = ROYAL_BRAND_ART;
 const ROYAL_BRAND_STYLE = `<style id="av-royal-brand-global">
@@ -1049,6 +1052,7 @@ export default {
         } catch { /* Leave unusual or third-party URLs unchanged. */ }
       }});
       injectTrafficCounter(runtimeRewriter, localizedInternal[1].toLowerCase());
+      runtimeRewriter.on('head', {element(el) {el.append(PROGRAMARE_ANTET_STYLE, {html:true});}});
       const localRoute = requestUrl.pathname.replace(/^\/(en|es|it|zh|ar|ru)(?=\/)/i, '').replace(/\/+$/, '/');
       if (localRoute === '/puncte-mijlocii/') {
         // The Romanian route had a separate late-loading calculator; static
@@ -1207,7 +1211,7 @@ export default {
       injectTrafficCounter(rewriter, 'ro');
     }
     rewriter.on('script[src^="/assets/ux-refresh-20261008.js"]', {element(element) {element.setAttribute('src','/assets/ux-refresh-20261008.js?v=20261230-cosmic-menu');}});
-    rewriter.on('head', {element(element) {element.append(ROYAL_BRAND_STYLE + UPRIGHT_LOGO_STYLE + HOLOGRAPHIC_EXPLORE_STYLE + SPECTACULAR_MOBILE_MENU_STYLE + (isHome ? '' : SAPPHIRE_PREVIEW_STYLE), {html:true});}});
+    rewriter.on('head', {element(element) {element.append(ROYAL_BRAND_STYLE + UPRIGHT_LOGO_STYLE + HOLOGRAPHIC_EXPLORE_STYLE + SPECTACULAR_MOBILE_MENU_STYLE + PROGRAMARE_ANTET_STYLE + (isHome ? '' : SAPPHIRE_PREVIEW_STYLE), {html:true});}});
     rewriter.on('header .av-header-wordmark', mountRoyalBrand);
     // Keep official legal badges and accessible links, but provide visible compact text on desktop.
     rewriter.on('footer#astrovip-footer .avf-assurance-card a.avf-assurance-image', {element(el) {
