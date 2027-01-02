@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit the curated sitemap's internal links and indexability without Atlas bulk pages."""
+"""Audit the curated sitemap's internal links and indexability. Atlas bulk pages stay excluded, except the curated subset submitted in sitemap-atlas.xml: those 539 pages are audited like any sitemap page. This widens the audit, it does not relax it."""
 
 from collections import defaultdict, deque
 import json
@@ -94,9 +94,11 @@ def main():
     pages = {}
     metadata = {"title": defaultdict(list), "description": defaultdict(list)}
     for path in Path(".").rglob("index.html"):
-        if path.parts[0] in ("atlas", ".git", "node_modules", ".wrangler"):
+        if path.parts[0] in (".git", "node_modules", ".wrangler"):
             continue
         source = BASE if path == Path("index.html") else BASE + path.as_posix()[:-10]
+        if path.parts[0] == "atlas" and source not in sitemap:
+            continue
         page = Page()
         page.feed(path.read_text(encoding="utf-8", errors="replace"))
         pages[source] = page
