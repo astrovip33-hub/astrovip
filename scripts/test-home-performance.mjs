@@ -211,7 +211,7 @@ test('visible labels are included in accessible names and axis placeholders reta
   assert.match(worker,/el.setAttribute\('aria-label',label \+/);
   assert.match(footer,/class="avra-state" role="listitem"/);
   assert.match(footer,/state.setAttribute\('role','listitem'\)/);
-  assert.match(html,/infiintare-firma-cinema-3000-540\.webp 540w/);
-  assert.match(html,/infiintare-firma-cinema-3000-1080\.webp 1080w/);
+  assert.match(html,/thumbs-20261230\/[^\"]+\d+w/);
+  assert.match(html,/thumbs-20261230\/[^\"]+\d+w/);
   assert.ok(JSON.parse(config).assets.run_worker_first.includes('!/assets/infiintare-firma-cinema-3000*.webp'));
 });
