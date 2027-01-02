@@ -1023,6 +1023,20 @@ function repairLocalizedText(lang, value) {
   return out;
 }
 
+const ATLAS_INDEXABLE = [
+  /^\/atlas\/planete-in-semne\/(soare|luna|mercur|venus|marte|jupiter|saturn)-in-[^/]+\/$/,
+  /^\/atlas\/planete-in-case\/(soare|luna|mercur|venus|marte)-in-casa-\d+\/$/,
+  /^\/atlas\/tranzite-in-semne\/(jupiter|saturn|uranus|neptun|pluto)-in-[^/]+\/$/,
+  /^\/atlas\/tranzite\/(jupiter|saturn)-in-tranzit-prin-casa-\d+\/$/,
+  /^\/atlas\/arce-solare\/[^/]+\/$/,
+  /^\/atlas\/configuratii-aspecte\/[^/]+\/$/,
+  /^\/atlas\/(sinastrie|aspecte-natale)\/(soare|luna|mercur|venus|marte)-(conjunctie|opozitie|cuadratura|trigon|sextil)-(soare|luna|mercur|venus|marte|saturn|pluto)\/$/,
+  /^\/atlas\/tranzite-aspecte-natale\/(jupiter|saturn|pluto)-(conjunctie|opozitie|cuadratura)-(soare|luna|venus|marte)-natal\/$/,
+];
+function isAtlasNoindex(pathname) {
+  return pathname.startsWith('/atlas/')
+    && !ATLAS_INDEXABLE.some((pattern) => pattern.test(pathname));
+}
 export default {
   async fetch(request, env, ctx) {
     const requestUrl = new URL(request.url);
@@ -1030,9 +1044,12 @@ export default {
       || requestUrl.hostname.endsWith('.pages.dev')
       || (requestUrl.hostname.includes('deploy-preview') && requestUrl.hostname.endsWith('.netlify.app'));
     const protectPreview = (response) => {
-      if (!isPreviewHost) return response;
+      const atlasNoindex = !isPreviewHost && isAtlasNoindex(requestUrl.pathname);
+      if (!isPreviewHost && !atlasNoindex) return response;
       const headers = new Headers(response.headers);
-      headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      headers.set('X-Robots-Tag', isPreviewHost
+        ? 'noindex, nofollow, noarchive'
+        : 'noindex, follow');
       headers.set('Cache-Control', 'no-store');
       return new Response(request.method === 'HEAD' ? null : response.body, {
         status: response.status,
