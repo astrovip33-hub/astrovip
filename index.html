@@ -1004,12 +1004,27 @@ html body #top #av-chrono-ticker[data-avtv-slider] .avtv-title h2{color:#ffdc76!
 #av-chrono-ticker[data-avtv-slider] .avtv-library-sub{font:700 12px/1.3 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FAF7F1}
 @media(max-width:540px){#av-chrono-ticker[data-avtv-slider] .avtv-event-name{font-size:15px}#av-chrono-ticker[data-avtv-slider] .avtv-copy{min-height:112px;padding:8px}#av-chrono-ticker[data-avtv-slider] .avtv-collection{font-size:12.5px;padding:8px 13px}}
 @media(forced-colors:active){#av-chrono-ticker[data-avtv-slider] .avtv-collection,#av-chrono-ticker[data-avtv-slider] .avtv-filter{border:1px solid ButtonText}#av-chrono-ticker[data-avtv-slider] .avtv-cat,#av-chrono-ticker[data-avtv-slider] .avtv-cta,#av-chrono-ticker[data-avtv-slider] .avtv-event-name,#av-chrono-ticker[data-avtv-slider] .avtv-event-date{color:CanvasText}}
-.av-localspace-link{display:block;padding:clamp(20px,3.4vw,38px);border:1px solid #d5ba77;border-radius:14px;text-align:left;text-decoration:none!important;background:radial-gradient(ellipse at 85% 0%,#0753a3,transparent 55%),linear-gradient(90deg,#051530,#05234b 50%,#04142e)}
-.av-localspace-link:focus-visible{outline:2px solid #ffdc65;outline-offset:3px}
-.av-localspace-kicker{display:block;font:800 11px/1.3 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffd166}
-.av-localspace-title{display:block;margin:8px 0;font:800 clamp(24px,3.4vw,40px)/1.15 Georgia,serif;color:#FAF7F1}
-.av-localspace-text{display:block;max-width:62ch;font:400 clamp(14px,1.5vw,17px)/1.55 system-ui,sans-serif;color:#e8eef7}
-.av-localspace-cta{display:inline-block;margin-top:16px;padding:11px 20px;border-radius:999px;background:linear-gradient(180deg,#ffca42,#ffa609);color:#171206;font:800 14px/1.2 system-ui,sans-serif}
+/* Banner Local Space: selectorii cu ID bat regula veche „#av-home-example a{display:inline-flex}”,
+   care punea kicker/titlu/text/CTA pe un rând flex (coloană îngustă + CTA tăiat pe mobil). */
+#top #av-home-example[data-av-study-feature="local-space-roma"]{box-sizing:border-box;min-width:0;max-width:100%}
+#top #av-home-example .av-localspace-link{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;min-height:0;padding:clamp(20px,3.4vw,38px);border:1px solid #d5ba77;border-radius:14px;text-align:left;text-decoration:none!important;background:radial-gradient(ellipse at 85% 0%,#0753a3,transparent 55%),linear-gradient(90deg,#051530,#05234b 50%,#04142e);color:#FAF7F1;overflow-wrap:break-word}
+#top #av-home-example .av-localspace-link:focus-visible{outline:2px solid #ffdc65;outline-offset:3px}
+#top #av-home-example .av-localspace-kicker{display:block;font:800 11px/1.3 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffd166}
+#top #av-home-example .av-localspace-title{display:block;margin:8px 0;font:800 clamp(24px,3.4vw,40px)/1.15 Georgia,serif;color:#FAF7F1}
+#top #av-home-example .av-localspace-text{display:block;max-width:62ch;font:400 clamp(14px,1.5vw,17px)/1.55 system-ui,sans-serif;color:#e8eef7}
+#top #av-home-example .av-localspace-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;max-width:100%;min-height:44px;margin-top:16px;padding:11px 20px;border-radius:999px;background:linear-gradient(180deg,#ffca42,#ffa609);color:#171206;font:800 14px/1.2 system-ui,sans-serif;text-align:center;white-space:normal}
+@media(max-width:680px){
+#top .av-trust-proof article#av-home-example[data-av-study-feature="local-space-roma"]{padding:8px}
+#top #av-home-example .av-localspace-link{padding:18px 16px;border-radius:12px}
+#top #av-home-example .av-localspace-kicker{letter-spacing:.14em}
+#top #av-home-example .av-localspace-title{font-size:25px}
+#top #av-home-example .av-localspace-text{max-width:none;font-size:14.5px}
+#top #av-home-example .av-localspace-cta{display:flex;width:100%;padding:12px 14px}
+}
+@media(max-width:540px){
+#av-chrono-ticker[data-avtv-slider] .avtv-library-art .avtv-art-link{box-sizing:border-box;padding-inline:4px}
+#av-chrono-ticker[data-avtv-slider] .avtv-library-sub{box-sizing:border-box;max-width:100%;padding-inline:6px;font-size:10.5px;letter-spacing:.07em;text-align:center;overflow-wrap:break-word}
+}
 </style><div class="av-trust-proof" style="margin-top:8px;min-width:0;text-align:left"><article id="av-home-example" data-av-study-feature="local-space-roma" aria-labelledby="av-localspace-title"><a class="av-localspace-link" href="https://astrovip.ro/local-space/studii-de-caz/" aria-label="Vezi cele 10 studii Local Space, inclusiv liniile planetare peste Roma"><span class="av-localspace-kicker">Astrologie geografică · Local Space</span><span class="av-localspace-title" id="av-localspace-title">Liniile planetare peste Roma</span><span class="av-localspace-text">Relocarea și Local Space: aceeași hartă, citită din locul potrivit. Vezi cum se trasează liniile planetare peste orașul în care trăiești.</span><span class="av-localspace-cta">Vezi cele 10 studii Local Space →</span></a></article></div></section>
 <section id="cine-analizeaza-harta" aria-labelledby="av-expert-title">
 <div class="av-trust-path">
