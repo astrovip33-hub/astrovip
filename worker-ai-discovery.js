@@ -966,10 +966,69 @@ const DESKTOP_COMPACT_STYLE_NORMALIZED = normalizeGold(DESKTOP_COMPACT_STYLE);
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
 
+// Reparare traduceri automate (pagini localizate) — reguli înguste, verificate.
+// Prețurile rămân în RON în toate limbile; numele proprii nu se traduc.
+const LOCALIZED_REPAIRS = {
+  en: [
+    [/\ball the Zodies\b/g, 'all the zodiac signs'],
+    [/\bthe Zodies\b/g, 'the zodiac signs'],
+    [/\ball the 12 zodiac\b/g, 'all 12 zodiac signs'],
+    [/\bfor the 12 Zodiac\b/g, 'for the 12 zodiac signs'],
+    [/\b12 Zodiac\b/g, '12 zodiac signs'],
+    [/\bsolar zodia\b/g, 'solar sign'],
+    [/\bmoon is in Balance\b/gi, 'Moon is in Libra'],
+    [/\bMoon\b(\s*[\d°′\s]*\s*)Balance\b/g, 'Moon$1Libra'],
+    [/\bMars\b(\s*[\d°′\s]*\s*)Virgin\b/g, 'Mars$1Virgo'],
+    [/\bVenus\b(\s*[\d°′\s]*\s*)Scorpion\b/g, 'Venus$1Scorpio'],
+    [/\bJupiter\b(\s*[\d°′\s]*\s*)Leu\b/g, 'Jupiter$1Leo'],
+    [/\bSaturn\b(\s*[\d°′\s]*\s*)The Berbec\b/g, 'Saturn$1Aries'],
+    [/\bNeptune\b(\s*[\d°′\s]*\s*)The Bear\b/g, 'Neptune$1Pisces'],
+    [/\bPluto\b(\s*[\d°′\s]*\s*)Fresh\b/g, 'Pluto$1Aquarius'],
+    [/\bThe Dean\b/g, 'Decans'],
+    [/\bdekanes\b/g, 'decans'],
+  ],
+  es: [
+    [/\btodos los zodios\b/g, 'todos los signos del zodiaco'],
+    [/\blos 12 zodiacos\b/g, 'los 12 signos del zodiaco'],
+    [/\bzodías\b/g, 'signos del zodiaco'],
+    [/\bzodios\b/g, 'signos del zodiaco'],
+  ],
+  it: [
+    [/\btutti gli astroVip\b/g, 'tutti i segni zodiacali AstroVip'],
+    [/\btutti i 12 zodiachi\b/g, 'tutti i 12 segni zodiacali'],
+    [/\bi 12 zodiacali\b/g, 'i 12 segni zodiacali'],
+    [/\bzodiachi\b/g, 'segni zodiacali'],
+  ],
+  ar: [
+    [/جميع النجوم/g, 'جميع الأبراج'],
+    [/لجميع 12 النجوم/g, 'للأبراج الـ12'],
+    [/12 النجوم/g, 'الأبراج الـ12'],
+  ],
+  ru: [
+    [/все зодиаки/g, 'все знаки зодиака'],
+    [/всех 12 звезд/g, 'всех 12 знаков зодиака'],
+    [/12 звезд/g, '12 знаков зодиака'],
+    [/зодиаки/g, 'знаки зодиака'],
+  ],
+  zh: [],
+};
+const CURRENCY_REPAIR = /(\d[\d.,]*)\s*(?:Rías|рублей|руб\.?|ليرة|جنيه|lire|libras|lei)(?![\p{L}])/gu;
+function repairLocalizedText(lang, value) {
+  if (!value) return value;
+  let out = value.replace(/Smith Smith/g, 'Cătălin Smaranda');
+  out = out.replace(CURRENCY_REPAIR, '$1 RON');
+  for (const [pattern, replacement] of LOCALIZED_REPAIRS[lang] || []) {
+    out = out.replace(pattern, replacement);
+  }
+  return out;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const requestUrl = new URL(request.url);
-    const isPreviewHost = requestUrl.hostname === 'astrovip-preview-ux-compact.astrovip33.workers.dev';
+    const isPreviewHost = requestUrl.hostname.endsWith('.workers.dev')
+      || requestUrl.hostname.endsWith('.pages.dev')
+      || (requestUrl.hostname.includes('deploy-preview') && requestUrl.hostname.endsWith('.netlify.app'));
     const protectPreview = (response) => {
       if (!isPreviewHost) return response;
       const headers = new Headers(response.headers);
@@ -981,6 +1040,11 @@ export default {
         headers
       });
     };
+    if (isPreviewHost && requestUrl.pathname === '/robots.txt') {
+      return new Response('User-agent: *\nAllow: /\n# Preview AstroVip: noindex prin X-Robots-Tag pe fiecare răspuns.\n', {
+        headers: { 'content-type': 'text/plain; charset=utf-8', 'X-Robots-Tag': 'noindex, nofollow, noarchive', 'Cache-Control': 'no-store' }
+      });
+    }
     if (requestUrl.pathname === '/programare' || requestUrl.pathname === '/programare/') {
       const target = new URL('/booking/', request.url);
       target.search = requestUrl.search;
@@ -1012,10 +1076,10 @@ export default {
       headers.set('cache-control', 'public, max-age=86400, stale-while-revalidate=604800');
       headers.set('x-astrovip-image-source', 'teacher-vocation-worker-proxy');
       headers.delete('content-security-policy');
-      return new Response(request.method === 'HEAD' ? null : raw.body, {
+      return protectPreview(new Response(request.method === 'HEAD' ? null : raw.body, {
         status: 200,
         headers
-      });
+      }));
     }
 
     if (requestUrl.pathname === '/api/traffic/heartbeat') {
@@ -1026,7 +1090,7 @@ export default {
       const headers = new Headers(response.headers);
       headers.set('cache-control', 'no-store, max-age=0');
       headers.set('content-type', 'application/wasm');
-      return new Response(request.method === 'HEAD' ? null : response.body, {status: response.status, headers});
+      return protectPreview(new Response(request.method === 'HEAD' ? null : response.body, {status: response.status, headers}));
     }
     const contentType = response.headers.get('content-type') || '';
 
@@ -1110,6 +1174,17 @@ export default {
           const color = el.getAttribute(attr); if(color) el.setAttribute(attr, normalizeGoldAttribute(color));
         }});
       }
+      const repairLang = localizedInternal[1].toLowerCase();
+      runtimeRewriter.on('title, h1, h2, h3, h4, p, a, li, td, th, span, div, small, strong, em, button, summary, figcaption, blockquote', {
+        text(chunk) {
+          const fixed = repairLocalizedText(repairLang, chunk.text);
+          if (fixed !== chunk.text) chunk.replace(fixed);
+        }
+      });
+      runtimeRewriter.on('meta[content]', {element(el) {
+        const fixed = repairLocalizedText(repairLang, el.getAttribute('content') || '');
+        if (fixed !== el.getAttribute('content')) el.setAttribute('content', fixed);
+      }});
       return protectPreview(runtimeRewriter.transform(localizedResponse));
     }
 

@@ -5,7 +5,8 @@ on:
     branches: ["main"]
     paths:
       - "worker-preview-retired.js"
-      - "wrangler.preview-retired.jsonc"
+- "wrangler.preview-retired.jsonc"
+      - "wrangler.preview-legacy.jsonc"
       - ".github/workflows/retire-legacy-preview.yml"
   workflow_dispatch:
 
@@ -31,12 +32,14 @@ jobs:
         run: |
           set -euo pipefail
           npx --yes wrangler@latest deploy --config wrangler.preview-retired.jsonc
+          npx --yes wrangler@latest deploy --config wrangler.preview-legacy.jsonc
 
       - name: Verify retired preview redirects to production
         shell: bash
         run: |
           set -euo pipefail
-          URL="https://astrovip-preview-premium-home.astrovip33.workers.dev/"
+          ok=0
+          for URL in "https://astrovip-preview-premium-home.astrovip33.workers.dev/" "https://astrovip-preview.astrovip33.workers.dev/"; do
           for attempt in $(seq 1 12); do
             headers=$(mktemp)
             code=$(curl -sS -o /dev/null -D "$headers" -w '%{http_code}' "$URL" || true)
@@ -44,9 +47,13 @@ jobs:
             robots=$(awk 'BEGIN{IGNORECASE=1} /^x-robots-tag:/ {sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); print; exit}' "$headers")
             echo "attempt=$attempt code=$code location=$location robots=$robots"
             if [ "$code" = "301" ] && [ "$location" = "https://astrovip.ro/" ] && printf '%s' "$robots" | grep -qi 'noindex'; then
-              exit 0
+              ok=1; break
             fi
             sleep 3
           done
-          echo "::error::Legacy preview did not become a 301 + noindex redirect."
-          exit 1
+          if [ "$ok" != "1" ]; then
+            echo "::error::Legacy preview $URL did not become a 301 + noindex redirect."
+            exit 1
+          fi
+          ok=0
+          done
