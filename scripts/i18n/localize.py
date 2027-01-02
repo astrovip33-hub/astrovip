@@ -244,7 +244,24 @@ NATAL_TERMS = {
     "ar": [(r"خريطة عيد الميلاد", "خريطة الميلاد الفلكية")],
 }
 
+CURRENCY_TERMS = [(r"(\d[\d.,]*)\s*(?:Rías|рублей|руб\.?|ليرة|جنيه|lire|libras|lei)(?![^\W\d_])", r"\1 RON")]
+ZODIAC_TERMS = {
+    "en": [(r"\ball the Zodies\b", "all the zodiac signs"),
+           (r"\ball the 12 zodiac\b", "all 12 zodiac signs"),
+           (r"\b12 Zodiac\b", "12 zodiac signs"),
+           (r"\bsolar zodia\b", "solar sign")],
+    "es": [(r"\btodos los zodios\b", "todos los signos del zodiaco"),
+           (r"\blos 12 zodiacos\b", "los 12 signos del zodiaco"),
+           (r"\bzodías\b", "signos del zodiaco")],
+    "it": [(r"\btutti gli astroVip\b", "tutti i segni zodiacali AstroVip"),
+           (r"\bzodiachi\b", "segni zodiacali")],
+    "ar": [(r"جميع النجوم", "جميع الأبراج"), (r"12 النجوم", "الأبراج الـ12")],
+    "ru": [(r"все зодиаки", "все знаки зодиака"), (r"12 звезд", "12 знаков зодиака")],
+}
 def repair_astrology_terms(lang, value):
+    value = value.replace("Smith Smith", "Cătălin Smaranda")
+    for pattern, replacement in CURRENCY_TERMS + ZODIAC_TERMS.get(lang, ()):
+        value = re.sub(pattern, replacement, value)
     for pattern, replacement in NATAL_TERMS.get(lang, ()):
         def preserve_case(match):
             original = match.group(0)
@@ -337,6 +354,13 @@ class Model:
         return chunks
 
     def translate(self, values):
+        protected = (("Cătălin Smaranda", "ZXQNAMEQXZ"), ("AstroVip", "ZXQBRANDQXZ"))
+        originals = values
+        values = []
+        for v in originals:
+            for name, token in protected:
+                v = v.replace(name, token)
+            values.append(v)
         # Domain glossary for terms reported by the zh numeric-safety gate.
         # These are reviewed translations, not relaxed numerical validation.
         glossary = domain_glossary(self.lang)
@@ -382,6 +406,8 @@ class Model:
                         raise RuntimeError("Numeric preservation failed: " + value[:100])
                     fragments[j]=part[:len(part)-len(part.lstrip())]+result+part[len(part.rstrip()):]
                 translated="".join(fragments).strip()
+            for name, token in protected:
+                translated = translated.replace(token, name)
             translated = repair_astrology_terms(self.lang, translated)
             if not translated or not same_numbers(value,translated):
                 raise RuntimeError("Translation failed invariant: " + value[:100])
