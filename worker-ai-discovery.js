@@ -1045,7 +1045,16 @@ export default {
       || (requestUrl.hostname.includes('deploy-preview') && requestUrl.hostname.endsWith('.netlify.app'));
     const protectPreview = (response) => {
       const atlasNoindex = !isPreviewHost && isAtlasNoindex(requestUrl.pathname);
-      if (!isPreviewHost && !atlasNoindex) return response;
+      if (!isPreviewHost && !atlasNoindex) {
+        if (!requestUrl.pathname.startsWith('/atlas/')) return response;
+        const headers = new Headers(response.headers);
+        headers.delete('X-Robots-Tag');
+        return new Response(request.method === 'HEAD' ? null : response.body, {
+          status: response.status,
+          statusText: response.statusText,
+          headers
+        });
+      }
       const headers = new Headers(response.headers);
       headers.set('X-Robots-Tag', isPreviewHost
         ? 'noindex, nofollow, noarchive'
