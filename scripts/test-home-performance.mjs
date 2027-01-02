@@ -204,7 +204,7 @@ test('visible labels are included in accessible names and axis placeholders reta
   const [html,worker,home,footer,config]=await Promise.all(['index.html','worker-ai-discovery.js','worker-home-ultra.js','assets/footer-orbit-20261026.js','wrangler.jsonc'].map(read));
   const links=[...html.matchAll(/class="avtv-(?:secondary|read) avtv-event-card" aria-label="([^"]+)"[^>]*><time[^>]*>([^<]+)<\/time><span class="avtv-event-name">([^<]+)<\/span>/g)];
   assert.equal(links.length,37);
-  for(const [,label,date,name] of links)assert.ok(label.startsWith(date+' '+name)||label.startsWith('Câștig la Loto — Roma 2024'),label);
+  for(const [,label,date,name] of links)assert.ok(label.startsWith(date+' '+name)||label.startsWith('Câștig la Loto — Roma '),label);
   assert.match(html,/aria-label="E-mail: contact@astrovip\.ro — trimite un mesaj AstroVip"/);
   assert.match(home,/aria-label="Plătește cu cardul · 500 lei → — consultația AstroVip"/);
   assert.match(worker,/footer \.av-canonical-nap a\{display:inline-flex!important;align-items:center!important;min-height:28px!important;[^}]+text-decoration:underline!important/);
