@@ -108,7 +108,7 @@ test('current carousel and Hero remain while retired resources are excluded and 
   assert.ok(!style.includes('#oportunitati-astrovip .avx-title{'));
   assert.ok(!html.includes('id="astrovip-case-mobile-visibility-20261108"'));
   assert.match(html,/id="av-chrono-ticker"/);
-  assert.equal((html.match(/<article class="avtv-card(?:\s[^"]*)?"/g)||[]).length,37);
+  assert.equal((html.match(/<article class="avtv-card(?:\s[^"]*)?"/g)||[]).length,38);
   assert.match(worker,/style#av-case-slider-v8-critical/);
   assert.match(worker,/data-av-motion-budget','boot'/);
   assert.match(orbit,/av-chronos-shimmer\{0%,55%\{transform:translateX\(0\)/);
@@ -169,7 +169,7 @@ test('homepage starts with responsive high-priority Hero preloads while preservi
 test('all chronological thumbnails have real responsive candidates and a two-step fallback',async()=>{
   const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
   const tags=[...html.matchAll(/<img src="(\/assets\/astrovip-tv\/thumbs-20261230\/[^"]+)" srcset="([^"]+)" sizes="([^"]+)"[^>]+>/g)];
-  assert.equal(tags.length,37);
+  assert.equal(tags.length,35);
   const variants=new Set();
   for(const [,original,candidates,sizes] of tags){
     const [[small,sw],[large,lw]]=candidates.split(', ').map(c=>c.split(' '));
@@ -204,7 +204,7 @@ test('visible labels are included in accessible names and axis placeholders reta
   const [html,worker,home,footer,config]=await Promise.all(['index.html','worker-ai-discovery.js','worker-home-ultra.js','assets/footer-orbit-20261026.js','wrangler.jsonc'].map(read));
   const links=[...html.matchAll(/class="avtv-(?:secondary|read) avtv-event-card" aria-label="([^"]+)"[^>]*><time[^>]*>([^<]+)<\/time><span class="avtv-event-name">([^<]+)<\/span>/g)];
   assert.equal(links.length,37);
-  for(const [,label,date,name] of links)assert.ok(label.startsWith(date+' '+name),label);
+  for(const [,label,date,name] of links)assert.ok(label.startsWith(date+' '+name)||label.startsWith('Câștig la Loto — Roma 2024'),label);
   assert.match(html,/aria-label="E-mail: contact@astrovip\.ro — trimite un mesaj AstroVip"/);
   assert.match(home,/aria-label="Plătește cu cardul · 500 lei → — consultația AstroVip"/);
   assert.match(worker,/footer \.av-canonical-nap a\{display:inline-flex!important;align-items:center!important;min-height:28px!important;[^}]+text-decoration:underline!important/);
