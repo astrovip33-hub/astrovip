@@ -1,6 +1,17 @@
 // AstroVip Sapphire Gold — single site-wide interface palette, based on the approved Hero CTA.
 // Keep the exact CTA endpoints and vary luminance for shadows, contrast and metallic highlights.
+// Warm white (Catalin, 2 Jan 2027): every white on the site becomes #FAF7F1.
 const GOLD = [255,202,66], AMBER = [255,166,9];
+const WARM_WHITE = [250,247,241]; // #FAF7F1
+const WARM_WHITE_HEX = '#FAF7F1';
+// Pure white and near-neutral near-whites used as "white" (e.g. #f5f9ff hero title,
+// #f8fbff, #fffdf7). Deliberately NOT matched: ice-blue tints (#eef8ff, min<245),
+// light grays (#eeeeee) and cream/gold highlights (#fff0c7, channel spread>12),
+// which are distinct palette colors, not white.
+function recolorWhite(r,g,b) {
+  const min=Math.min(r,g,b),max=Math.max(r,g,b);
+  return min>=245 && max-min<=12 ? WARM_WHITE : null;
+}
 const GOLD_GRADIENT = 'linear-gradient(180deg,#ffca42,#ffa609)';
 function recolor(r,g,b) {
   const max=Math.max(r,g,b)/255,min=Math.min(r,g,b)/255,d=max-min,l=(max+min)/2;
@@ -21,20 +32,21 @@ function colorToken(t) {
   if(t[0]==='#') {
     let v=t.slice(1);if(v.length===3||v.length===4)v=[...v].map(c=>c+c).join('');
     if(v.length!==6&&v.length!==8)return t;
-    const c=recolor(...[0,2,4].map(i=>parseInt(v.slice(i,i+2),16)));
+    const rgb=[0,2,4].map(i=>parseInt(v.slice(i,i+2),16));
+    const c=recolorWhite(...rgb)||recolor(...rgb);
     return c?'#'+c.map(hex).join('')+v.slice(6):t;
   }
   const m=t.match(/^rgba?\(\s*(\d+(?:\.\d+)?%?)\s*[, ]\s*(\d+(?:\.\d+)?%?)\s*[, ]\s*(\d+(?:\.\d+)?%?)([\s\S]*)\)$/i);
   if(!m)return t;
   const n=m.slice(1,4).map(x=>x.endsWith('%')?Math.round(parseFloat(x)*2.55):Math.round(parseFloat(x)));
   if(n.some(x=>x<0||x>255))return t;
-  const c=recolor(...n); if(!c)return t;
+  const c=recolorWhite(...n)||recolor(...n); if(!c)return t;
   // Keep comma syntax or CSS modern space/slash syntax and original alpha.
   const separator=t.includes(',')?',':' ';
   return t.slice(0,t.indexOf('(')+1)+c.join(separator)+m[4]+')';
 }
 // Tokenize strings, data URLs, comments, and named selectors before considering colors.
-const TOKENS=/\/\*[\s\S]*?\*\/|url\(\s*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^)]*)\s*\)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|linear-gradient\((?:rgba?\([^()]*\)|[^()])*\)|rgba?\([^()]*\)|#[\da-f]{8}(?![\w-])|#[\da-f]{6}(?![\w-])|#[\da-f]{4}(?![\w-])|#[\da-f]{3}(?![\w-])|[{};]/gi;
+const TOKENS=/\/\*[\s\S]*?\*\/|url\(\s*(?:"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[^)]*)\s*\)|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|linear-gradient\((?:rgba?\([^()]*\)|[^()])*\)|rgba?\([^()]*\)|#[\da-f]{8}(?![\w-])|#[\da-f]{6}(?![\w-])|#[\da-f]{4}(?![\w-])|#[\da-f]{3}(?![\w-])|(?<![-\w])white(?![-\w])|[{};]/gi;
 function normalizedGradient(token) {
   const colors = [...token.matchAll(/#[\da-f]{8}(?![\w-])|#[\da-f]{6}(?![\w-])|#[\da-f]{4}(?![\w-])|#[\da-f]{3}(?![\w-])|rgba?\([^()]*\)/gi)].map(m=>m[0]);
   if (colors.length<2 || /\b(?:transparent|var|currentcolor)\b/i.test(token)) return null;
@@ -57,9 +69,11 @@ export function normalizeGold(css,inline=false) {
     if(!inValue||(!inline&&depth===0))return token;
     // Avoid a nested :pseudo selector containing apparent hex ID colors.
     if(token[0]==='#'&&/^[^{};]*\{/.test(css.slice(last))&& !/^[\s\w-]*:/.test(css.slice(start,offset)))return token;
-    if(/^linear-gradient\(/i.test(token))return normalizedGradient(token)||token.replace(/rgba?\([^()]*\)|#[\da-f]{3,8}(?![\w-])/gi,colorToken);
+    if(/^linear-gradient\(/i.test(token))return normalizedGradient(token)||token.replace(/rgba?\([^()]*\)|#[\da-f]{3,8}(?![\w-])|(?<![-\w])white(?![-\w])/gi,t=>/^white$/i.test(t)?WARM_WHITE_HEX:colorToken(t));
+    if(/^white$/i.test(token))return WARM_WHITE_HEX;
     return token[0]==='#'||/^rgba?\(/i.test(token)?colorToken(token):token;
   });
 }
-export function normalizeGoldAttribute(value) {return colorToken(value.trim());}
-export const GOLD_RELEASE='20261227-card-gold';
+export function normalizeGoldAttribute(value) {const v=value.trim();return /^white$/i.test(v)?WARM_WHITE_HEX:colorToken(v);}
+// Bumped so stylesheet URLs get a fresh av-gold cache-bust value with the warm white.
+export const GOLD_RELEASE='20270102-alb-faf7f1';
