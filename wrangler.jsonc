@@ -26,6 +26,7 @@
       "!/assets/knowledge-premium.css",
       "!/assets/academy-neon.css",
       "!/assets/consent-v2.js",
+      "!/assets/contor-trafic.js",
       "!/assets/consent-v2.css",
       "!/assets/premium-v11/chunks/*.js",
       "!/assets/astrovip-hero-current.mp4",
@@ -53,5 +54,13 @@
     "GA4_PROPERTY_ID": "555065363",
     "DRIVE_BACKUP_FOLDER_ID": "1XajM-Z4H4Hyc-LM2pbXh6ZYeFjeo7Q5B"
   },
-  "keep_vars": true
+  "keep_vars": true,
+  "durable_objects": {
+    "bindings": [
+      { "name": "TRAFFIC_COUNTER", "class_name": "TrafficCounter" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1-traffic-counter", "new_sqlite_classes": ["TrafficCounter"] }
+  ]
 }

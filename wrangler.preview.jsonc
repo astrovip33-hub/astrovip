@@ -10,5 +10,13 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none",
     "run_worker_first": true
-  }
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "TRAFFIC_COUNTER", "class_name": "TrafficCounter" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1-traffic-counter", "new_sqlite_classes": ["TrafficCounter"] }
+  ]
 }
