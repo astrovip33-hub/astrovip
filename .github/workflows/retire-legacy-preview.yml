@@ -5,7 +5,7 @@ on:
     branches: ["main"]
     paths:
       - "worker-preview-retired.js"
-- "wrangler.preview-retired.jsonc"
+      - "wrangler.preview-retired.jsonc"
       - "wrangler.preview-legacy.jsonc"
       - ".github/workflows/retire-legacy-preview.yml"
   workflow_dispatch:
