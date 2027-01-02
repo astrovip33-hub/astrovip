@@ -28,7 +28,7 @@
     // Lightweight star field
     const ctx=canvas.getContext('2d'); let stars=[],w=0,h=0,dpr=1;
     function resize(){dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(95,Math.max(38,Math.floor(w/14)))},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.1,a:.15+Math.random()*.62,s:.03+Math.random()*.09,p:Math.random()*6.28}));}
-    function draw(t=0){ctx.clearRect(0,0,w,h);const sc=scrollY*.03;stars.forEach((s,i)=>{const y=(s.y+sc*s.s)%h;const a=s.a*(.68+.32*Math.sin(t*.001+s.p));ctx.beginPath();ctx.fillStyle=i%12===0?`rgba(255,241,170,${a})`:`rgba(255,255,255,${a})`;ctx.arc(s.x,y,s.r,0,Math.PI*2);ctx.fill()});if(!reduced)requestAnimationFrame(draw)} resize();draw();addEventListener('resize',resize,{passive:true});
+    function draw(t=0){ctx.clearRect(0,0,w,h);const sc=scrollY*.03;stars.forEach((s,i)=>{const y=(s.y+sc*s.s)%h;const a=s.a*(.68+.32*Math.sin(t*.001+s.p));ctx.beginPath();ctx.fillStyle=i%12===0?`rgba(255,241,170,${a})`:`rgba(250,247,241,${a})`;ctx.arc(s.x,y,s.r,0,Math.PI*2);ctx.fill()});if(!reduced)requestAnimationFrame(draw)} resize();draw();addEventListener('resize',resize,{passive:true});
 
     // Hero cinematic visual and zodiac orbit, using an asset already on production.
     const hero=$('.hero');

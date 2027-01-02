@@ -956,6 +956,8 @@ html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avt
  html.av-ultra-home-production body #top #av-chrono-ticker[data-avtv-slider] .avtv-card .avtv-copy a.avtv-event-card:is(.avtv-secondary,.avtv-read){background:transparent!important}
 }
 </style>`;
+// Appended by the palette rewriter itself, so normalize once here (gold + warm white).
+const DESKTOP_COMPACT_STYLE_NORMALIZED = normalizeGold(DESKTOP_COMPACT_STYLE);
 const TEACHER_IMAGE_PATH = '/assets/vocatie-invatator-live-20261027.webp';
 const TEACHER_IMAGE_RAW = 'https://raw.githubusercontent.com/astrovip33-hub/astrovip/main/assets/vocatie-invatator-live-20261027.webp';
 
@@ -1072,6 +1074,31 @@ export default {
       if (localRoute === '/calculator-numerologie/' || localRoute === '/puncte-mijlocii/') {
         const notes = {en:'Automatically translated from Romanian. Calculations use the original AstroVip formulas.', es:'Traducción automática del rumano. Los cálculos conservan las fórmulas originales de AstroVip.', it:'Traduzione automatica dal romeno. I calcoli mantengono le formule originali AstroVip.', zh:'由罗马尼亚语原文自动翻译。计算使用 AstroVip 原始公式。', ar:'ترجمة آلية من الرومانية. تستخدم الحسابات صيغ AstroVip الأصلية.', ru:'Автоматический перевод с румынского. Расчёты выполняются по исходным формулам AstroVip.'};
         runtimeRewriter.on('.av-local-translation-note', {element(el) {el.setInnerContent(notes[localizedInternal[1].toLowerCase()]);}});
+      }
+      // Same site-wide palette (gold + warm white #FAF7F1) as Romanian pages:
+      // inline styles and inline SVG colors on localized pages too.
+      let localizedStyleBuffer = '';
+      runtimeRewriter
+        .on('style', { element(){ localizedStyleBuffer = ''; }, text(chunk) {
+          localizedStyleBuffer += chunk.text;
+          if (chunk.lastInTextNode) {chunk.replace(normalizeGold(localizedStyleBuffer), {html:true}); localizedStyleBuffer = '';}
+          else chunk.remove();
+        } })
+        .on('[style]', {element(el) {el.setAttribute('style', normalizeGold(el.getAttribute('style') || '', true));}})
+        .on('link[rel=stylesheet][href]', {element(el) {
+          const href = el.getAttribute('href');
+          if (!href || el.getAttribute('integrity')) return;
+          try {
+            const cssUrl = new URL(href, requestUrl);
+            if (cssUrl.origin !== requestUrl.origin) return;
+            cssUrl.searchParams.set('av-gold', GOLD_RELEASE);
+            el.setAttribute('href', cssUrl.pathname + cssUrl.search + cssUrl.hash);
+          } catch { /* Leave unusual links intact. */ }
+        } });
+      for (const attr of ['fill','stroke','stop-color','flood-color']) {
+        runtimeRewriter.on(`svg [${attr}]`, {element(el) {
+          const color = el.getAttribute(attr); if(color) el.setAttribute(attr, normalizeGoldAttribute(color));
+        }});
       }
       return protectPreview(runtimeRewriter.transform(localizedResponse));
     }
@@ -1312,15 +1339,14 @@ export default {
           el.setAttribute('href', cssUrl.pathname + cssUrl.search + cssUrl.hash);
         } catch { /* Leave unusual links intact. */ }
       } });
+    // Inline SVG colors site-wide (icons, chart glyphs): gold + warm white.
     for (const attr of ['fill','stroke','stop-color','flood-color']) {
-      for (const root of ['[data-av-royal-brand]', '.av-royal-footer-brand', '#av-orbit-hero']) {
-        palette.on(`${root} svg [${attr}]`, {element(el) {
-          const color = el.getAttribute(attr); if(color) el.setAttribute(attr, normalizeGoldAttribute(color));
-        }});
-      }
+      palette.on(`svg [${attr}]`, {element(el) {
+        const color = el.getAttribute(attr); if(color) el.setAttribute(attr, normalizeGoldAttribute(color));
+      }});
     }
     // Preserve the approved dynamic L7X/yellow-card cascade and the final responsive density layer.
-    palette.on('head', {element(el) {el.append(DESKTOP_COMPACT_STYLE,{html:true});}});
+    palette.on('head', {element(el) {el.append(DESKTOP_COMPACT_STYLE_NORMALIZED,{html:true});}});
     const gold = palette.transform(transformed);
     const goldHeaders = new Headers(gold.headers);
     goldHeaders.set('x-astrovip-palette', GOLD_RELEASE);
